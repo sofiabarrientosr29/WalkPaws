@@ -132,6 +132,7 @@ struct DogDetailView: View
                 }
             }
             .padding(.bottom, 14)
+            .opacity(DogPhoto.count(dog) > 1 ? 1 : 0)
             .accessibilityHidden(true)
         }
     }

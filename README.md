@@ -39,7 +39,9 @@ El estilo dibujado está en `DesignSystem/Theme/SketchStyle.swift` y las ilustra
 
 `supabase/visitas.sql` contiene el calendario: las visitas que propone un usuario y responde el refugio, ya aplicado.
 
-`supabase/datos_ejemplo.sql` y `supabase/fotos_perros_ejemplo.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero explica cómo.
+`supabase/videos_en_publicaciones.sql` permite subir vídeos a las publicaciones, ya aplicado.
+
+`supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
 
 ## Cuentas de refugio
 

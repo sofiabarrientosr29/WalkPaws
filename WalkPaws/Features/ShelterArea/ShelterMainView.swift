@@ -34,6 +34,7 @@ enum ShelterTab: TabItem
 /// Contenedor de la app para un refugio: panel, perros, paseos, Social y ficha.
 struct ShelterMainView: View
 {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var tab = ShelterTab.home
     @State private var isScrolled = false
     @State private var store = ShelterStore()
@@ -55,7 +56,11 @@ struct ShelterMainView: View
             .safeAreaInset(edge: .bottom, spacing: 0) { MainTabBar(selection: $tab) }
             .background(Colors.beis)
             .ignoresSafeArea(.keyboard)
-            .onChange(of: tab) { isScrolled = false }
+            .onChange(of: tab)
+            {
+                isScrolled = false
+                refresh()
+            }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Router.Screen.self) { $0.content() }
         }
@@ -65,6 +70,15 @@ struct ShelterMainView: View
         .environment(visits)
         .task { await store.load() }
         .task { await visits.load() }
+        .onChange(of: scenePhase) { if scenePhase == .active { refresh() } }
+    }
+    
+    /// Pone al día lo que haya cambiado fuera: paseos, donaciones o visitas nuevas.
+    private func refresh()
+    {
+        guard store.hasLoaded else { return }
+        Task { await store.load() }
+        Task { await visits.load() }
     }
     
     @ViewBuilder

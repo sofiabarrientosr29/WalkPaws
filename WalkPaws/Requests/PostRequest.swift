@@ -4,7 +4,8 @@ import Supabase
 class PostRequest
 {
     static let shared = PostRequest()
-    static let maxPhotos = 10
+    static let maxMedia = 10
+    static let maxVideos = 3
     
     private let client = SupabaseManager.shared.client
     
@@ -26,7 +27,7 @@ class PostRequest
             .value
     }
     
-    func publish(title: String, description: String?, photos: [Data], walkId: UUID?) async throws
+    func publish(title: String, description: String?, media: [PostMedia], walkId: UUID?) async throws
     {
         let userId = try await client.auth.user().id
         let bucket = client.storage.from("posts")
@@ -34,10 +35,10 @@ class PostRequest
         
         do
         {
-            for photo in photos
+            for item in media
             {
-                let path = "\(userId.uuidString)/\(UUID().uuidString).jpg".lowercased()
-                try await bucket.upload(path, data: photo, options: FileOptions(contentType: "image/jpeg"))
+                let path = "\(userId.uuidString)/\(UUID().uuidString).\(item.fileExtension)".lowercased()
+                try await bucket.upload(path, data: item.data, options: FileOptions(contentType: item.contentType))
                 paths.append(path)
             }
             
@@ -117,8 +118,8 @@ class PostRequest
         try await client.from("post_comments").delete().eq("id", value: id.uuidString).execute()
     }
     
-    // MARK: - Photos
-    // Las fotos son privadas: cada una se ve con un enlace que caduca en una hora.
+    // MARK: - Photos and videos
+    // Las fotos y los vídeos son privados: cada uno se ve con un enlace que caduca en una hora.
     func getPhotoURLs(_ paths: [String]) async throws -> [String: URL] { try await signedURLs(paths, bucket: "posts") }
     func getAvatarURLs(_ paths: [String]) async throws -> [String: URL] { try await signedURLs(paths, bucket: "avatars") }
     

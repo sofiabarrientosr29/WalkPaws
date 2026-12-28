@@ -1485,30 +1485,30 @@
         }
       }
     },
-    "Alguna foto no se pudo abrir. Prueba con otra.": {
+    "Alguna foto o vídeo no se pudo abrir. Prueba con otro.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manche Fotos konnten nicht geöffnet werden. Probier ein anderes."
+            "value": "Manche Fotos oder Videos konnten nicht geöffnet werden. Probier etwas anderes."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some photos couldn’t be opened. Try another one."
+            "value": "Some photos or videos couldn’t be opened. Try another one."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alguna foto no se pudo abrir. Prueba con otra."
+            "value": "Alguna foto o vídeo no se pudo abrir. Prueba con otro."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certaines photos n’ont pas pu être ouvertes. Essaie avec une autre."
+            "value": "Certaines photos ou vidéos n’ont pas pu être ouvertes. Essaie avec une autre."
           }
         }
       }
@@ -1961,6 +1961,34 @@
         }
       }
     },
+    "Archivo no disponible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File unavailable"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier indisponible"
+          }
+        }
+      }
+    },
     "Así quienes han donado saben que el dinero se ha usado bien. Verán que la has entregado, pero no el documento. Una vez enviada no se puede cambiar.": {
       "localizations": {
         "de": {
@@ -2265,34 +2293,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter une photo"
-          }
-        }
-      }
-    },
-    "Añadir fotos": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotos dazu"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add photos"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añadir fotos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter photos"
           }
         }
       }
@@ -2797,6 +2797,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cherche d'autres personnes et suis-les pour voir leurs balades."
+          }
+        }
+      }
+    },
+    "Busca un país o un prefijo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Land oder Vorwahl suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a country or code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca un país o un prefijo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherche un pays ou un indicatif"
           }
         }
       }
@@ -3781,30 +3809,30 @@
         }
       }
     },
-    "Comparte fotos y tu recorrido": {
+    "Comparte fotos, vídeos y tu recorrido": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Teile Fotos und deine Route"
+            "value": "Teile Fotos, Videos und deine Route"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share photos and your route"
+            "value": "Share photos, videos and your route"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comparte fotos y tu recorrido"
+            "value": "Comparte fotos, vídeos y tu recorrido"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partage des photos et ton parcours"
+            "value": "Partage photos, vidéos et parcours"
           }
         }
       }
@@ -4817,6 +4845,34 @@
         }
       }
     },
+    "De cada vídeo se suben los primeros %lld segundos.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von jedem Video werden die ersten %lld Sekunden hochgeladen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the first %lld seconds of each video are uploaded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De cada vídeo se suben los primeros %lld segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules les %lld premières secondes de chaque vidéo sont envoyées."
+          }
+        }
+      }
+    },
     "De paseo": {
       "localizations": {
         "de": {
@@ -5037,6 +5093,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il n'apparaîtra plus dans l'app. Ses balades et ses dons restent dans l'historique."
+          }
+        }
+      }
+    },
+    "Demasiados vídeos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Videos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demasiados vídeos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop de vidéos"
           }
         }
       }
@@ -7981,34 +8065,6 @@
         }
       }
     },
-    "Fotos": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotos"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos"
-          }
-        }
-      }
-    },
     "Fotos (la primera es la principal)": {
       "localizations": {
         "de": {
@@ -8033,6 +8089,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photos (la première est la principale)"
+          }
+        }
+      }
+    },
+    "Fotos y vídeos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos und Videos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos y vídeos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos et vidéos"
           }
         }
       }
@@ -11789,6 +11873,34 @@
         }
       }
     },
+    "Prefijo del país": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landesvorwahl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Country code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefijo del país"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicatif du pays"
+          }
+        }
+      }
+    },
     "Primeros pasos": {
       "localizations": {
         "de": {
@@ -12069,6 +12181,34 @@
         }
       }
     },
+    "Puedes añadir hasta %lld vídeos por publicación.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst bis zu %lld Videos pro Beitrag hinzufügen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can add up to %lld videos per post."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes añadir hasta %lld vídeos por publicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu peux ajouter jusqu’à %lld vidéos par publication."
+          }
+        }
+      }
+    },
     "Puntos": {
       "localizations": {
         "de": {
@@ -12289,6 +12429,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer un point"
+          }
+        }
+      }
+    },
+    "Quitar vídeo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove video"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar vídeo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer la vidéo"
           }
         }
       }
@@ -12713,6 +12881,34 @@
         }
       }
     },
+    "Reproducir vídeo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video abspielen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play video"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir vídeo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la vidéo"
+          }
+        }
+      }
+    },
     "Reseñas": {
       "localizations": {
         "de": {
@@ -12993,30 +13189,30 @@
         }
       }
     },
-    "Se borrarán también sus fotos. No se puede deshacer.": {
+    "Se borrarán también sus fotos y vídeos. No se puede deshacer.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auch die Fotos werden gelöscht. Das kann nicht rückgängig gemacht werden."
+            "value": "Auch die Fotos und Videos werden gelöscht. Das kann nicht rückgängig gemacht werden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Its photos will be deleted too. This can’t be undone."
+            "value": "Its photos and videos will be deleted too. This can’t be undone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se borrarán también sus fotos. No se puede deshacer."
+            "value": "Se borrarán también sus fotos y vídeos. No se puede deshacer."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ses photos seront aussi supprimées. Cette action est irréversible."
+            "value": "Ses photos et vidéos seront aussi supprimées. Cette action est irréversible."
           }
         }
       }

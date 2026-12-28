@@ -11,7 +11,7 @@ struct RegisterView: View
     @State private var firstName = ""
     @State private var lastName = ""
     @State private var email = ""
-    @State private var phone = "+"
+    @State private var phone = ""
     @State private var password = ""
     @State private var passwordConfirmation = ""
     @State private var isTermsAccepted = false
@@ -28,14 +28,10 @@ struct RegisterView: View
         {
             VStack(alignment: .leading, spacing: 14)
             {
-                HStack(spacing: 12)
-                {
-                    AppTextField(placeholder: tr("Nombre"), icon: "icn_user", text: $firstName)
-                    AppTextField(placeholder: tr("Apellidos"), icon: "icn_user", text: $lastName)
-                }
-                
+                AppTextField(placeholder: tr("Nombre"), icon: "icn_user", text: $firstName)
+                AppTextField(placeholder: tr("Apellidos"), icon: "icn_user", text: $lastName)
                 AppTextField(placeholder: tr("Correo electrónico"), icon: "icn_email", kind: .email, text: $email)
-                AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone)
+                PhoneField(phone: $phone)
                 AppTextField(placeholder: tr("Contraseña"), icon: "icn_lock", kind: .password, text: $password)
                 AppTextField(placeholder: tr("Confirmar Contraseña"), icon: "icn_lock", kind: .password, text: $passwordConfirmation)
                 
@@ -73,7 +69,7 @@ struct RegisterView: View
     {
         let fields = [firstName, lastName, email, phone, password, passwordConfirmation].map(\.trimmed)
         
-        guard !fields.contains(""), phone.trimmed != "+" else
+        guard !fields.contains("") else
         {
             alert = AppAlert(title: tr("Campos incompletos"), message: tr("Por favor, rellena todos los campos."))
             return

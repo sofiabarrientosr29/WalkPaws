@@ -27,7 +27,7 @@ struct ShelterApplicationForm: View
         _cif = State(initialValue: previous?.cif ?? "")
         _address = State(initialValue: previous?.address ?? "")
         _city = State(initialValue: previous?.city ?? "")
-        _phone = State(initialValue: previous?.phone ?? "+34")
+        _phone = State(initialValue: previous?.phone ?? "")
         _description = State(initialValue: previous?.description ?? "")
     }
     
@@ -65,7 +65,7 @@ struct ShelterApplicationForm: View
                     .autocorrectionDisabled()
             }
             
-            FormField(title: tr("Teléfono")) { AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone) }
+            FormField(title: tr("Teléfono")) { PhoneField(phone: $phone) }
             FormField(title: tr("Dirección")) { AppTextField(placeholder: tr("Calle y número"), icon: "icn_location", text: $address) }
             FormField(title: tr("Ciudad")) { AppTextField(placeholder: tr("Ciudad"), icon: "icn_location", text: $city) }
             

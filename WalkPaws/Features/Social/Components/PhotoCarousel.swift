@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Fotos que se pasan deslizando. Si hay varias, asoma la siguiente y unos puntos marcan por cuál va.
+/// Fotos y vídeos que se pasan deslizando. Si hay varias, asoma la siguiente y unos puntos marcan por cuál va.
 struct PhotoCarousel: View
 {
     let urls: [URL]
@@ -19,10 +19,11 @@ struct PhotoCarousel: View
                     ForEach(Array(urls.enumerated()), id: \.offset)
                     {
                         index, url in
-                        photo(url)
+                        slide(url, index)
+                            .frame(height: height)
+                            .clipShape(SketchShape(radius: 20, seed: 14))
+                            .overlay { SketchShape(radius: 20, seed: 14).stroke(Colors.darkGreen, lineWidth: 1.8).padding(1) }
                             .containerRelativeFrame(.horizontal) { width, _ in urls.count > 1 ? width - 34 : width }
-                            .accessibilityElement()
-                            .accessibilityLabel("Foto \(index + 1) de \(urls.count)")
                     }
                 }
                 .scrollTargetLayout()
@@ -47,12 +48,16 @@ struct PhotoCarousel: View
         }
     }
     
-    private func photo(_ url: URL) -> some View
+    @ViewBuilder
+    private func slide(_ url: URL, _ index: Int) -> some View
     {
-        Colors.superLightGreen
-            .overlay { AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView().tint(Colors.darkGreen) } }
-            .frame(height: height)
-            .clipShape(SketchShape(radius: 20, seed: 14))
-            .overlay { SketchShape(radius: 20, seed: 14).stroke(Colors.darkGreen, lineWidth: 1.8).padding(1) }
+        if url.pathExtension == "mp4" { PostVideo(url: url) }
+        else
+        {
+            Colors.superLightGreen
+                .overlay { AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView().tint(Colors.darkGreen) } }
+                .accessibilityElement()
+                .accessibilityLabel("Foto \(index + 1) de \(urls.count)")
+        }
     }
 }

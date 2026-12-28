@@ -35,7 +35,7 @@ struct SocialView: View
                 VStack(alignment: .leading, spacing: 2)
                 {
                     Text("¡Cuéntanos tu paseo!").font(Fonts.hand(22)).foregroundStyle(Colors.darkGreen)
-                    Text("Comparte fotos y tu recorrido").font(Fonts.Manrope.medium(14)).foregroundStyle(Colors.green)
+                    Text("Comparte fotos, vídeos y tu recorrido").font(Fonts.Manrope.medium(14)).foregroundStyle(Colors.green)
                 }
                 
                 Spacer(minLength: 0)

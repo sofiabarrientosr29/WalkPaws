@@ -60,7 +60,7 @@ struct EditProfileView: View
                 {
                     field(tr("Nombre")) { AppTextField(placeholder: tr("Nombre"), icon: "icn_user", text: $firstName) }
                     field(tr("Apellidos")) { AppTextField(placeholder: tr("Apellidos"), icon: "icn_user", text: $lastName) }
-                    field(tr("Teléfono")) { AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone) }
+                    field(tr("Teléfono")) { PhoneField(phone: $phone) }
                     field(tr("Ciudad")) { AppTextField(placeholder: tr("¿Dónde vives? (opcional)"), icon: "icn_location", text: $city) }
                     field(tr("Sobre ti")) { SketchTextArea(placeholder: tr("Cuéntales algo a los demás (opcional)"), text: $bio, limit: 200, lines: 3...6) }
                     
@@ -173,7 +173,7 @@ struct EditProfileView: View
                     profile,
                     firstName: firstName.trimmed,
                     lastName: lastName.trimmed,
-                    phone: phone.isEmpty || phone == "+" ? nil : phone,
+                    phone: phone.isEmpty ? nil : phone,
                     city: city.isEmpty ? nil : city,
                     bio: bio.isEmpty ? nil : bio,
                     avatar: change

@@ -61,7 +61,7 @@ extension AppAlert
 {
     static func deletePost(_ action: @escaping () -> Void) -> AppAlert
     {
-        .confirm(tr("¿Eliminar publicación?"), message: tr("Se borrarán también sus fotos. No se puede deshacer."), accept: tr("Eliminar"), isDestructive: true, action: action)
+        .confirm(tr("¿Eliminar publicación?"), message: tr("Se borrarán también sus fotos y vídeos. No se puede deshacer."), accept: tr("Eliminar"), isDestructive: true, action: action)
     }
     
     static var deletePostFailed: AppAlert

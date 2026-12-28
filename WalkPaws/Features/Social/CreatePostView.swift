@@ -1,24 +1,18 @@
 import PhotosUI
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct CreatePostView: View
 {
-    private struct Photo: Identifiable
-    {
-        let id = UUID()
-        let data: Data
-        let image: UIImage
-    }
-    
     var onPublish: () async -> Void = {}
     
     @State private var walk: Walk?
     @State private var route: [[Double]] = []
     @State private var title = ""
     @State private var description = ""
-    @State private var photos: [Photo] = []
+    @State private var media: [PostMedia] = []
     @State private var pickerItems: [PhotosPickerItem] = []
-    @State private var isLoadingPhotos = false
+    @State private var isLoadingMedia = false
     @State private var isPublishing = false
     @State private var alert: AppAlert?
     
@@ -34,7 +28,7 @@ struct CreatePostView: View
     
     private var hasDraft: Bool
     {
-        !title.trimmed.isEmpty || !description.trimmed.isEmpty || !photos.isEmpty
+        !title.trimmed.isEmpty || !description.trimmed.isEmpty || !media.isEmpty
     }
     
     var body: some View
@@ -48,7 +42,14 @@ struct CreatePostView: View
                     .foregroundStyle(Colors.darkGreen)
                     .accessibilityAddTraits(.isHeader)
                 
-                section(tr("Fotos")) { photoStrip }
+                section(tr("Fotos y vídeos"))
+                {
+                    mediaStrip
+                    
+                    Text("De cada vídeo se suben los primeros \(VideoCompressor.maxSeconds) segundos.")
+                        .font(Fonts.Manrope.regular(13))
+                        .foregroundStyle(Colors.gray)
+                }
                 
                 section(tr("Título"))
                 {
@@ -63,8 +64,8 @@ struct CreatePostView: View
                 if !session.isShelter { section(tr("Paseo")) { walkSection } }
                 
                 PrimaryButton(title: tr("Publicar"), isLoading: isPublishing, action: publish)
-                    .disabled(title.trimmed.isEmpty || isLoadingPhotos)
-                    .opacity(title.trimmed.isEmpty || isLoadingPhotos ? 0.5 : 1)
+                    .disabled(title.trimmed.isEmpty || isLoadingMedia)
+                    .opacity(title.trimmed.isEmpty || isLoadingMedia ? 0.5 : 1)
                 
                 Text("Tu nombre y tu foto de perfil saldrán en la publicación. La verán los usuarios de WalkPaws.")
                     .font(Fonts.Manrope.regular(13))
@@ -78,7 +79,7 @@ struct CreatePostView: View
         .scrollDismissesKeyboard(.interactively)
         .detailScreen(canSwipeBack: !hasDraft && !isPublishing, onBack: close)
         .appAlert($alert)
-        .task(id: pickerItems) { await loadPhotos() }
+        .task(id: pickerItems) { await loadMedia() }
         .task(id: walk?.id) { await loadRoute() }
     }
     
@@ -102,26 +103,26 @@ struct CreatePostView: View
         }
     }
     
-    // MARK: - Photos
-    private var photoStrip: some View
+    // MARK: - Photos and videos
+    private var mediaStrip: some View
     {
         ScrollView(.horizontal, showsIndicators: false)
         {
             HStack(spacing: 12)
             {
-                ForEach(photos) { thumbnail($0) }
+                ForEach(media) { thumbnail($0) }
                 
-                if photos.count < PostRequest.maxPhotos
+                if media.count < PostRequest.maxMedia
                 {
-                    PhotosPicker(selection: $pickerItems, maxSelectionCount: PostRequest.maxPhotos - photos.count, selectionBehavior: .ordered, matching: .images)
+                    PhotosPicker(selection: $pickerItems, maxSelectionCount: PostRequest.maxMedia - media.count, selectionBehavior: .ordered, matching: .any(of: [.images, .videos]))
                     {
                         VStack(spacing: 6)
                         {
-                            if isLoadingPhotos { ProgressView().tint(Colors.darkGreen) }
+                            if isLoadingMedia { ProgressView().tint(Colors.darkGreen) }
                             else
                             {
                                 Image(systemName: "camera.fill").font(.system(size: 22))
-                                Text("Añadir fotos").font(Fonts.Manrope.bold(13))
+                                Text("Añadir").font(Fonts.Manrope.bold(13))
                             }
                         }
                         .foregroundStyle(Colors.darkGreen)
@@ -130,7 +131,7 @@ struct CreatePostView: View
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .disabled(isLoadingPhotos)
+                    .disabled(isLoadingMedia)
                 }
             }
             .padding(.vertical, 4)
@@ -139,16 +140,28 @@ struct CreatePostView: View
         .scrollClipDisabled()
     }
     
-    private func thumbnail(_ photo: Photo) -> some View
+    private func thumbnail(_ item: PostMedia) -> some View
     {
         Color.clear
-            .overlay { Image(uiImage: photo.image).resizable().scaledToFill() }
+            .overlay { Image(uiImage: item.preview).resizable().scaledToFill() }
             .frame(width: 112, height: 112)
             .clipShape(SketchShape(radius: 18, seed: 5))
             .overlay { SketchShape(radius: 18, seed: 5).stroke(Colors.darkGreen, lineWidth: 1.8) }
+            .overlay(alignment: .bottomLeading)
+            {
+                if item.kind == .video
+                {
+                    Image(systemName: "video.fill")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Colors.beis)
+                        .frame(width: 34, height: 24)
+                        .background(Colors.darkGreen, in: .capsule)
+                        .padding(8)
+                }
+            }
             .overlay(alignment: .topTrailing)
             {
-                Button { withAnimation { photos.removeAll { $0.id == photo.id } } } label:
+                Button { withAnimation { media.removeAll { $0.id == item.id } } } label:
                 {
                     Image(systemName: "xmark")
                         .font(.system(size: 11, weight: .bold))
@@ -159,36 +172,51 @@ struct CreatePostView: View
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Quitar foto")
+                .accessibilityLabel(item.kind == .video ? tr("Quitar vídeo") : tr("Quitar foto"))
             }
     }
     
-    private func loadPhotos() async
+    private func loadMedia() async
     {
         guard !pickerItems.isEmpty else { return }
-        isLoadingPhotos = true
+        isLoadingMedia = true
         
         var failed = false
-        var loaded: [Photo] = []
+        var hasExtraVideos = false
+        var loaded: [PostMedia] = []
         
         for item in pickerItems
         {
-            if let data = try? await item.loadTransferable(type: Data.self),
-               let jpeg = await Task.detached(operation: { ImageResizer.jpeg(from: data, maxSize: 1600) }).value,
-               let image = UIImage(data: jpeg)
-            {
-                loaded.append(Photo(data: jpeg, image: image))
-            }
+            if item.isVideo, (media + loaded).count(where: { $0.kind == .video }) >= PostRequest.maxVideos { hasExtraVideos = true }
+            else if let ready = await prepare(item) { loaded.append(ready) }
             else { failed = true }
         }
         
         guard !Task.isCancelled else { return }
         
-        photos += loaded.prefix(PostRequest.maxPhotos - photos.count)
-        isLoadingPhotos = false
+        media += loaded.prefix(PostRequest.maxMedia - media.count)
+        isLoadingMedia = false
         pickerItems = []
         
-        if failed { alert = AppAlert(title: tr("Foto no disponible"), message: tr("Alguna foto no se pudo abrir. Prueba con otra.")) }
+        if failed { alert = AppAlert(title: tr("Archivo no disponible"), message: tr("Alguna foto o vídeo no se pudo abrir. Prueba con otro.")) }
+        else if hasExtraVideos { alert = AppAlert(title: tr("Demasiados vídeos"), message: tr("Puedes añadir hasta \(PostRequest.maxVideos) vídeos por publicación.")) }
+    }
+    
+    private func prepare(_ item: PhotosPickerItem) async -> PostMedia?
+    {
+        if item.isVideo
+        {
+            guard let video = try? await item.loadTransferable(type: PickedVideo.self) else { return nil }
+            defer { try? FileManager.default.removeItem(at: video.url) }
+            return try? await VideoCompressor.media(from: video.url)
+        }
+        
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let jpeg = await Task.detached(operation: { ImageResizer.jpeg(from: data, maxSize: 1600) }).value,
+              let image = UIImage(data: jpeg)
+        else { return nil }
+        
+        return PostMedia(kind: .photo, data: jpeg, preview: image)
     }
     
     // MARK: - Walk
@@ -259,7 +287,7 @@ struct CreatePostView: View
             do
             {
                 let text = description.trimmed
-                try await PostRequest.shared.publish(title: title.trimmed, description: text.isEmpty ? nil : text, photos: photos.map(\.data), walkId: walk?.id)
+                try await PostRequest.shared.publish(title: title.trimmed, description: text.isEmpty ? nil : text, media: media, walkId: walk?.id)
                 await onPublish()
                 dismiss()
             }
@@ -269,5 +297,14 @@ struct CreatePostView: View
                 alert = AppAlert(title: tr("No se pudo publicar"), message: tr("Revisa tu conexión e inténtalo de nuevo."))
             }
         }
+    }
+}
+
+private extension PhotosPickerItem
+{
+    /// Las Live Photos llevan un vídeo dentro, pero cuentan como foto.
+    var isVideo: Bool
+    {
+        supportedContentTypes.contains { $0.conforms(to: .movie) } && !supportedContentTypes.contains { $0.conforms(to: .image) }
     }
 }

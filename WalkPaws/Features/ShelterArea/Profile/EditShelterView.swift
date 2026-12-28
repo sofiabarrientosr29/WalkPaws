@@ -33,7 +33,7 @@ struct EditShelterView: View
                 
                 FormField(title: tr("Foto de portada")) { ShelterPhotoField(url: shelter.banner_image_url, height: 160, data: $cover, onError: showPhotoError) }
                 FormField(title: tr("Foto de perfil")) { ShelterPhotoField(url: shelter.profile_image_url, height: 120, data: $photo, onError: showPhotoError).frame(width: 120) }
-                FormField(title: tr("Teléfono")) { AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone) }
+                FormField(title: tr("Teléfono")) { PhoneField(phone: $phone) }
                 FormField(title: tr("Sobre el refugio")) { SketchTextArea(placeholder: tr("Vuestra historia, horarios, qué necesitáis..."), text: $description, limit: 600, lines: 4...10) }
                 
                 Text("Para cambiar el nombre o la dirección, escríbenos: los comprobamos antes.")
@@ -67,7 +67,7 @@ struct EditShelterView: View
             
             do
             {
-                try await ShelterAccountRequest.shared.updateShelter(shelter, description: description.trimmed, phone: phone.trimmed == "+" ? "" : phone.trimmed, photo: photo, cover: cover)
+                try await ShelterAccountRequest.shared.updateShelter(shelter, description: description.trimmed, phone: phone.trimmed, photo: photo, cover: cover)
                 await store.load()
                 dismiss()
             }
