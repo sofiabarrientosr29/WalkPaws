@@ -2,27 +2,42 @@ import SwiftUI
 
 struct ProfileView: View
 {
-    private enum Tab { case walks, donations }
-    
-    private struct Selection: Identifiable
+    private enum Tab: CaseIterable
     {
-        let dog: Dog
-        let shelter: Shelter
-        var id: UUID { dog.id }
+        case walks, favorites, achievements, donations
+        
+        var title: String
+        {
+            switch self
+            {
+            case .walks: tr("Mis paseos")
+            case .favorites: tr("Favoritos")
+            case .achievements: tr("Logros")
+            case .donations: tr("Donaciones")
+            }
+        }
+        
+        var icon: String
+        {
+            switch self
+            {
+            case .walks: "pawprint.fill"
+            case .favorites: "heart.fill"
+            case .achievements: "medal.fill"
+            case .donations: "gift.fill"
+            }
+        }
     }
     
     let viewModel: ProfileViewModel
     @Binding var isScrolled: Bool
     let onWalk: () -> Void
     
-    @Environment(AppSession.self) private var appSession
     @Environment(WalkSession.self) private var walkSession
+    @Environment(Router.self) private var router
     
     @State private var tab: Tab = .walks
-    @State private var selected: Selection?
-    @State private var isEditing = false
-    @State private var isConfirmingLogout = false
-    @State private var isLoggingOut = false
+    @State private var walksPublic: Bool?
     @State private var alert: AppAlert?
     
     var body: some View
@@ -37,10 +52,11 @@ struct ProfileView: View
                     totals
                     points
                     history
+                    settings(profile)
                 }
                 else if viewModel.hasError
                 {
-                    DoodleMessage(image: "art_dog_search", title: "Hemos perdido el rastro", message: "No se pudo cargar tu perfil. Desliza hacia abajo para reintentar.")
+                    DoodleMessage(image: .dogSearch, title: tr("Hemos perdido el rastro"), message: tr("No se pudo cargar tu perfil. Desliza hacia abajo para reintentar."))
                         .padding(.top, 40)
                 }
                 else
@@ -48,7 +64,11 @@ struct ProfileView: View
                     ProgressView().tint(Colors.darkGreen).padding(.top, 120)
                 }
                 
-                if viewModel.hasLoaded { logoutButton }
+                if viewModel.hasLoaded
+                {
+                    LogoutButton(blocked: walkSession.active == nil ? nil : AppAlert(title: tr("Paseo en curso"), message: tr("Termina o cancela tu paseo antes de cerrar sesión.")))
+                        .padding(.top, 8)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 20)
@@ -59,14 +79,6 @@ struct ProfileView: View
         .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y > 0 }) { isScrolled = $1 }
         .task { await viewModel.load() }
         .appAlert($alert)
-        .sheet(isPresented: $isEditing)
-        {
-            if let profile = viewModel.profile
-            {
-                EditProfileView(profile: profile, avatar: viewModel.avatar) { await viewModel.load() }
-            }
-        }
-        .sheet(item: $selected, onDismiss: { Task { await viewModel.load() } }) { DogDetailView(dog: $0.dog, shelter: $0.shelter) }
     }
     
     // MARK: - Sections
@@ -97,15 +109,20 @@ struct ProfileView: View
                 .minimumScaleFactor(0.7)
                 .padding(.top, 2)
             
+            ProfileIntro(city: profile.city, bio: profile.bio)
+            
             if let date = profile.created_at
             {
-                Text("En WalkPaws desde \(date.formatted(.dateTime.month(.wide).year()))")
+                Text("En WalkPaws desde \(date.formatted(.dateTime.month(.wide).year().locale(AppLanguage.shared.locale)))")
                     .font(Fonts.Manrope.regular(13))
                     .foregroundStyle(Colors.gray)
                     .padding(.top, 4)
             }
             
-            Button { isEditing = true } label:
+            FollowCounts(counts: viewModel.counts) { kind in router.open { FollowListView(kind: kind) } }
+                .padding(.top, 12)
+            
+            Button { router.open { EditProfileView(profile: profile, avatar: viewModel.avatar) { await viewModel.load() } } } label:
             {
                 Label("Editar perfil", systemImage: "pencil")
                     .font(Fonts.Manrope.bold(15))
@@ -127,11 +144,11 @@ struct ProfileView: View
     {
         HStack(spacing: 0)
         {
-            total(viewModel.walks.count.formatted(), viewModel.walks.count == 1 ? "Paseo" : "Paseos")
+            total(viewModel.walks.count.formatted(.number.locale(AppLanguage.shared.locale)), viewModel.walks.count == 1 ? tr("Paseo") : tr("Paseos"))
             separator
-            total((Double(viewModel.meters) / 1000).formatted(.number.precision(.fractionLength(1))), "Kilómetros")
+            total((Double(viewModel.meters) / 1000).formatted(.number.precision(.fractionLength(1)).locale(AppLanguage.shared.locale)), tr("Kilómetros"))
             separator
-            total(viewModel.duration.durationText, "Tiempo")
+            total(viewModel.duration.durationText, tr("Tiempo"))
         }
         .padding(.vertical, 14)
         .background(Colors.darkGreen, in: SketchShape(radius: 20, seed: 12, wobble: 1.6))
@@ -177,8 +194,8 @@ struct ProfileView: View
             
             VStack(alignment: .trailing, spacing: 6)
             {
-                pointsLine("Ganados", viewModel.earnedPoints)
-                pointsLine("Donados", viewModel.donatedPoints)
+                pointsLine(tr("Ganados"), viewModel.earnedPoints)
+                pointsLine(tr("Donados"), viewModel.donatedPoints)
             }
         }
         .padding(16)
@@ -200,11 +217,21 @@ struct ProfileView: View
     {
         LazyVStack(spacing: 14)
         {
-            HStack(spacing: 14)
+            ScrollView(.horizontal, showsIndicators: false)
             {
-                SketchOption(title: "Mis paseos", icon: Image("icn_paw_darkGreen"), isSelected: tab == .walks, seed: 2) { tab = .walks }
-                SketchOption(title: "Donaciones", icon: Image(systemName: "heart.fill"), isSelected: tab == .donations, seed: 3) { tab = .donations }
+                HStack(spacing: 10)
+                {
+                    ForEach(Tab.allCases, id: \.self)
+                    {
+                        item in
+                        Button { tab = item } label: { SketchChip(title: item.title, icon: item.icon, isOn: tab == item) }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(tab == item ? .isSelected : [])
+                    }
+                }
+                .padding(.vertical, 2)
             }
+            .scrollClipDisabled()
             .padding(.bottom, 4)
             
             switch tab
@@ -212,8 +239,8 @@ struct ProfileView: View
             case .walks:
                 if viewModel.walks.isEmpty
                 {
-                    DoodleMessage(image: "art_dog_walk", title: "Tu primer paseo te espera", message: "Aquí verás todos los perros que pasees.")
-                    PrimaryButton(title: "Comenzar paseo", action: onWalk)
+                    DoodleMessage(image: .dogWalk, title: tr("Tu primer paseo te espera"), message: tr("Aquí verás todos los perros que pasees."))
+                    PrimaryButton(title: tr("Comenzar paseo"), action: onWalk)
                 }
                 
                 ForEach(viewModel.walks)
@@ -222,10 +249,27 @@ struct ProfileView: View
                     row(walk.dog, walk.shelter) { WalkRow(walk: walk) }
                 }
                 
+            case .favorites:
+                if viewModel.favorites.isEmpty
+                {
+                    DoodleMessage(image: .dogSit, title: tr("Aún no tienes favoritos"), message: tr("Toca el corazón en la ficha de un perro para guardarlo aquí."))
+                }
+                
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14)
+                {
+                    ForEach(viewModel.favorites) { dog in row(dog, dog.shelter) { DogCard(dog: dog) } }
+                }
+                
+            case .achievements:
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14)
+                {
+                    ForEach(Achievement.all(walks: viewModel.walks, donated: viewModel.donatedPoints)) { AchievementCard(achievement: $0) }
+                }
+                
             case .donations:
                 if viewModel.donations.isEmpty
                 {
-                    DoodleMessage(image: "art_dog_sit", title: "Aún no has donado", message: "Entra en la ficha de un perro para regalarle tus puntos.")
+                    DoodleMessage(image: .dogSit, title: tr("Aún no has donado"), message: tr("Entra en la ficha de un perro para regalarle tus puntos."))
                 }
                 
                 ForEach(viewModel.donations)
@@ -242,48 +286,57 @@ struct ProfileView: View
     {
         Button
         {
-            if let dog, let shelter { selected = Selection(dog: dog, shelter: shelter) }
+            if let dog, let shelter { router.open(dog, shelter) }
         }
         label: { content() }
         .buttonStyle(.plain)
     }
     
-    // MARK: - Logout
-    private var logoutButton: some View
+    // MARK: - Settings
+    private func settings(_ profile: Profile) -> some View
     {
-        Button("Cerrar sesión")
+        VStack(alignment: .leading, spacing: 14)
         {
-            if walkSession.active == nil { isConfirmingLogout = true }
-            else { alert = AppAlert(title: "Paseo en curso", message: "Termina o cancela tu paseo antes de cerrar sesión.") }
+            Text("Ajustes")
+                .font(Fonts.hand(22))
+                .foregroundStyle(Colors.darkGreen)
+                .accessibilityAddTraits(.isHeader)
+            
+            Toggle(isOn: Binding(get: { walksPublic ?? profile.walks_public }, set: setWalksPublic))
+            {
+                VStack(alignment: .leading, spacing: 2)
+                {
+                    Text("Paseos públicos").font(Fonts.Manrope.bold(16)).foregroundStyle(Colors.darkGreen)
+                    
+                    Text("Los demás verán en tu perfil a quién paseas, dónde y cuándo. El recorrido no se muestra.")
+                        .font(Fonts.Manrope.medium(13))
+                        .foregroundStyle(Colors.gray)
+                }
+            }
+            .tint(Colors.orange)
+            .disabled(walksPublic != nil)
+            
+            LanguageRow()
         }
-        .font(Fonts.Manrope.bold(15))
-        .foregroundStyle(Colors.gray)
-        .underline()
-        .disabled(isLoggingOut)
-        .padding(.top, 8)
-        .confirmationDialog("¿Cerrar sesión?", isPresented: $isConfirmingLogout, titleVisibility: .visible)
-        {
-            Button("Cerrar sesión", role: .destructive, action: logout)
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .sketchCard(seed: 47)
     }
     
-    private func logout()
+    /// El interruptor cambia al momento y vuelve atrás si no se pudo guardar.
+    private func setWalksPublic(_ isPublic: Bool)
     {
-        isLoggingOut = true
+        walksPublic = isPublic
         
         Task
         {
-            defer { isLoggingOut = false }
+            defer { walksPublic = nil }
             
-            do
-            {
-                try await AuthRequest.shared.logout()
-                appSession.didLogout()
-            }
+            do { try await viewModel.setWalksPublic(isPublic) }
             catch
             {
-                print("ERROR LOGOUT:", error)
-                alert = AppAlert(title: "Error", message: "No se pudo cerrar la sesión. Inténtalo de nuevo.")
+                print("ERROR WALKS PUBLIC:", error)
+                alert = AppAlert(title: tr("No se pudo guardar"), message: tr("Revisa tu conexión e inténtalo de nuevo."))
             }
         }
     }

@@ -2,6 +2,12 @@ import SwiftUI
 
 struct RegisterView: View
 {
+    /// El registro de refugio crea la cuenta de la persona de contacto; los datos del refugio se piden después.
+    let isShelter: Bool
+    let onConfirmEmail: () -> Void
+    
+    @Environment(AppSession.self) private var session
+    
     @State private var firstName = ""
     @State private var lastName = ""
     @State private var email = ""
@@ -14,25 +20,29 @@ struct RegisterView: View
     
     var body: some View
     {
-        AuthScaffold(title: "Crear Cuenta", description: Text("Únete a WalkPaws y empieza a hacer la diferencia"))
+        AuthScaffold(
+            title: isShelter ? tr("Cuenta de refugio") : tr("Crear Cuenta"),
+            description: isShelter ? Text("Paso 1 de 2. ¿Quién va a llevar la cuenta?") : Text("Únete a WalkPaws y empieza a hacer la diferencia"),
+            drawing: isShelter ? .hero : .dogWalk
+        )
         {
-            VStack(alignment: .leading, spacing: 12)
+            VStack(alignment: .leading, spacing: 14)
             {
                 HStack(spacing: 12)
                 {
-                    AppTextField(placeholder: "Nombre", icon: "icn_user", text: $firstName)
-                    AppTextField(placeholder: "Apellidos", icon: "icn_user", text: $lastName)
+                    AppTextField(placeholder: tr("Nombre"), icon: "icn_user", text: $firstName)
+                    AppTextField(placeholder: tr("Apellidos"), icon: "icn_user", text: $lastName)
                 }
                 
-                AppTextField(placeholder: "Correo electrónico", icon: "icn_email", kind: .email, text: $email)
-                AppTextField(placeholder: "Número de teléfono", icon: "icn_phone", kind: .phone, text: $phone)
-                AppTextField(placeholder: "Contraseña", icon: "icn_lock", kind: .password, text: $password)
-                AppTextField(placeholder: "Confirmar Contraseña", icon: "icn_lock", kind: .password, text: $passwordConfirmation)
+                AppTextField(placeholder: tr("Correo electrónico"), icon: "icn_email", kind: .email, text: $email)
+                AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone)
+                AppTextField(placeholder: tr("Contraseña"), icon: "icn_lock", kind: .password, text: $password)
+                AppTextField(placeholder: tr("Confirmar Contraseña"), icon: "icn_lock", kind: .password, text: $passwordConfirmation)
                 
                 termsButton
                 
-                PrimaryButton(title: "Registrarse", isLoading: isLoading, action: register)
-                    .padding(.top, 22)
+                PrimaryButton(title: isShelter ? tr("Continuar") : tr("Registrarse"), isLoading: isLoading, action: register)
+                    .padding(.top, 10)
             }
         }
         .appAlert($alert)
@@ -65,25 +75,25 @@ struct RegisterView: View
         
         guard !fields.contains(""), phone.trimmed != "+" else
         {
-            alert = AppAlert(title: "Campos incompletos", message: "Por favor, rellena todos los campos.")
+            alert = AppAlert(title: tr("Campos incompletos"), message: tr("Por favor, rellena todos los campos."))
             return
         }
         
         guard isTermsAccepted else
         {
-            alert = AppAlert(title: "Política de privacidad", message: "Debes aceptar la política de privacidad.")
+            alert = AppAlert(title: tr("Política de privacidad"), message: tr("Debes aceptar la política de privacidad."))
             return
         }
         
         guard EmailValidator.isValid(email.trimmed) else
         {
-            alert = AppAlert(title: "Email no válido", message: "Por favor, introduce un correo electrónico válido.")
+            alert = AppAlert(title: tr("Email no válido"), message: tr("Por favor, introduce un correo electrónico válido."))
             return
         }
         
         guard password.trimmed == passwordConfirmation.trimmed else
         {
-            alert = AppAlert(title: "Contraseñas distintas", message: "Las contraseñas no coinciden.")
+            alert = AppAlert(title: tr("Contraseñas distintas"), message: tr("Las contraseñas no coinciden."))
             return
         }
         
@@ -95,22 +105,32 @@ struct RegisterView: View
             
             do
             {
-                try await AuthRequest.shared.register(
+                let hasSession = try await AuthRequest.shared.register(
                     firstName: firstName.trimmed,
                     lastName: lastName.trimmed,
                     email: email.trimmed.lowercased(),
                     phone: phone.trimmed,
-                    password: password.trimmed
+                    password: password.trimmed,
+                    asShelter: isShelter
                 )
                 
-                alert = AppAlert(title: "Registro correcto", message: "Usuario creado correctamente.")
+                if hasSession { await session.refresh() }
+                else
+                {
+                    alert = .confirm(
+                        tr("Registro correcto"),
+                        message: isShelter ? tr("Confirma tu email y entra para enviar los datos del refugio.") : tr("Confirma tu email y ya puedes entrar."),
+                        accept: tr("Entendido"),
+                        action: onConfirmEmail
+                    )
+                }
             }
             catch
             {
-                alert = AppAlert(title: "Error al registrarse", message: error.localizedDescription)
+                alert = AppAlert(title: tr("Error al registrarse"), message: error.localizedDescription)
             }
         }
     }
 }
 
-#Preview { RegisterView() }
+#Preview { RegisterView(isShelter: false, onConfirmEmail: {}).environment(AppSession()) }

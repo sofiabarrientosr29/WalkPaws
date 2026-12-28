@@ -10,29 +10,12 @@ struct WalkRow: View
         {
             HistoryHeader(dog: walk.dog, shelter: walk.shelter, date: walk.started_at, points: walk.points, sign: "+")
             
-            HStack(spacing: 10)
-            {
-                fact((Double(walk.distance_m) / 1000).formatted(.number.precision(.fractionLength(2))) + " km", icon: "point.bottomleft.forward.to.point.topright.scurvepath")
-                fact(walk.duration.durationText, icon: "clock")
-            }
+            WalkFacts(meters: walk.distance_m, duration: walk.duration)
         }
         .padding(12)
         .sketchCard(seed: UInt64(walk.distance_m % 50 + 70))
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-    }
-    
-    private func fact(_ text: String, icon: String) -> some View
-    {
-        HStack(spacing: 6)
-        {
-            Image(systemName: icon).foregroundStyle(Colors.orange).accessibilityHidden(true)
-            Text(text).foregroundStyle(Colors.darkGreen)
-        }
-        .font(Fonts.Manrope.bold(14))
-        .frame(maxWidth: .infinity)
-        .frame(height: 34)
-        .background(Colors.superLightGreen, in: .capsule)
     }
 }
 
@@ -72,7 +55,7 @@ private struct HistoryHeader: View
             
             VStack(alignment: .leading, spacing: 2)
             {
-                Text(dog?.name ?? "Perro")
+                Text(dog?.name ?? tr("Perro"))
                     .font(Fonts.hand(18))
                     .foregroundStyle(Colors.darkGreen)
                 
@@ -92,7 +75,7 @@ private struct HistoryHeader: View
             
             VStack(spacing: 0)
             {
-                Text(sign + points.formatted()).font(Fonts.hand(20))
+                Text(sign + points.formatted(.number.locale(AppLanguage.shared.locale))).font(Fonts.hand(20))
                 Text(points == 1 ? "punto" : "puntos").font(Fonts.Manrope.medium(11))
             }
             .foregroundStyle(Colors.darkGreen)

@@ -1,14 +1,14 @@
 import SwiftUI
 
-struct MainTabBar: View
+struct MainTabBar<Tab: TabItem>: View
 {
-    @Binding var selection: MainTab
+    @Binding var selection: Tab
     
     var body: some View
     {
         HStack(spacing: 0)
         {
-            ForEach(MainTab.allCases, id: \.self) { item($0) }
+            ForEach(Tab.allCases, id: \.self) { item($0) }
         }
         .padding(.top, 10)
         .padding(.horizontal, 4)
@@ -16,7 +16,7 @@ struct MainTabBar: View
         .overlay(alignment: .top) { Colors.leaf.frame(height: 1) }
     }
     
-    private func item(_ tab: MainTab) -> some View
+    private func item(_ tab: Tab) -> some View
     {
         let isSelected = tab == selection
         
@@ -24,9 +24,10 @@ struct MainTabBar: View
         {
             VStack(spacing: 3)
             {
-                Image(tab.icon(isSelected: isSelected))
+                tab.icon(isSelected: isSelected)
                     .resizable()
                     .scaledToFit()
+                    .foregroundStyle(isSelected ? Colors.darkGreen : Colors.lightGreenFooter)
                     .frame(width: 30, height: 30)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 3)

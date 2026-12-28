@@ -1,7 +1,7 @@
 import ImageIO
 import UIKit
 
-enum ImageResizer
+nonisolated enum ImageResizer
 {
     /// Reduce la foto y la convierte a JPEG. También elimina datos ocultos como la ubicación.
     static func jpeg(from data: Data, maxSize: Int = 800) -> Data?

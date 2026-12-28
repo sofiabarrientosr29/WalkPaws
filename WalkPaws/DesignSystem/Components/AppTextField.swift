@@ -38,10 +38,10 @@ struct AppTextField: View
                 eyeButton
             }
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 12)
         .frame(maxWidth: .infinity)
         .frame(height: 54)
-        .background(Colors.grayGreen, in: .rect(cornerRadius: 13))
+        .sketchCard(lineWidth: 1.6, radius: 16, seed: UInt64(placeholder.count + 3), offset: 2)
     }
     
     private var prompt: Text

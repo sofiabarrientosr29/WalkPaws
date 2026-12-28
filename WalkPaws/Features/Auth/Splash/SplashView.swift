@@ -2,20 +2,20 @@ import SwiftUI
 
 struct SplashView: View
 {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isShown = false
+    
     var body: some View
     {
-        GeometryReader
+        VStack(spacing: 6)
         {
-            proxy in
-            Image("logo")
-                .resizable()
-                .scaledToFit()
-                .frame(height: proxy.size.height * 0.25)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            DoodleArt(.dogSit).frame(height: 210)
+            Text("WalkPaws").font(Fonts.hand(44)).foregroundStyle(Colors.darkGreen)
         }
-        .ignoresSafeArea()
-        .background { AuthBackground() }
-        .accessibilityLabel("WalkPaws")
+        .scaleEffect(isShown || reduceMotion ? 1 : 0.8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Colors.beis)
+        .onAppear { withAnimation(.spring(duration: 0.6, bounce: 0.45)) { isShown = true } }
     }
 }
 

@@ -12,29 +12,31 @@ struct CodePasswordView: View
     
     var body: some View
     {
-        AuthScaffold(title: "Código", description: Text("Introduce el código enviado a \(Text(verbatim: email).font(Fonts.Manrope.bold(16)))"))
+        ZStack
         {
-            VStack(spacing: 0)
+            AuthScaffold(title: tr("Código"), description: Text("Introduce el código enviado a \(Text(verbatim: email).font(Fonts.Manrope.bold(16)))"))
             {
-                CodeField(code: $code)
-                
-                PrimaryButton(title: "Confirmar", isLoading: isLoading, action: verify)
-                    .padding(.top, 30)
-                
-                VStack(spacing: 4)
+                VStack(spacing: 34)
                 {
-                    Text("¿No te ha llegado el código?")
-                        .font(Fonts.Manrope.bold(17))
-                        .foregroundStyle(Colors.lightGreen)
-                    
-                    Button("Reenviar código", action: resend)
-                        .font(Fonts.Manrope.bold(15))
-                        .foregroundStyle(Colors.darkGreen)
-                        .disabled(isResending)
+                    CodeField(code: $code)
+                    PrimaryButton(title: tr("Confirmar"), isLoading: isLoading, action: verify)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 16)
             }
+            
+            // Al pie de la pantalla, lejos del botón principal. El teclado lo tapa.
+            Button(action: resend)
+            {
+                Text("¿No te ha llegado? \(Text("Reenviar código").font(Fonts.Manrope.bold(15)).underline())")
+                    .font(Fonts.Manrope.medium(15))
+                    .foregroundStyle(Colors.darkGreen)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .disabled(isResending)
+            .padding(.bottom, 70)
+            .frame(maxHeight: .infinity, alignment: .bottom)
+            .ignoresSafeArea(.keyboard)
         }
         .appAlert($alert)
     }
@@ -43,7 +45,7 @@ struct CodePasswordView: View
     {
         guard code.count == CodeField.length else
         {
-            alert = AppAlert(title: "Código incompleto", message: "Introduce los 5 números del código.")
+            alert = AppAlert(title: tr("Código incompleto"), message: tr("Introduce los 5 números del código."))
             return
         }
         
@@ -60,7 +62,7 @@ struct CodePasswordView: View
             }
             catch
             {
-                alert = AppAlert(title: "Código incorrecto", message: "El código no es válido o ha caducado.")
+                alert = AppAlert(title: tr("Código incorrecto"), message: tr("El código no es válido o ha caducado."))
             }
         }
     }
@@ -76,11 +78,11 @@ struct CodePasswordView: View
             do
             {
                 try await AuthRequest.shared.sendRecoveryCode(email: email)
-                alert = AppAlert(title: "Código enviado", message: "Te hemos enviado un nuevo código.")
+                alert = AppAlert(title: tr("Código enviado"), message: tr("Te hemos enviado un nuevo código."))
             }
             catch
             {
-                alert = AppAlert(title: "Error", message: "Ha habido un problema al enviar el correo.")
+                alert = AppAlert(title: tr("Error"), message: tr("Ha habido un problema al enviar el correo."))
             }
         }
     }

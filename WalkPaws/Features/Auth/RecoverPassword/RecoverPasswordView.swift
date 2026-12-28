@@ -16,12 +16,12 @@ struct RecoverPasswordView: View
     
     var body: some View
     {
-        AuthScaffold(title: "Recuperar Contraseña", description: Text("Introduce tu correo electrónico y te enviaremos un código para recuperar el acceso a tu cuenta"))
+        AuthScaffold(title: tr("Recuperar Contraseña"), description: Text("Introduce tu correo electrónico y te enviaremos un código para recuperar el acceso a tu cuenta"))
         {
             VStack(spacing: 30)
             {
-                AppTextField(placeholder: "Correo electrónico", icon: "icn_email", kind: .email, text: $email)
-                PrimaryButton(title: "Enviar código", isLoading: isLoading, action: sendCode)
+                AppTextField(placeholder: tr("Correo electrónico"), icon: "icn_email", kind: .email, text: $email)
+                PrimaryButton(title: tr("Enviar código"), isLoading: isLoading, action: sendCode)
             }
         }
         .appAlert($alert)
@@ -33,13 +33,13 @@ struct RecoverPasswordView: View
         
         guard !email.isEmpty else
         {
-            alert = AppAlert(title: "Campos incompletos", message: "Por favor, introduce tu correo electrónico.")
+            alert = AppAlert(title: tr("Campos incompletos"), message: tr("Por favor, introduce tu correo electrónico."))
             return
         }
         
         guard EmailValidator.isValid(email) else
         {
-            alert = AppAlert(title: "Email no válido", message: "Por favor, introduce un correo electrónico válido.")
+            alert = AppAlert(title: tr("Email no válido"), message: tr("Por favor, introduce un correo electrónico válido."))
             return
         }
         
@@ -56,7 +56,7 @@ struct RecoverPasswordView: View
             }
             catch
             {
-                alert = AppAlert(title: "Error", message: "Ha habido un problema al enviar el correo.")
+                alert = AppAlert(title: tr("Error"), message: tr("Ha habido un problema al enviar el correo."))
             }
         }
     }

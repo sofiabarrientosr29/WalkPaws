@@ -5,7 +5,7 @@ struct SearchView: View
     @Bindable var viewModel: SearchViewModel
     @Binding var isScrolled: Bool
     
-    @State private var selected: Shelter?
+    @Environment(Router.self) private var router
     
     var body: some View
     {
@@ -21,13 +21,15 @@ struct SearchView: View
                 
                 if viewModel.query.type == .shelters
                 {
-                    ShelterFilterBar(viewModel: viewModel)
+                    ShelterFilterBar(filters: $viewModel.filters, cities: viewModel.cities) { if $0 == .nearby { viewModel.location.request() } }
                     
-                    if viewModel.filters.contains(.nearby), viewModel.location.isDenied
+                    if viewModel.filters.options.contains(.nearby), viewModel.location.isDenied
                     {
-                        LocationNotice(message: "Activa la ubicación para ordenar por cercanía.").padding(.horizontal, 20)
+                        LocationNotice(message: tr("Activa la ubicación para ordenar por cercanía.")).padding(.horizontal, 20)
                     }
                 }
+                
+                if viewModel.query.type == .dogs { DogFilterBar(filters: $viewModel.dogFilters, cities: viewModel.dogCities) }
                 
                 results.padding(.horizontal, 20)
             }
@@ -39,7 +41,6 @@ struct SearchView: View
         .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y > 0 }) { isScrolled = $1 }
         .task(id: viewModel.query) { await viewModel.search() }
         .task { await viewModel.loadFollowing() }
-        .sheet(item: $selected, onDismiss: { Task { await viewModel.search() } }) { ShelterDetailView(shelter: $0) }
     }
     
     @ViewBuilder
@@ -72,8 +73,26 @@ struct SearchView: View
                     {
                         Task { await viewModel.toggleFollow(shelter) }
                     }
-                    .onTapGesture { selected = shelter }
-                    .accessibilityAction(named: "Ver refugio") { selected = shelter }
+                    .onTapGesture { router.open(shelter) }
+                    .accessibilityAction(named: "Ver refugio") { router.open(shelter) }
+                }
+            }
+        }
+        else if viewModel.query.type == .dogs
+        {
+            let dogs = viewModel.visibleDogs
+            
+            Text(dogs.count == 1 ? "1 perro" : "\(dogs.count) perros")
+                .font(Fonts.hand(18))
+                .foregroundStyle(Colors.darkGreen)
+            
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 16)
+            {
+                ForEach(dogs)
+                {
+                    dog in
+                    Button { if let shelter = dog.shelter { router.open(dog, shelter) } } label: { DogCard(dog: dog) }
+                        .buttonStyle(.plain)
                 }
             }
         }
@@ -86,6 +105,7 @@ struct SearchView: View
                     profile in
                     UserCard(
                         profile: profile,
+                        avatarURL: profile.avatar_path.flatMap { viewModel.avatarURLs[$0] },
                         isFollowing: viewModel.followingIds.contains(profile.id),
                         isLoading: viewModel.loadingFollowIds.contains(profile.id),
                         isMe: profile.id == viewModel.currentUserId
@@ -93,6 +113,8 @@ struct SearchView: View
                     {
                         Task { await viewModel.toggleFollow(profile) }
                     }
+                    .onTapGesture { router.open(profile) }
+                    .accessibilityAction(named: "Ver perfil") { router.open(profile) }
                 }
             }
         }
@@ -109,19 +131,19 @@ struct SearchView: View
         {
             VStack(spacing: 14)
             {
-                DoodleMessage(image: "art_dog_search", title: "Hemos perdido el rastro", message: "No se pudieron cargar los datos.")
-                textButton("Reintentar") { Task { await viewModel.search() } }
+                DoodleMessage(image: .dogSearch, title: tr("Hemos perdido el rastro"), message: tr("No se pudieron cargar los datos."))
+                textButton(tr("Reintentar")) { Task { await viewModel.search() } }
             }
         }
         else
         {
             VStack(spacing: 14)
             {
-                DoodleMessage(image: "art_dog_search", title: "Aquí no huele a nada", message: "Prueba con otra búsqueda.")
+                DoodleMessage(image: .dogSearch, title: tr("Aquí no huele a nada"), message: tr("Prueba con otra búsqueda."))
                 
-                if viewModel.query.type == .shelters, viewModel.hasFilters
+                if viewModel.hasFilters
                 {
-                    textButton("Quitar filtros") { viewModel.clearFilters() }
+                    textButton(tr("Quitar filtros")) { viewModel.clearFilters() }
                 }
             }
         }

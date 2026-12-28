@@ -2,6 +2,11 @@ import CoreLocation
 import Foundation
 import Supabase
 
+private nonisolated struct RouteRow: Decodable
+{
+    let route: [[Double]]?
+}
+
 class WalkRequest
 {
     static let shared = WalkRequest()
@@ -37,6 +42,12 @@ class WalkRequest
         return try await query.order("started_at", ascending: false).execute().value
     }
     
+    /// Supabase solo los devuelve si esa persona los ha hecho públicos.
+    func getPublicWalks(of userId: UUID) async throws -> [Walk]
+    {
+        try await client.rpc("get_public_walks", params: ["p_user_id": userId.uuidString]).execute().value
+    }
+    
     // Supabase comprueba la distancia al refugio, la hora y los puntos.
     func start(dogId: UUID, at location: CLLocationCoordinate2D) async throws
     {
@@ -58,6 +69,29 @@ class WalkRequest
         ])
         .execute()
         .value
+    }
+    
+    /// Se guarda aparte: si falla, el paseo y sus puntos ya están a salvo.
+    func saveRoute(_ route: [[Double]], walkId: UUID) async throws
+    {
+        try await client.rpc("save_walk_route", params: [
+            "p_walk_id": AnyJSON.string(walkId.uuidString),
+            "p_route": .array(route.map { .array($0.map(AnyJSON.double)) })
+        ])
+        .execute()
+    }
+    
+    func getRoute(_ walkId: UUID) async throws -> [[Double]]
+    {
+        let row: RouteRow = try await client
+            .from("walks")
+            .select("route")
+            .eq("id", value: walkId.uuidString)
+            .single()
+            .execute()
+            .value
+        
+        return row.route ?? []
     }
     
     func cancel(_ walkId: UUID) async throws

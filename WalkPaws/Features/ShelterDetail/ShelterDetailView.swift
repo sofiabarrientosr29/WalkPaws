@@ -6,9 +6,11 @@ struct ShelterDetailView: View
     @State private var dogs: [Dog] = []
     @State private var isLoadingDogs = true
     @State private var hasDogsError = false
-    @State private var selectedDog: Dog?
     @State private var isUpdatingFollow = false
     @State private var alert: AppAlert?
+    
+    @Environment(Router.self) private var router
+    @Environment(AppSession.self) private var session
     
     init(shelter: Shelter)
     {
@@ -28,12 +30,13 @@ struct ShelterDetailView: View
                 
                 header
                 actions
+                if !session.isShelter { PrimaryButton(title: tr("Proponer una visita")) { router.open { VisitEditorView(shelter: shelter) } } }
                 
-                DetailSection(title: "Sus perros") { dogsGrid }
+                DetailSection(title: tr("Sus perros")) { dogsGrid }
                 
                 if let description = shelter.description, !description.isEmpty
                 {
-                    DetailSection(title: "Sobre el refugio")
+                    DetailSection(title: tr("Sobre el refugio"))
                     {
                         Text(description)
                             .font(Fonts.Manrope.medium(15))
@@ -47,13 +50,12 @@ struct ShelterDetailView: View
                     shelter.average_rating = $0.isEmpty ? nil : Double($0.map(\.rating).reduce(0, +)) / Double($0.count)
                 }
             }
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
         }
-        .background(Colors.beis)
-        .overlay(alignment: .topTrailing) { SheetCloseButton() }
-        .presentationDragIndicator(.visible)
+        .detailScreen()
         .appAlert($alert)
-        .sheet(item: $selectedDog, onDismiss: { Task { await loadDogs() } }) { DogDetailView(dog: $0, shelter: shelter) }
         .task { await loadDogs() }
     }
     
@@ -78,8 +80,11 @@ struct ShelterDetailView: View
             
             Spacer(minLength: 8)
             
-            FollowButton(isFollowing: shelter.is_following ?? false, isLoading: isUpdatingFollow, action: toggleFollow)
-                .padding(.top, 6)
+            if !session.isShelter
+            {
+                FollowButton(isFollowing: shelter.is_following ?? false, isLoading: isUpdatingFollow, action: toggleFollow)
+                    .padding(.top, 6)
+            }
         }
     }
     
@@ -87,8 +92,8 @@ struct ShelterDetailView: View
     {
         HStack(spacing: 14)
         {
-            if let url = shelter.directionsURL { link("Cómo llegar", icon: "map", url: url, fill: Colors.leaf) }
-            if let url = phoneURL { link("Llamar", icon: "phone", url: url, fill: Colors.softOrange) }
+            if let url = shelter.directionsURL { link(tr("Cómo llegar"), icon: "map", url: url, fill: Colors.leaf) }
+            if let url = phoneURL { link(tr("Llamar"), icon: "phone", url: url, fill: Colors.softOrange) }
         }
     }
     
@@ -125,7 +130,7 @@ struct ShelterDetailView: View
                 ForEach(dogs)
                 {
                     dog in
-                    Button { selectedDog = dog } label: { DogCard(dog: dog) }
+                    Button { router.open(dog, shelter) } label: { DogCard(dog: dog) }
                         .buttonStyle(.plain)
                 }
             }
@@ -175,7 +180,7 @@ struct ShelterDetailView: View
             }
             catch
             {
-                alert = AppAlert(title: "Error", message: "No se pudo actualizar. Inténtalo de nuevo.")
+                alert = AppAlert(title: tr("Error"), message: tr("No se pudo actualizar. Inténtalo de nuevo."))
             }
         }
     }

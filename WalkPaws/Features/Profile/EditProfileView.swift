@@ -10,6 +10,8 @@ struct EditProfileView: View
     @State private var firstName: String
     @State private var lastName: String
     @State private var phone: String
+    @State private var city: String
+    @State private var bio: String
     @State private var avatar: UIImage?
     @State private var change: ProfileRequest.AvatarChange = .none
     @State private var pickerItem: PhotosPickerItem?
@@ -26,6 +28,8 @@ struct EditProfileView: View
         _firstName = State(initialValue: profile.first_name)
         _lastName = State(initialValue: profile.last_name)
         _phone = State(initialValue: profile.phone ?? "")
+        _city = State(initialValue: profile.city ?? "")
+        _bio = State(initialValue: profile.bio ?? "")
         _avatar = State(initialValue: avatar)
     }
     
@@ -54,21 +58,25 @@ struct EditProfileView: View
                 
                 VStack(spacing: 14)
                 {
-                    field("Nombre") { AppTextField(placeholder: "Nombre", icon: "icn_user", text: $firstName) }
-                    field("Apellidos") { AppTextField(placeholder: "Apellidos", icon: "icn_user", text: $lastName) }
-                    field("Teléfono") { AppTextField(placeholder: "Número de teléfono", icon: "icn_phone", kind: .phone, text: $phone) }
+                    field(tr("Nombre")) { AppTextField(placeholder: tr("Nombre"), icon: "icn_user", text: $firstName) }
+                    field(tr("Apellidos")) { AppTextField(placeholder: tr("Apellidos"), icon: "icn_user", text: $lastName) }
+                    field(tr("Teléfono")) { AppTextField(placeholder: tr("Número de teléfono"), icon: "icn_phone", kind: .phone, text: $phone) }
+                    field(tr("Ciudad")) { AppTextField(placeholder: tr("¿Dónde vives? (opcional)"), icon: "icn_location", text: $city) }
+                    field(tr("Sobre ti")) { SketchTextArea(placeholder: tr("Cuéntales algo a los demás (opcional)"), text: $bio, limit: 200, lines: 3...6) }
+                    
+                    Text("Los demás ven tu nombre, tu foto, tu ciudad y lo que escribas sobre ti. Tu email y tu teléfono no.")
+                        .font(Fonts.Manrope.regular(13))
+                        .foregroundStyle(Colors.gray)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 
-                PrimaryButton(title: "Guardar", isLoading: isSaving, action: save)
+                PrimaryButton(title: tr("Guardar"), isLoading: isSaving, action: save)
                     .disabled(isLoadingPhoto)
             }
             .padding(24)
-            .padding(.top, 10)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Colors.beis)
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(isSaving)
+        .detailScreen(canSwipeBack: !isSaving)
         .appAlert($alert)
         .task(id: pickerItem) { await loadPhoto() }
     }
@@ -135,7 +143,7 @@ struct EditProfileView: View
         
         guard let data, let jpeg = ImageResizer.jpeg(from: data) else
         {
-            alert = AppAlert(title: "Foto no disponible", message: "No se pudo abrir esa foto. Prueba con otra.")
+            alert = AppAlert(title: tr("Foto no disponible"), message: tr("No se pudo abrir esa foto. Prueba con otra."))
             return
         }
         
@@ -147,7 +155,7 @@ struct EditProfileView: View
     {
         guard !firstName.trimmed.isEmpty, !lastName.trimmed.isEmpty else
         {
-            alert = AppAlert(title: "Campos incompletos", message: "Escribe tu nombre y tus apellidos.")
+            alert = AppAlert(title: tr("Campos incompletos"), message: tr("Escribe tu nombre y tus apellidos."))
             return
         }
         
@@ -159,13 +167,15 @@ struct EditProfileView: View
             
             do
             {
-                let phone = phone.trimmed
+                let phone = phone.trimmed, city = String(city.trimmed.prefix(60)), bio = bio.trimmed
                 
                 try await ProfileRequest.shared.updateMyProfile(
                     profile,
                     firstName: firstName.trimmed,
                     lastName: lastName.trimmed,
                     phone: phone.isEmpty || phone == "+" ? nil : phone,
+                    city: city.isEmpty ? nil : city,
+                    bio: bio.isEmpty ? nil : bio,
                     avatar: change
                 )
                 
@@ -175,7 +185,7 @@ struct EditProfileView: View
             catch
             {
                 print("ERROR UPDATE PROFILE:", error)
-                alert = AppAlert(title: "Error", message: "No se pudieron guardar los cambios. Inténtalo de nuevo.")
+                alert = AppAlert(title: tr("Error"), message: tr("No se pudieron guardar los cambios. Inténtalo de nuevo."))
             }
         }
     }

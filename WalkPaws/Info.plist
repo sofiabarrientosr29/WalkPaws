@@ -5,6 +5,9 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>en</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>WalkPaws usa tu ubicación para mostrarte los refugios cercanos y medir tus paseos.</string>

@@ -2,11 +2,11 @@ import Foundation
 
 nonisolated struct Dog: Decodable, Identifiable
 {
-    enum Sex: String, Decodable { case male, female }
-    enum Size: String, Decodable { case small, medium, large }
-    enum Energy: String, Decodable { case low, medium, high }
-    enum Coat: String, Decodable { case golden, brown, black, white, grey }
-    enum Status: String, Decodable { case available, recovering, not_walkable }
+    enum Sex: String, Decodable, CaseIterable { case male, female }
+    enum Size: String, Decodable, CaseIterable { case small, medium, large }
+    enum Energy: String, Decodable, CaseIterable { case low, medium, high }
+    enum Coat: String, Decodable, CaseIterable { case golden, brown, black, white, grey }
+    enum Status: String, Decodable, CaseIterable { case available, recovering, not_walkable }
     
     let id: UUID
     let shelter_id: UUID
@@ -27,6 +27,12 @@ nonisolated struct Dog: Decodable, Identifiable
     let points_received: Int
     let last_walk_at: Date?
     let walking_since: Date?
+    let operation_title: String?
+    let operation_cost: Int?
+    let operation_raised: Int
+    let operation_collected_at: Date?
+    /// Los que ya no están en el refugio solo se ven en el historial.
+    let archived_at: Date?
     
     /// Solo viene cuando se pide junto al perro.
     let shelter: Shelter?
@@ -38,40 +44,24 @@ nonisolated struct Dog: Decodable, Identifiable
         return Date.now.timeIntervalSince(walking_since) < 6 * 3600
     }
     
-    var canWalk: Bool { status == .available && !isWalking }
+    /// Lo que falta para pagar su operación. Un punto cuenta como un euro.
+    var operationLeft: Int? { operation_cost.map { max(0, $0 - operation_raised) } }
     
-    // MARK: - Textos
+    var canWalk: Bool { status == .available && !isWalking }
+}
+
+// MARK: - Textos
+@MainActor
+extension Dog
+{
     var statusText: String
     {
-        switch status
-        {
-        case .available: isWalking ? "De paseo" : "Disponible"
-        case .recovering: "Recuperándose"
-        case .not_walkable: "No puede pasear"
-        }
+        isWalking && status == .available ? tr("De paseo") : status.title
     }
     
-    var sexText: String { sex == .male ? "Macho" : "Hembra" }
-    
-    var sizeText: String
-    {
-        switch size
-        {
-        case .small: "Pequeño"
-        case .medium: "Mediano"
-        case .large: "Grande"
-        }
-    }
-    
-    var energyText: String
-    {
-        switch energy
-        {
-        case .low: "Baja"
-        case .medium: "Media"
-        case .high: "Alta"
-        }
-    }
+    var sexText: String { sex.title }
+    var sizeText: String { size.title }
+    var energyText: String { energy.title }
     
     private var birthday: Date?
     {
@@ -85,13 +75,77 @@ nonisolated struct Dog: Decodable, Identifiable
         let age = Calendar.current.dateComponents([.year, .month], from: birthday, to: .now)
         let years = age.year ?? 0, months = max(age.month ?? 0, 0)
         
-        if years > 0 { return years == 1 ? "1 año" : "\(years) años" }
-        return months == 1 ? "1 mes" : "\(months) meses"
+        if years > 0 { return years == 1 ? tr("1 año") : tr("\(years) años") }
+        return months == 1 ? tr("1 mes") : tr("\(months) meses")
     }
     
     var birthdayText: String?
     {
         // La fecha se guarda sin hora; en UTC no cambia de día.
-        birthday?.formatted(Date.FormatStyle(locale: Locale(identifier: "es_ES"), timeZone: .gmt).day().month(.wide))
+        birthday?.formatted(Date.FormatStyle(locale: AppLanguage.shared.locale, timeZone: .gmt).day().month(.wide))
+    }
+}
+
+@MainActor
+extension Dog.Sex
+{
+    var title: String { self == .male ? tr("Macho") : tr("Hembra") }
+}
+
+@MainActor
+extension Dog.Size
+{
+    var title: String
+    {
+        switch self
+        {
+        case .small: tr("Pequeño")
+        case .medium: tr("Mediano")
+        case .large: tr("Grande")
+        }
+    }
+}
+
+@MainActor
+extension Dog.Energy
+{
+    var title: String
+    {
+        switch self
+        {
+        case .low: tr("Baja")
+        case .medium: tr("Media")
+        case .high: tr("Alta")
+        }
+    }
+}
+
+@MainActor
+extension Dog.Status
+{
+    var title: String
+    {
+        switch self
+        {
+        case .available: tr("Disponible")
+        case .recovering: tr("Recuperándose")
+        case .not_walkable: tr("No puede pasear")
+        }
+    }
+}
+
+@MainActor
+extension Dog.Coat
+{
+    var title: String
+    {
+        switch self
+        {
+        case .golden: tr("Dorado")
+        case .brown: tr("Marrón")
+        case .black: tr("Negro")
+        case .white: tr("Blanco")
+        case .grey: tr("Gris")
+        }
     }
 }

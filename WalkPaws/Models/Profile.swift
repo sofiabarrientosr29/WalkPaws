@@ -18,7 +18,9 @@ nonisolated struct Profile: Codable, Identifiable
     let created_at: Date?
     let updated_at: Date?
     let avatar_path: String?
-    
+    let walks_public: Bool
+    let bio: String?
+    let city: String?
     
     var name: String
     {

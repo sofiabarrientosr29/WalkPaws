@@ -22,13 +22,11 @@ struct DogMarker: View
     
     var body: some View
     {
-        Image("dog_\(dog.coat.rawValue)_1")
-            .resizable()
-            .scaledToFit()
-            .padding(7)
+        DogPhoto(dog: dog, drawingPadding: 7)
             .frame(width: 60, height: 60)
-            .background(Colors.beis, in: .circle)
+            .clipShape(.circle)
             .overlay { Circle().stroke(Colors.orange, lineWidth: 3.5) }
+            .accessibilityElement()
             .accessibilityLabel("Tú y \(dog.name)")
     }
 }

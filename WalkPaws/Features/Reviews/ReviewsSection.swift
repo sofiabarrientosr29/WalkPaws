@@ -10,11 +10,13 @@ struct ReviewsSection: View
     var onLoad: ([Review]) -> Void = { _ in }
     
     @State private var reviews: [Review] = []
-    @State private var names: [UUID: String] = [:]
+    @State private var authors: [UUID: PublicProfile] = [:]
     @State private var currentUserId: UUID?
     @State private var isLoading = true
     @State private var hasError = false
-    @State private var isEditing = false
+    
+    @Environment(Router.self) private var router
+    @Environment(AppSession.self) private var session
     
     private var myReview: Review?
     {
@@ -23,7 +25,7 @@ struct ReviewsSection: View
     
     var body: some View
     {
-        DetailSection(title: "Reseñas")
+        DetailSection(title: tr("Reseñas"))
         {
             if isLoading
             {
@@ -31,23 +33,22 @@ struct ReviewsSection: View
             }
             else if hasError
             {
-                message("No se pudieron cargar las reseñas.")
+                message(tr("No se pudieron cargar las reseñas."))
             }
             else
             {
-                if let lockedMessage { message(lockedMessage) }
-                else { editButton }
+                if !session.isShelter
+                {
+                    if let lockedMessage { message(lockedMessage) }
+                    else { editButton }
+                }
                 
-                if reviews.isEmpty { message("Todavía no tiene reseñas.") }
+                if reviews.isEmpty { message(tr("Todavía no tiene reseñas.")) }
                 
                 ForEach(reviews) { card($0) }
             }
         }
         .task { await load() }
-        .sheet(isPresented: $isEditing)
-        {
-            ReviewEditorView(subject: subject, name: name, review: myReview, onChange: load)
-        }
     }
     
     private func message(_ text: String) -> some View
@@ -59,7 +60,7 @@ struct ReviewsSection: View
     
     private var editButton: some View
     {
-        Button { isEditing = true } label:
+        Button { router.open { ReviewEditorView(subject: subject, name: name, review: myReview, onChange: load) } } label:
         {
             Label(myReview == nil ? "Escribir reseña" : "Editar mi reseña", systemImage: "pencil")
                 .font(Fonts.Manrope.bold(15))
@@ -75,19 +76,23 @@ struct ReviewsSection: View
     
     private func card(_ review: Review) -> some View
     {
-        let stars = min(max(review.rating, 0), 5)
+        let author = authors[review.user_id]
         
         return VStack(alignment: .leading, spacing: 6)
         {
-            Text(review.user_id == currentUserId ? "Tú" : names[review.user_id] ?? "Usuario de WalkPaws")
-                .font(Fonts.hand(16))
-                .foregroundStyle(Colors.darkGreen)
+            Button { if let author { router.open(author) } } label:
+            {
+                Text(review.user_id == currentUserId ? tr("Tú") : author?.name ?? tr("Usuario de WalkPaws"))
+                    .font(Fonts.hand(16))
+                    .foregroundStyle(Colors.darkGreen)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .allowsHitTesting(author != nil)
             
             HStack
             {
-                Text(String(repeating: "★", count: stars) + String(repeating: "☆", count: 5 - stars))
-                    .foregroundStyle(Colors.orange)
-                    .accessibilityLabel("\(stars) de 5 estrellas")
+                StarsRow(rating: review.rating)
                 
                 Spacer()
                 
@@ -119,7 +124,7 @@ struct ReviewsSection: View
             
             // Sin los nombres, las reseñas se leen igual.
             let profiles = (try? await ProfileRequest.shared.getProfiles(reviews.map(\.user_id))) ?? []
-            names = Dictionary(uniqueKeysWithValues: profiles.map { ($0.id, $0.name) })
+            authors = Dictionary(uniqueKeysWithValues: profiles.map { ($0.id, $0) })
         }
         catch
         {

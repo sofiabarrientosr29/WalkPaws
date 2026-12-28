@@ -11,6 +11,7 @@ struct WalkPawsApp: App
         {
             RootView()
                 .environment(session)
+                .environment(\.locale, AppLanguage.shared.locale)
                 .preferredColorScheme(.light)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }

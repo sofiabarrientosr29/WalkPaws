@@ -3,6 +3,7 @@ import SwiftUI
 struct UserCard: View
 {
     let profile: PublicProfile
+    let avatarURL: URL?
     let isFollowing: Bool
     var isLoading = false
     var isMe = false
@@ -18,7 +19,7 @@ struct UserCard: View
                 .clipShape(SketchShape(radius: 14, seed: 5))
                 .accessibilityHidden(true)
             
-            avatar.padding(.top, -34)
+            UserAvatar(name: profile.name, url: avatarURL, size: 64).padding(.top, -34)
             
             Text(profile.name)
                 .font(Fonts.hand(17))
@@ -47,20 +48,6 @@ struct UserCard: View
         .padding(10)
         .padding(.bottom, 4)
         .sketchCard(seed: UInt64(profile.name.count + 10))
-    }
-    
-    private var avatar: some View
-    {
-        // Un color fijo para cada persona, según su nombre.
-        let colors = [Colors.softOrange, Colors.softYellow, Colors.leaf]
-        let index = profile.name.unicodeScalars.reduce(0) { $0 + Int($1.value) } % colors.count
-        
-        return Text(profile.first_name.prefix(1).uppercased())
-            .font(Fonts.hand(28))
-            .foregroundStyle(Colors.darkGreen)
-            .frame(width: 64, height: 64)
-            .background(colors[index], in: .circle)
-            .overlay { SketchShape(radius: 32, seed: 7).stroke(Colors.darkGreen, lineWidth: 1.8) }
-            .accessibilityHidden(true)
+        .contentShape(.rect)
     }
 }

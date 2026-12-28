@@ -16,6 +16,19 @@ struct DogCard: View
                     if !dog.canWalk { DogStatusLabel(dog: dog).padding(8) }
                 }
                 .opacity(dog.canWalk ? 1 : 0.75)
+                .overlay(alignment: .topTrailing)
+                {
+                    if let cost = dog.operation_cost, let left = dog.operationLeft, left > 0
+                    {
+                        Label((Double(cost - left) / Double(cost)).formatted(.percent.precision(.fractionLength(0)).locale(AppLanguage.shared.locale)), systemImage: "cross.case.fill")
+                            .font(Fonts.Manrope.bold(12))
+                            .foregroundStyle(Colors.beis)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .background(Colors.orange, in: .capsule)
+                            .padding(8)
+                    }
+                }
                 .padding(.bottom, 4)
             
             HStack(alignment: .firstTextBaseline)

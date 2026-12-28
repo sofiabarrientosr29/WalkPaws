@@ -7,6 +7,7 @@ struct DogPhoto: View
     
     let dog: Dog
     var index = 0
+    var drawingPadding: CGFloat = 12
     
     /// Páginas de la galería: sus fotos o, si no tiene, los dibujos.
     static func count(_ dog: Dog) -> Int
@@ -51,6 +52,21 @@ struct DogPhoto: View
         Image("dog_\(dog.coat.rawValue)_\(index % Self.drawings + 1)")
             .resizable()
             .scaledToFit()
-            .padding(12)
+            .padding(drawingPadding)
+    }
+}
+
+/// Retrato redondo del perro, con su primera foto.
+struct DogPortrait: View
+{
+    let dog: Dog
+    let size: CGFloat
+    
+    var body: some View
+    {
+        DogPhoto(dog: dog, drawingPadding: size * 0.12)
+            .frame(width: size, height: size)
+            .clipShape(SketchShape(radius: size / 2, seed: 7))
+            .overlay { SketchShape(radius: size / 2, seed: 7).stroke(Colors.darkGreen, lineWidth: 2.2) }
     }
 }

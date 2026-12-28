@@ -52,9 +52,9 @@ struct ShelterCard: View
         guard let distance else { return shelter.city }
         
         let text = Measurement(value: distance, unit: UnitLength.meters)
-            .formatted(.measurement(width: .abbreviated, usage: .road))
+            .formatted(.measurement(width: .abbreviated, usage: .road).locale(AppLanguage.shared.locale))
         
-        return "\(shelter.city) · a \(text)"
+        return tr("\(shelter.city) · a \(text)")
     }
     
     @ViewBuilder

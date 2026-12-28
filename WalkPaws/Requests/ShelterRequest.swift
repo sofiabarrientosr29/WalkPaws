@@ -33,6 +33,21 @@ class ShelterRequest
         return try await configureFollowing(shelters)
     }
 
+    /// Refugios a partir de su cuenta, para saber quién publica o comenta.
+    func getShelters(profileIds: [UUID]) async throws -> [Shelter]
+    {
+        guard !profileIds.isEmpty else { return [] }
+        
+        let shelters: [Shelter] = try await client
+            .from("shelters")
+            .select()
+            .in("profile_id", values: profileIds.map(\.uuidString))
+            .execute()
+            .value
+        
+        return try await configureFollowing(shelters)
+    }
+    
     // MARK: - Reviews
     private func getRatings() async throws -> [ShelterRating]
     {

@@ -9,14 +9,11 @@ struct WalkView: View
     
     var body: some View
     {
-        @Bindable var session = session
-        
         Group
         {
             if let summary = session.summary { WalkSummaryView(summary: summary) { session.summary = nil } }
             else if let walk = session.active { ActiveWalkView(walk: walk) }
             else { WalkStartView(isScrolled: $isScrolled) }
         }
-        .appAlert($session.alert)
     }
 }

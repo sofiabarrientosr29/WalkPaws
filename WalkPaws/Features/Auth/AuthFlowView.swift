@@ -10,8 +10,9 @@ struct AuthFlowView: View
         NavigationStack(path: $path)
         {
             IntroView(
-                onStart: { path.append(.login) },
-                onRegister: { path.append(.register) }
+                onUser: { path.append(.register) },
+                onShelter: { path.append(.shelterInfo) },
+                onLogin: { path.append(.login) }
             )
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: AuthRoute.self)
@@ -31,7 +32,11 @@ struct AuthFlowView: View
             LoginView(onRecoverPassword: { path.append(.recoverPassword(email: $0)) })
             
         case .register:
-            RegisterView()
+            RegisterView(isShelter: false, onConfirmEmail: { path = [.login] })
+        case .shelterInfo:
+            ShelterInfoView(onContinue: { path.append(.registerShelter) }, onUser: { path = [.register] })
+        case .registerShelter:
+            RegisterView(isShelter: true, onConfirmEmail: { path = [.login] })
             
         case .recoverPassword(let email):
             RecoverPasswordView(email: email, onCodeSent: { path.append(.code(email: $0)) })

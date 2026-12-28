@@ -9,11 +9,11 @@ struct QuickActions: View
     {
         HStack(spacing: 0)
         {
-            action("Refugios", icon: "ico_home") { onSearch(.shelters, nil) }
+            action(tr("Refugios"), icon: "ico_home") { onSearch(.shelters, nil) }
             separator
-            action("Cerca de mí", icon: "ico_pin") { onSearch(.shelters, .nearby) }
+            action(tr("Cerca de mí"), icon: "ico_pin") { onSearch(.shelters, .nearby) }
             separator
-            action("Amigos", icon: "ico_people") { onSearch(.users, nil) }
+            action(tr("Amigos"), icon: "ico_people") { onSearch(.users, nil) }
         }
         .padding(.vertical, 16)
         .background(Colors.darkGreen, in: SketchShape(radius: 20, seed: 12, wobble: 1.6))

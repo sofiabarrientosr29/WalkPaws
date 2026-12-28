@@ -8,7 +8,8 @@ struct HomeView: View
     let onWalk: () -> Void
     
     @Environment(WalkSession.self) private var session
-    @State private var selected: Dog?
+    @Environment(Router.self) private var router
+    @Environment(VisitStore.self) private var visits
     
     var body: some View
     {
@@ -26,18 +27,21 @@ struct HomeView: View
                 }
                 .padding(.horizontal, 20)
                 
+                if !viewModel.operationDogs.isEmpty { operations }
                 featured
             }
             .padding(.bottom, 28)
         }
-        .refreshable { await viewModel.load() }
+        .refreshable { await load() }
         .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y > 0 }) { isScrolled = $1 }
-        .task { await viewModel.load() }
-        .sheet(item: $selected, onDismiss: { Task { await viewModel.load() } })
-        {
-            dog in
-            if let shelter = dog.shelter { DogDetailView(dog: dog, shelter: shelter) }
-        }
+        .task { await load() }
+    }
+    
+    private func load() async
+    {
+        async let calendar: Void = visits.load()
+        await viewModel.load()
+        await calendar
     }
     
     // MARK: - Sections
@@ -58,12 +62,9 @@ struct HomeView: View
                 .foregroundStyle(Colors.green)
                 .padding(.horizontal, 20)
             
-            Image("art_hero")
-                .resizable()
-                .scaledToFit()
-                .frame(maxWidth: .infinity)
-                .padding(.top, 10)
-                .accessibilityHidden(true)
+            HomeCalendar()
+                .padding(.horizontal, 20)
+                .padding(.top, 14)
         }
         .padding(.top, 8)
     }
@@ -96,11 +97,7 @@ struct HomeView: View
                 
                 Spacer(minLength: 0)
                 
-                Image("art_leash")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 122)
-                    .accessibilityHidden(true)
+                DoodleArt(.leash).frame(width: 122)
             }
             .padding(16)
             .sketchCard(fill: Colors.softOrange, seed: 21)
@@ -112,19 +109,15 @@ struct HomeView: View
     {
         HStack(spacing: 0)
         {
-            stat(viewModel.points, "Tus\npuntos")
+            stat(viewModel.points, tr("Tus\npuntos"))
             
             DashedLine()
                 .stroke(Colors.lightGreenFooter, style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
                 .frame(width: 1, height: 60)
             
-            stat(viewModel.walks.count, "Paseos\nrealizados")
+            stat(viewModel.walks.count, tr("Paseos\nrealizados"))
             
-            Image("art_dog_sit")
-                .resizable()
-                .scaledToFit()
-                .frame(height: 100)
-                .accessibilityHidden(true)
+            DoodleArt(.dogSit).frame(height: 100)
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 10)
@@ -149,6 +142,38 @@ struct HomeView: View
         .accessibilityElement(children: .combine)
     }
     
+    private var operations: some View
+    {
+        VStack(alignment: .leading, spacing: 10)
+        {
+            Text("Necesitan tu ayuda")
+                .font(Fonts.hand(23))
+                .foregroundStyle(Colors.darkGreen)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, 20)
+            
+            dogRow(viewModel.operationDogs)
+        }
+    }
+    
+    private func dogRow(_ dogs: [Dog]) -> some View
+    {
+        ScrollView(.horizontal, showsIndicators: false)
+        {
+            HStack(spacing: 14)
+            {
+                ForEach(dogs)
+                {
+                    dog in
+                    Button { if let shelter = dog.shelter { router.open(dog, shelter) } } label: { DogCard(dog: dog).frame(width: 172) }
+                        .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 5)
+        }
+    }
+    
     private var featured: some View
     {
         VStack(alignment: .leading, spacing: 10)
@@ -161,7 +186,7 @@ struct HomeView: View
                 
                 Spacer()
                 
-                Button("Ver todos") { onSearch(.shelters, nil) }
+                Button("Ver todos") { onSearch(.dogs, nil) }
                     .font(Fonts.Manrope.bold(14))
                     .underline()
             }
@@ -174,20 +199,7 @@ struct HomeView: View
             }
             else
             {
-                ScrollView(.horizontal, showsIndicators: false)
-                {
-                    HStack(spacing: 14)
-                    {
-                        ForEach(viewModel.dogs)
-                        {
-                            dog in
-                            Button { selected = dog } label: { DogCard(dog: dog).frame(width: 172) }
-                                .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 5)
-                }
+                dogRow(viewModel.dogs)
             }
         }
     }

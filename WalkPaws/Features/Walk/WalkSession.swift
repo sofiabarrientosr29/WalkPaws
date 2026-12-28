@@ -11,7 +11,10 @@ final class WalkSession: NSObject, CLLocationManagerDelegate
     {
         let walk: Walk
         let dog: Dog
+        let shelter: Shelter
         let route: [CLLocationCoordinate2D]
+        /// La alerta para publicarlo sale una sola vez.
+        var offersPost = true
     }
     
     /// Copia en el móvil por si la app se cierra a mitad de paseo.
@@ -164,7 +167,15 @@ final class WalkSession: NSObject, CLLocationManagerDelegate
         do
         {
             let walk = try await WalkRequest.shared.finish(active.id, at: location.coordinate, meters: meters)
-            summary = Summary(walk: walk, dog: active.dog, route: route)
+            
+            let points = route.simplified()
+            if points.count > 1
+            {
+                do { try await WalkRequest.shared.saveRoute(points, walkId: walk.id) }
+                catch { print("ERROR SAVE ROUTE:", error) }
+            }
+            
+            summary = Summary(walk: walk, dog: active.dog, shelter: active.shelter, route: route)
             end()
         }
         catch { show(error) }
@@ -230,25 +241,25 @@ final class WalkSession: NSObject, CLLocationManagerDelegate
         
         let message = switch (error as? PostgrestError)?.message
         {
-        case "too_far": "Tienes que estar junto al refugio."
-        case "dog_unavailable": "Este perro ya no está disponible. Elige otro."
-        case "already_walking": "Ya tienes un paseo en curso."
-        case "walk_not_active": "Este paseo ya no está en curso."
-        case "not_allowed": "Tu cuenta no puede pasear perros."
-        default: "Revisa tu conexión e inténtalo de nuevo."
+        case "too_far": tr("Tienes que estar junto al refugio.")
+        case "dog_unavailable": tr("Este perro ya no está disponible. Elige otro.")
+        case "already_walking": tr("Ya tienes un paseo en curso.")
+        case "walk_not_active": tr("Este paseo ya no está en curso.")
+        case "not_allowed": tr("Tu cuenta no puede pasear perros.")
+        default: tr("Revisa tu conexión e inténtalo de nuevo.")
         }
         
-        alert = AppAlert(title: "No se pudo", message: message)
+        alert = AppAlert(title: tr("No se pudo"), message: message)
     }
 }
 
-nonisolated extension Double
+extension Double
 {
     /// "350 m" o "1,2 km".
     var distanceText: String
     {
         self < 1000
             ? "\(Int(self)) m"
-            : "\((self / 1000).formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "es_ES")))) km"
+            : "\((self / 1000).formatted(.number.precision(.fractionLength(1)).locale(AppLanguage.shared.locale))) km"
     }
 }

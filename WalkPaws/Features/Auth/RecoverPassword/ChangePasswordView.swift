@@ -12,14 +12,14 @@ struct ChangePasswordView: View
     
     var body: some View
     {
-        AuthScaffold(title: "Nueva Contraseña", description: Text("Introduce tu nueva contraseña para acceder a tu cuenta"))
+        AuthScaffold(title: tr("Nueva Contraseña"), description: Text("Introduce tu nueva contraseña para acceder a tu cuenta"))
         {
             VStack(spacing: 12)
             {
-                AppTextField(placeholder: "Contraseña", icon: "icn_lock", kind: .password, text: $password)
-                AppTextField(placeholder: "Confirmar Contraseña", icon: "icn_lock", kind: .password, text: $passwordConfirmation)
+                AppTextField(placeholder: tr("Contraseña"), icon: "icn_lock", kind: .password, text: $password)
+                AppTextField(placeholder: tr("Confirmar Contraseña"), icon: "icn_lock", kind: .password, text: $passwordConfirmation)
                 
-                PrimaryButton(title: "Confirmar", isLoading: isLoading, action: changePassword)
+                PrimaryButton(title: tr("Confirmar"), isLoading: isLoading, action: changePassword)
                     .padding(.top, 23)
             }
         }
@@ -33,13 +33,13 @@ struct ChangePasswordView: View
         
         guard !password.isEmpty, !confirmation.isEmpty else
         {
-            alert = AppAlert(title: "Campos incompletos", message: "Por favor, rellena todos los campos.")
+            alert = AppAlert(title: tr("Campos incompletos"), message: tr("Por favor, rellena todos los campos."))
             return
         }
         
         guard password == confirmation else
         {
-            alert = AppAlert(title: "Contraseñas distintas", message: "Las contraseñas no coinciden.")
+            alert = AppAlert(title: tr("Contraseñas distintas"), message: tr("Las contraseñas no coinciden."))
             return
         }
         
@@ -54,14 +54,14 @@ struct ChangePasswordView: View
                 try await AuthRequest.shared.changePassword(email: email, newPassword: password)
                 
                 alert = AppAlert(
-                    title: "Contraseña cambiada",
-                    message: "Ya puedes iniciar sesión con tu nueva contraseña.",
+                    title: tr("Contraseña cambiada"),
+                    message: tr("Ya puedes iniciar sesión con tu nueva contraseña."),
                     onAccept: onChanged
                 )
             }
             catch
             {
-                alert = AppAlert(title: "Error", message: "No se pudo cambiar la contraseña.")
+                alert = AppAlert(title: tr("Error"), message: tr("No se pudo cambiar la contraseña."))
             }
         }
     }

@@ -2,22 +2,28 @@ import SwiftUI
 
 struct DogDetailView: View
 {
-    let dog: Dog
+    @State private var dog: Dog
     let shelter: Shelter
     
     @Environment(WalkSession.self) private var session
+    @Environment(AppSession.self) private var appSession
+    @Environment(Router.self) private var router
     @Environment(\.openURL) private var openURL
     
     @State private var page = 0
     @State private var rating: Double?
     @State private var hasWalked = false
-    @State private var isDonating = false
-    @State private var justDonated = 0
+    @State private var isFavorite = false
+    @State private var payout: OperationPayout?
+    
+    init(dog: Dog, shelter: Shelter)
+    {
+        _dog = State(initialValue: dog)
+        self.shelter = shelter
+    }
     
     var body: some View
     {
-        @Bindable var session = session
-        
         ScrollView
         {
             VStack(alignment: .leading, spacing: 20)
@@ -29,7 +35,7 @@ struct DogDetailView: View
                 
                 if !dog.personality.isEmpty
                 {
-                    DetailSection(title: "Su personalidad")
+                    DetailSection(title: tr("Su personalidad"))
                     {
                         FlowLayout
                         {
@@ -48,12 +54,12 @@ struct DogDetailView: View
                 
                 if let description = dog.description
                 {
-                    DetailSection(title: "Conoce a \(dog.name)") { text(description) }
+                    DetailSection(title: tr("Conoce a \(dog.name)")) { text(description) }
                 }
                 
                 if let tips = dog.walk_tips
                 {
-                    DetailSection(title: "Consejos para el paseo")
+                    DetailSection(title: tr("Consejos para el paseo"))
                     {
                         HStack(alignment: .top, spacing: 10)
                         {
@@ -69,24 +75,35 @@ struct DogDetailView: View
                 ReviewsSection(
                     subject: .dog(dog.id),
                     name: dog.name,
-                    lockedMessage: hasWalked ? nil : "Podrás opinar después de pasear juntos."
+                    lockedMessage: hasWalked ? nil : tr("Podrás opinar después de pasear juntos.")
                 )
                 {
                     rating = $0.isEmpty ? nil : Double($0.map(\.rating).reduce(0, +)) / Double($0.count)
                 }
             }
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
         }
-        .background(Colors.beis)
-        .overlay(alignment: .topTrailing) { SheetCloseButton() }
-        .safeAreaInset(edge: .bottom, spacing: 0) { walkBar }
-        .presentationDragIndicator(.visible)
-        .appAlert($session.alert)
-        .sheet(isPresented: $isDonating) { DonatePointsView(dog: dog) { justDonated += $0 } }
-        .onAppear { if dog.canWalk { session.watch() } }
-        .onDisappear { if dog.canWalk { session.unwatch() } }
+        .safeAreaInset(edge: .bottom, spacing: 0) { if !appSession.isShelter { walkBar } }
+        .detailScreen
+        {
+            if !appSession.isShelter
+            {
+                Button(action: toggleFavorite) { CircleIcon(systemName: isFavorite ? "heart.fill" : "heart", fill: isFavorite ? Colors.softOrange : .white) }
+                    .buttonStyle(.plain)
+                    .symbolEffect(.bounce, value: isFavorite)
+                    .accessibilityLabel(isFavorite ? "Quitar de favoritos" : "Añadir a favoritos")
+            }
+        }
+        .onAppear { if dog.canWalk, !appSession.isShelter { session.watch() } }
+        .onDisappear { if dog.canWalk, !appSession.isShelter { session.unwatch() } }
         .task
         {
+            // Al volver de donar se ve lo nuevo.
+            if let fresh = try? await DogRequest.shared.getDog(dog.id) { withAnimation { dog = fresh } }
+            if dog.operation_collected_at != nil { payout = try? await ShelterAccountRequest.shared.getPayouts(dogId: dog.id).first }
+            if let favorite = try? await DogRequest.shared.isFavorite(dog.id) { isFavorite = favorite }
             hasWalked = ((try? await WalkRequest.shared.getCompletedWalks(dogId: dog.id)) ?? []).isEmpty == false
         }
     }
@@ -165,50 +182,73 @@ struct DogDetailView: View
     {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12)
         {
-            if let age = dog.ageText { fact("Edad", age, icon: "hourglass") }
-            if let birthday = dog.birthdayText { fact("Cumpleaños", birthday, icon: "birthday.cake") }
-            fact("Tamaño", dog.sizeText, icon: "ruler")
-            fact("Energía", dog.energyText, icon: "bolt")
-            fact("Paseos", dog.walks_count.formatted(), icon: "pawprint")
-            fact("Último paseo", dog.last_walk_at.map { $0.formatted(.dateTime.day().month()) } ?? "Ninguno aún", icon: "clock")
+            if let age = dog.ageText { fact(tr("Edad"), age, icon: "hourglass") }
+            if let birthday = dog.birthdayText { fact(tr("Cumpleaños"), birthday, icon: "birthday.cake") }
+            fact(tr("Tamaño"), dog.sizeText, icon: "ruler")
+            fact(tr("Energía"), dog.energyText, icon: "bolt")
+            fact(tr("Paseos"), dog.walks_count.formatted(.number.locale(AppLanguage.shared.locale)), icon: "pawprint")
+            fact(tr("Último paseo"), dog.last_walk_at.map { $0.formatted(.dateTime.day().month().locale(AppLanguage.shared.locale)) } ?? tr("Ninguno aún"), icon: "clock")
         }
     }
     
+    @ViewBuilder
     private var pointsCard: some View
     {
-        HStack(spacing: 12)
+        if let title = dog.operation_title, let cost = dog.operation_cost
         {
-            VStack(alignment: .leading, spacing: 0)
-            {
-                Text(dog.points_received + justDonated, format: .number)
-                    .font(Fonts.hand(30))
-                    .foregroundStyle(Colors.darkGreen)
-                    .contentTransition(.numericText())
-                
-                Text(dog.points_received + justDonated == 1 ? "punto recibido" : "puntos recibidos")
-                    .font(Fonts.Manrope.medium(13))
-                    .foregroundStyle(Colors.green)
-            }
-            .accessibilityElement(children: .combine)
-            
-            Spacer(minLength: 0)
-            
-            Button { isDonating = true } label:
-            {
-                Label("Donar puntos", systemImage: "heart.fill")
-                    .font(Fonts.Manrope.bold(15))
-                    .lineLimit(1)
-                    .fixedSize()
-                    .foregroundStyle(Colors.beis)
-                    .padding(.horizontal, 18)
-                    .frame(height: 46)
-                    .background(Colors.darkGreen, in: SketchShape(radius: 23, seed: 6))
-                    .contentShape(.capsule)
-            }
-            .buttonStyle(.plain)
+            OperationCard(title: title, raised: dog.operation_raised, cost: cost, payout: payout, onDonate: donateAction)
         }
-        .padding(16)
-        .sketchCard(fill: Colors.softOrange, seed: 31)
+        else
+        {
+            HStack(spacing: 12)
+            {
+                VStack(alignment: .leading, spacing: 0)
+                {
+                    Text(dog.points_received, format: .number)
+                        .font(Fonts.hand(30))
+                        .foregroundStyle(Colors.darkGreen)
+                        .contentTransition(.numericText())
+                    
+                    Text(dog.points_received == 1 ? "punto recibido" : "puntos recibidos")
+                        .font(Fonts.Manrope.medium(13))
+                        .foregroundStyle(Colors.green)
+                }
+                .accessibilityElement(children: .combine)
+                
+                Spacer(minLength: 0)
+                if !appSession.isShelter { DonateButton(action: donate) }
+            }
+            .padding(16)
+            .sketchCard(fill: Colors.softOrange, seed: 31)
+        }
+    }
+    
+    /// Un refugio ve la recaudación, pero no dona.
+    private var donateAction: (() -> Void)?
+    {
+        if appSession.isShelter { return nil }
+        return { donate() }
+    }
+    
+    private func donate()
+    {
+        router.open { DonatePointsView(dog: dog) }
+    }
+    
+    private func toggleFavorite()
+    {
+        let wasFavorite = isFavorite
+        isFavorite.toggle()
+        
+        Task
+        {
+            do { try await DogRequest.shared.setFavorite(!wasFavorite, dog.id) }
+            catch
+            {
+                print("ERROR FAVORITE:", error)
+                isFavorite = wasFavorite
+            }
+        }
     }
     
     private func fact(_ title: String, _ value: String, icon: String) -> some View
@@ -251,31 +291,31 @@ struct DogDetailView: View
         {
             if !dog.canWalk
             {
-                hint(dog.isWalking ? "\(dog.name) está de paseo ahora mismo." : dog.status_note ?? "\(dog.name) no puede salir a pasear ahora.")
+                hint(dog.isWalking ? tr("\(dog.name) está de paseo ahora mismo.") : dog.status_note ?? tr("\(dog.name) no puede salir a pasear ahora."))
             }
             else if session.active != nil
             {
-                hint("Ya tienes un paseo en curso.")
+                hint(tr("Ya tienes un paseo en curso."))
             }
             else if session.isDenied
             {
-                LocationNotice(message: "Activa la ubicación para poder pasear.")
+                LocationNotice(message: tr("Activa la ubicación para poder pasear."))
             }
             else if session.isImprecise
             {
-                LocationNotice(message: "Activa la ubicación exacta para poder pasear.")
+                LocationNotice(message: tr("Activa la ubicación exacta para poder pasear."))
             }
             else if session.isNear(shelter)
             {
-                PrimaryButton(title: "Pasear a \(dog.name)", isLoading: session.isBusy) { Task { await session.start(dog) } }
+                PrimaryButton(title: tr("Pasear a \(dog.name)"), isLoading: session.isBusy) { Task { await session.start(dog) } }
             }
             else if let distance = session.distance(to: shelter)
             {
-                hint("Estás a \(distance.distanceText). Acércate al refugio para empezar.")
+                hint(tr("Estás a \(distance.distanceText). Acércate al refugio para empezar."))
                 
                 if let url = shelter.directionsURL
                 {
-                    PrimaryButton(title: "Cómo llegar") { openURL(url) }
+                    PrimaryButton(title: tr("Cómo llegar")) { openURL(url) }
                 }
             }
             else
@@ -283,7 +323,7 @@ struct DogDetailView: View
                 HStack(spacing: 10)
                 {
                     ProgressView().tint(Colors.darkGreen)
-                    hint("Buscando tu ubicación…")
+                    hint(tr("Buscando tu ubicación…"))
                 }
             }
         }

@@ -1,0 +1,52 @@
+import Foundation
+import Observation
+
+/// Visitas del calendario, compartidas por Inicio y sus pantallas.
+@Observable
+final class VisitStore
+{
+    private(set) var visits: [Visit] = []
+    private(set) var visitors: [UUID: PublicProfile] = [:]
+    private(set) var avatarURLs: [String: URL] = [:]
+    private(set) var hasLoaded = false
+    private(set) var hasError = false
+    
+    let isShelter: Bool
+    
+    init(isShelter: Bool = false) { self.isShelter = isShelter }
+    
+    func load() async
+    {
+        do
+        {
+            let list = try await VisitRequest.shared.getVisits()
+            // Quien cancela ya lo sabe; al refugio sí le interesa verlo.
+            visits = isShelter ? list : list.filter { $0.status != .cancelled }
+            hasLoaded = true
+            hasError = false
+            if isShelter { await loadVisitors() }
+        }
+        catch
+        {
+            guard !Task.isCancelled else { return }
+            print("ERROR LOAD VISITS:", error)
+            hasError = true
+        }
+    }
+    
+    func visits(on day: Date) -> [Visit] { visits.filter { Calendar.current.isDate($0.starts_at, inSameDayAs: day) } }
+    func hasVisits(on day: Date) -> Bool { visits(on: day).contains(where: \.isOpen) }
+    
+    var upcoming: [Visit] { visits.filter { $0.isOpen && $0.ends_at > .now } }
+    /// Las que esperan la respuesta del refugio.
+    var unanswered: [Visit] { visits.filter { $0.status == .pending && $0.isOpen } }
+    
+    private func loadVisitors() async
+    {
+        let ids = Array(Set(visits.map(\.user_id)))
+        guard let profiles = try? await ProfileRequest.shared.getProfiles(ids) else { return }
+        
+        visitors = Dictionary(profiles.map { ($0.id, $0) }) { $1 }
+        avatarURLs = (try? await PostRequest.shared.getAvatarURLs(profiles.compactMap(\.avatar_path))) ?? [:]
+    }
+}

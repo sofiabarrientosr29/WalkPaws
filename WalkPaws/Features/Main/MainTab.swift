@@ -1,6 +1,13 @@
-import Foundation
+import SwiftUI
 
-enum MainTab: CaseIterable
+/// Sección de la barra inferior.
+protocol TabItem: CaseIterable, Hashable where AllCases: RandomAccessCollection
+{
+    var title: String { get }
+    func icon(isSelected: Bool) -> Image
+}
+
+enum MainTab: TabItem
 {
     case home
     case search
@@ -12,15 +19,15 @@ enum MainTab: CaseIterable
     {
         switch self
         {
-        case .home: "Inicio"
-        case .search: "Buscar"
-        case .walk: "Pasear"
-        case .social: "Social"
-        case .profile: "Perfil"
+        case .home: tr("Inicio")
+        case .search: tr("Buscar")
+        case .walk: tr("Pasear")
+        case .social: tr("Social")
+        case .profile: tr("Perfil")
         }
     }
     
-    func icon(isSelected: Bool) -> String
+    func icon(isSelected: Bool) -> Image
     {
         let name = switch self
         {
@@ -31,6 +38,6 @@ enum MainTab: CaseIterable
         case .profile: "icn_profile"
         }
         
-        return isSelected ? name : name + "_off"
+        return Image(isSelected ? name : name + "_off")
     }
 }

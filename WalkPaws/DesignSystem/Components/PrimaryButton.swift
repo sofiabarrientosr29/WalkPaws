@@ -22,11 +22,12 @@ struct PrimaryButton: View
                     else
                     {
                         Text(title)
-                            .font(Fonts.Manrope.bold(20))
+                            .font(Fonts.hand(20))
                             .foregroundStyle(Colors.beis)
                     }
                 }
-                .clipShape(.rect(cornerRadius: 19))
+                .clipShape(SketchShape(radius: 20, seed: 12))
+                .contentShape(.rect)
         }
         .disabled(isLoading)
         .accessibilityLabel(title)

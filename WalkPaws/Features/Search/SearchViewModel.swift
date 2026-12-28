@@ -4,6 +4,7 @@ import Observation
 enum SearchType: Hashable
 {
     case shelters
+    case dogs
     case users
 }
 
@@ -19,12 +20,14 @@ final class SearchViewModel
     
     var query = Query()
     
-    private(set) var filters: Set<ShelterFilter> = []
-    var city: String?
+    var filters = ShelterFilters()
     let location = LocationProvider()
     
     private(set) var shelters: [Shelter] = []
+    private(set) var dogs: [Dog] = []
+    var dogFilters = DogFilters()
     private(set) var profiles: [PublicProfile] = []
+    private(set) var avatarURLs: [String: URL] = [:]
     private(set) var followingIds: Set<UUID> = []
     private(set) var loadingFollowIds: Set<UUID> = []
     private(set) var currentUserId: UUID?
@@ -39,57 +42,59 @@ final class SearchViewModel
     
     var placeholder: String
     {
-        query.type == .shelters ? "Buscar refugios..." : "Buscar usuarios..."
+        switch query.type
+        {
+        case .shelters: tr("Buscar refugios...")
+        case .dogs: tr("Buscar perros...")
+        case .users: tr("Buscar usuarios...")
+        }
     }
     
     var isEmpty: Bool
     {
-        query.type == .shelters ? visibleShelters.isEmpty : profiles.isEmpty
+        switch query.type
+        {
+        case .shelters: visibleShelters.isEmpty
+        case .dogs: visibleDogs.isEmpty
+        case .users: profiles.isEmpty
+        }
     }
     
     // MARK: - Filters
-    var hasFilters: Bool { !filters.isEmpty || city != nil }
+    var hasFilters: Bool
+    {
+        switch query.type
+        {
+        case .shelters: !filters.isEmpty
+        case .dogs: !dogFilters.isEmpty
+        case .users: false
+        }
+    }
     
     var cities: [String]
     {
         // La ciudad elegida se mantiene en la lista aunque la búsqueda actual no la incluya.
-        Set(shelters.map(\.city) + [city].compactMap { $0 }).sorted()
+        Set(shelters.map(\.city) + [filters.city].compactMap { $0 }).sorted()
     }
     
-    var visibleShelters: [Shelter]
+    var dogCities: [String] { Set(dogs.compactMap { $0.shelter?.city }).sorted() }
+    
+    var visibleDogs: [Dog]
     {
-        var result = shelters
-        
-        if let city { result = result.filter { $0.city == city } }
-        if filters.contains(.following) { result = result.filter { $0.is_following ?? false } }
-        if filters.contains(.withDogs) { result = result.filter { ($0.dogs_count ?? 0) > 0 } }
-        
-        if filters.contains(.topRated)
+        let text = query.text.trimmed
+        return dogs.filter
         {
-            result = result.filter { $0.average_rating != nil }.sorted { ($0.average_rating ?? 0) > ($1.average_rating ?? 0) }
+            dog in
+            dogFilters.matches(dog) && (text.isEmpty || [dog.name, dog.breed, dog.shelter?.name ?? ""].contains { $0.localizedStandardContains(text) })
         }
-        
-        if filters.contains(.nearby), location.location != nil
-        {
-            result.sort { (location.distance(to: $0) ?? .infinity) < (location.distance(to: $1) ?? .infinity) }
-        }
-        
-        return result
     }
     
-    func toggle(_ filter: ShelterFilter)
-    {
-        if filters.remove(filter) == nil
-        {
-            filters.insert(filter)
-            if filter == .nearby { location.request() }
-        }
-    }
+    var visibleShelters: [Shelter] { filters.apply(to: shelters, distance: location.distance) }
     
     func clearFilters()
     {
-        filters = []
-        city = nil
+        filters = ShelterFilters()
+        dogFilters = DogFilters()
     }
     
     /// Abre el buscador desde otra pantalla, empezando de cero.
@@ -97,7 +102,12 @@ final class SearchViewModel
     {
         query = Query(type: type)
         clearFilters()
-        if let filter { toggle(filter) }
+        
+        if let filter
+        {
+            filters.toggle(filter)
+            if filter == .nearby { location.request() }
+        }
     }
     
     // MARK: - Search
@@ -121,6 +131,12 @@ final class SearchViewModel
                 try Task.checkCancellation()
                 shelters = result
                 
+            case .dogs:
+                // Se descargan todos y se filtran en el móvil.
+                let result = try await DogRequest.shared.getAllDogs()
+                try Task.checkCancellation()
+                dogs = result
+                
             case .users:
                 let result = text.isEmpty ? try await ProfileRequest.shared.getProfiles() : try await ProfileRequest.shared.searchProfiles(text)
                 try Task.checkCancellation()
@@ -128,6 +144,12 @@ final class SearchViewModel
             }
             
             isLoading = false
+            
+            // Las fotos llegan después: mientras tanto se ve la inicial.
+            if query.type == .users, let urls = try? await PostRequest.shared.getAvatarURLs(profiles.compactMap(\.avatar_path))
+            {
+                avatarURLs.merge(urls) { $1 }
+            }
         }
         catch
         {

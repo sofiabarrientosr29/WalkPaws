@@ -18,7 +18,8 @@ struct CodeField: View
         .accessibilityHidden(true)
         .overlay
         {
-            TextField("Código", text: $code)
+            TextField("", text: $code)
+                .accessibilityLabel("Código")
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
                 .focused($isFocused)

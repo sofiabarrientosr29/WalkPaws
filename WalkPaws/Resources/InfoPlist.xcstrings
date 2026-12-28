@@ -1,0 +1,34 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WalkPaws verwendet deinen Standort, um dir Tierheime in der Nähe zu zeigen und deine Spaziergänge zu messen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WalkPaws uses your location to show you nearby shelters and measure your walks."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WalkPaws usa tu ubicación para mostrarte los refugios cercanos y medir tus paseos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WalkPaws utilise ta position pour te montrer les refuges proches et mesurer tes balades."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -3,7 +3,7 @@ import SwiftUI
 /// Dibujo con un mensaje, para pantallas vacías, errores y secciones por llegar.
 struct DoodleMessage: View
 {
-    let image: String
+    let image: DoodleArt.Drawing
     let title: String
     let message: String
     
@@ -11,11 +11,7 @@ struct DoodleMessage: View
     {
         VStack(spacing: 6)
         {
-            Image(image)
-                .resizable()
-                .scaledToFit()
-                .frame(height: 150)
-                .accessibilityHidden(true)
+            DoodleArt(image).frame(height: 150)
             
             Text(title)
                 .font(Fonts.hand(22))

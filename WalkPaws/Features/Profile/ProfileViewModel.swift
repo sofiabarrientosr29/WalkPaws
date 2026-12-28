@@ -9,6 +9,8 @@ final class ProfileViewModel
     private(set) var avatar: UIImage?
     private(set) var walks: [Walk] = []
     private(set) var donations: [PointDonation] = []
+    private(set) var favorites: [Dog] = []
+    private(set) var counts: ProfileRequest.Counts?
     private(set) var hasLoaded = false
     private(set) var hasError = false
     
@@ -35,6 +37,13 @@ final class ProfileViewModel
             self.donations = result.2
             hasError = false
             
+            // Si esto falla, el resto del perfil se ve igual.
+            async let favorites = try? DogRequest.shared.getFavorites()
+            async let counts = try? ProfileRequest.shared.getCounts(result.0.id)
+            if let list = await favorites { self.favorites = list }
+            if let value = await counts { self.counts = value }
+            
+            
             await loadAvatar()
         }
         catch
@@ -45,6 +54,12 @@ final class ProfileViewModel
         }
         
         hasLoaded = true
+    }
+    
+    func setWalksPublic(_ isPublic: Bool) async throws
+    {
+        try await ProfileRequest.shared.setWalksPublic(isPublic)
+        profile = try await ProfileRequest.shared.getMyProfile()
     }
     
     /// Solo se descarga cuando cambia.

@@ -2,7 +2,10 @@ import SwiftUI
 
 struct ShelterFilterBar: View
 {
-    @Bindable var viewModel: SearchViewModel
+    @Binding var filters: ShelterFilters
+    let cities: [String]
+    var options: [ShelterFilter] = [.nearby, .following, .topRated, .withDogs]
+    var onSelect: (ShelterFilter) -> Void = { _ in }
     
     var body: some View
     {
@@ -10,9 +13,9 @@ struct ShelterFilterBar: View
         {
             HStack(spacing: 10)
             {
-                if viewModel.hasFilters
+                if !filters.isEmpty
                 {
-                    Button { viewModel.clearFilters() } label:
+                    Button { filters = ShelterFilters() } label:
                     {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
@@ -26,12 +29,17 @@ struct ShelterFilterBar: View
                 
                 cityMenu
                 
-                ForEach(ShelterFilter.allCases, id: \.self)
+                ForEach(options, id: \.self)
                 {
                     filter in
-                    let isOn = viewModel.filters.contains(filter)
+                    let isOn = filters.options.contains(filter)
                     
-                    Button { viewModel.toggle(filter) } label: { chip(filter.title, icon: filter.icon, isOn: isOn) }
+                    Button
+                    {
+                        filters.toggle(filter)
+                        if filters.options.contains(filter) { onSelect(filter) }
+                    }
+                    label: { SketchChip(title: filter.title, icon: filter.icon, isOn: isOn) }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
@@ -45,29 +53,15 @@ struct ShelterFilterBar: View
     {
         Menu
         {
-            Picker("Ciudad", selection: $viewModel.city)
+            Picker("Ciudad", selection: $filters.city)
             {
                 Text("Todas las ciudades").tag(String?.none)
-                ForEach(viewModel.cities, id: \.self) { Text($0).tag(String?.some($0)) }
+                ForEach(cities, id: \.self) { Text($0).tag(String?.some($0)) }
             }
         }
         label:
         {
-            chip(viewModel.city ?? "Ciudad", icon: "chevron.down", isOn: viewModel.city != nil)
+            SketchChip(title: filters.city ?? tr("Ciudad"), icon: "chevron.down", isOn: filters.city != nil)
         }
-    }
-    
-    private func chip(_ title: String, icon: String, isOn: Bool) -> some View
-    {
-        HStack(spacing: 6)
-        {
-            Image(systemName: icon).font(.system(size: 12, weight: .bold))
-            Text(title).font(Fonts.Manrope.bold(14))
-        }
-        .foregroundStyle(isOn ? Colors.beis : Colors.darkGreen)
-        .padding(.horizontal, 14)
-        .frame(height: 38)
-        .sketchCard(fill: isOn ? Colors.darkGreen : .white, lineWidth: 1.4, radius: 19, seed: UInt64(title.count), offset: isOn ? 0 : 2)
-        .contentShape(.capsule)
     }
 }

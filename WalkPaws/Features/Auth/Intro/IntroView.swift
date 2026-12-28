@@ -1,69 +1,66 @@
 import SwiftUI
 
+/// Primera pantalla: se elige cómo participar o se entra con una cuenta.
 struct IntroView: View
 {
-    let onStart: () -> Void
-    let onRegister: () -> Void
+    let onUser: () -> Void
+    let onShelter: () -> Void
+    let onLogin: () -> Void
     
     var body: some View
     {
-        GeometryReader
+        VStack(spacing: 0)
         {
-            proxy in
-            let imageHeight = proxy.size.height * 0.6
+            Spacer()
             
-            ZStack(alignment: .top)
-            {
-                Image("img_intro")
-                    .resizable()
-                    .frame(width: proxy.size.width, height: imageHeight)
-                    .accessibilityHidden(true)
-                
-                panel
-                    .padding(.top, imageHeight - 40)
-            }
-        }
-        .background(Colors.beis)
-        .ignoresSafeArea()
-    }
-    
-    private var panel: some View
-    {
-        VStack(alignment: .leading, spacing: 0)
-        {
-            Text("Paseos que cambian vidas")
-                .font(Fonts.hand(30))
+            DoodleArt(.dogSit).frame(height: 150)
+            
+            Text("¿Quién eres?")
+                .font(Fonts.hand(34))
                 .foregroundStyle(Colors.darkGreen)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.top, 14)
             
-            Text("Conecta con perros de refugios y ayúdales con el paseo que tanto necesitan")
-                .font(Fonts.Manrope.bold(18))
-                .foregroundStyle(Colors.green)
-                .padding(.top, 10)
-            
-            PrimaryButton(title: "Comenzar", action: onStart)
-                .padding(.top, 25)
-            
-            Spacer(minLength: 15)
-            
-            HStack(spacing: 7)
+            VStack(spacing: 14)
             {
-                Text("¿Eres nuevo aquí?")
-                    .font(Fonts.Manrope.bold(17))
-                    .foregroundStyle(Colors.lightGreen)
-                
-                Button("Regístrate", action: onRegister)
-                    .font(Fonts.Manrope.bold(15))
-                    .foregroundStyle(Colors.darkGreen)
+                option(tr("Quiero pasear perros"), color: Colors.beis, fill: Colors.darkGreen, seed: 12, action: onUser)
+                option(tr("Somos un refugio"), color: Colors.darkGreen, fill: .white, seed: 34, action: onShelter)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.bottom, 32)
+            .padding(.top, 28)
+            
+            Spacer()
+            Spacer()
+            
+            Button(action: onLogin)
+            {
+                Text("¿Ya tienes cuenta? \(Text("Entrar").font(Fonts.Manrope.bold(16)).underline())")
+                    .font(Fonts.Manrope.medium(16))
+                    .foregroundStyle(Colors.darkGreen)
+                    .frame(minHeight: 50)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
         }
-        .padding(.top, 25)
-        .padding(.horizontal, 40)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Colors.beis, in: .rect(topLeadingRadius: 35, topTrailingRadius: 35))
+        .padding(.horizontal, 28)
+        .padding(.bottom, 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Colors.beis)
+    }
+    
+    private func option(_ title: String, color: Color, fill: Color, seed: UInt64, action: @escaping () -> Void) -> some View
+    {
+        Button(action: action)
+        {
+            Text(title)
+                .font(Fonts.hand(20))
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity)
+                .frame(height: 60)
+                .sketchCard(fill: fill, stroke: Colors.darkGreen, radius: 20, seed: seed, offset: 0)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 
-#Preview { IntroView(onStart: {}, onRegister: {}) }
+#Preview { IntroView(onUser: {}, onShelter: {}, onLogin: {}) }

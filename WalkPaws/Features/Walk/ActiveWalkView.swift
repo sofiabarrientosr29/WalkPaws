@@ -9,8 +9,7 @@ struct ActiveWalkView: View
     @Environment(WalkSession.self) private var session
     
     @State private var camera: MapCameraPosition = .userLocation(fallback: .automatic)
-    @State private var isConfirmingFinish = false
-    @State private var isConfirmingCancel = false
+    @State private var alert: AppAlert?
     
     var body: some View
     {
@@ -38,15 +37,7 @@ struct ActiveWalkView: View
                 .padding(16)
                 .accessibilityLabel("Centrar en mí")
             }
-            .confirmationDialog("¿Terminar el paseo?", isPresented: $isConfirmingFinish, titleVisibility: .visible)
-            {
-                Button("Terminar") { Task { await session.finish() } }
-            }
-            .confirmationDialog("¿Cancelar el paseo? No ganarás puntos.", isPresented: $isConfirmingCancel, titleVisibility: .visible)
-            {
-                Button("Cancelar paseo", role: .destructive) { Task { await session.cancel() } }
-                Button("Seguir paseando", role: .cancel) {}
-            }
+            .appAlert($alert)
     }
     
     private var map: some View
@@ -88,18 +79,18 @@ struct ActiveWalkView: View
             
             HStack(spacing: 0)
             {
-                counter("Tiempo") { Text(walk.started_at, style: .timer) }
+                counter(tr("Tiempo")) { Text(walk.started_at, style: .timer) }
                 separator
-                counter("Kilómetros") { Text(session.meters / 1000, format: .number.precision(.fractionLength(2))) }
+                counter(tr("Kilómetros")) { Text(session.meters / 1000, format: .number.precision(.fractionLength(2))) }
                 separator
-                counter("Puntos") { Text(WalkRules.points(meters: session.meters), format: .number) }
+                counter(tr("Puntos")) { Text(WalkRules.points(meters: session.meters), format: .number) }
             }
             .padding(.vertical, 12)
             .background(Colors.darkGreen, in: SketchShape(radius: 20, seed: 12, wobble: 1.6))
             
             if session.isDenied
             {
-                LocationNotice(message: "Activa la ubicación para contar los kilómetros.")
+                LocationNotice(message: tr("Activa la ubicación para contar los kilómetros."))
             }
             else if !isNear
             {
@@ -109,11 +100,17 @@ struct ActiveWalkView: View
                     .multilineTextAlignment(.center)
             }
             
-            PrimaryButton(title: "Terminar paseo", isLoading: session.isBusy) { isConfirmingFinish = true }
+            PrimaryButton(title: tr("Terminar paseo"), isLoading: session.isBusy) 
+            {
+                alert = .confirm(tr("¿Terminar el paseo?"), message: tr("Deja a \(walk.dog.name) en el refugio antes de terminar."), accept: tr("Terminar"), cancel: tr("Seguir paseando")) { Task { await session.finish() } }
+            }
                 .disabled(!isNear)
                 .opacity(isNear ? 1 : 0.45)
             
-            Button("Cancelar paseo") { isConfirmingCancel = true }
+            Button("Cancelar paseo") 
+            {
+                alert = .confirm(tr("¿Cancelar el paseo?"), message: tr("No ganarás puntos."), accept: tr("Cancelar paseo"), cancel: tr("Seguir paseando"), isDestructive: true) { Task { await session.cancel() } }
+            }
                 .font(Fonts.Manrope.bold(14))
                 .foregroundStyle(Colors.gray)
                 .underline()

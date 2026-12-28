@@ -13,11 +13,12 @@ struct SketchOption: View
     {
         Button(action: action)
         {
-            HStack(spacing: 8)
+            HStack(spacing: 6)
             {
                 icon.resizable().scaledToFit().frame(width: 24, height: 24)
-                Text(title).font(Fonts.hand(17)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(title).font(Fonts.hand(17)).lineLimit(1).minimumScaleFactor(0.7)
             }
+            .padding(.horizontal, 6)
             .foregroundStyle(Colors.darkGreen)
             .frame(maxWidth: .infinity)
             .frame(height: 52)

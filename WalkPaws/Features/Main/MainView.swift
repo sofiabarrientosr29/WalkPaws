@@ -9,6 +9,9 @@ struct MainView: View
     @State private var search: SearchViewModel
     @State private var walk = WalkSession()
     @State private var profile = ProfileViewModel()
+    @State private var social = SocialViewModel()
+    @State private var router = Router()
+    @State private var visits = VisitStore()
     
     init(home: HomeViewModel = HomeViewModel(), search: SearchViewModel = SearchViewModel())
     {
@@ -17,6 +20,29 @@ struct MainView: View
     }
     
     var body: some View
+    {
+        NavigationStack(path: $router.path)
+        {
+            sections
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: Router.Screen.self) { $0.content() }
+        }
+        .appAlert($walk.alert)
+        .onChange(of: walk.active?.id)
+        {
+            if walk.active != nil
+            {
+                router.closeAll()
+                tab = .walk
+            }
+        }
+        .environment(walk)
+        .environment(router)
+        .environment(visits)
+        .task { await walk.restore() }
+    }
+    
+    private var sections: some View
     {
         VStack(spacing: 0)
         {
@@ -29,9 +55,6 @@ struct MainView: View
         .background(Colors.beis)
         .ignoresSafeArea(.keyboard) // El teclado tapa la barra inferior en vez de empujarla.
         .onChange(of: tab) { isScrolled = false }
-        .onChange(of: walk.active?.id) { if walk.active != nil { tab = .walk } }
-        .environment(walk)
-        .task { await walk.restore() }
     }
     
     @ViewBuilder
@@ -49,7 +72,7 @@ struct MainView: View
             
         case .search: SearchView(viewModel: search, isScrolled: $isScrolled)
         case .walk: WalkView(isScrolled: $isScrolled)
-        case .social: ComingSoonView(title: tab.title)
+        case .social: SocialView(viewModel: social, isScrolled: $isScrolled)
         case .profile: ProfileView(viewModel: profile, isScrolled: $isScrolled) { tab = .walk }
         }
     }

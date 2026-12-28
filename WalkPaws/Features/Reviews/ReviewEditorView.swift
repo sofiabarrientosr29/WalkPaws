@@ -11,7 +11,6 @@ struct ReviewEditorView: View
     @State private var rating: Int
     @State private var comment: String
     @State private var isSaving = false
-    @State private var isConfirmingDelete = false
     @State private var alert: AppAlert?
     
     @Environment(\.dismiss) private var dismiss
@@ -49,13 +48,13 @@ struct ReviewEditorView: View
                 stars
                 commentField
                 
-                PrimaryButton(title: "Publicar", isLoading: isSaving, action: save)
+                PrimaryButton(title: tr("Publicar"), isLoading: isSaving, action: save)
                     .opacity(rating == 0 ? 0.5 : 1)
                     .disabled(rating == 0)
                 
                 if review != nil
                 {
-                    Button("Borrar reseña") { isConfirmingDelete = true }
+                    Button("Borrar reseña") { alert = .confirm(tr("¿Borrar tu reseña?"), message: tr("No se puede deshacer."), accept: tr("Borrar"), isDestructive: true, action: delete) }
                         .font(Fonts.Manrope.bold(15))
                         .foregroundStyle(Colors.gray)
                         .underline()
@@ -65,15 +64,9 @@ struct ReviewEditorView: View
             .padding(24)
             .padding(.top, 10)
         }
-        .background(Colors.beis)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(isSaving)
+        .scrollDismissesKeyboard(.interactively)
+        .detailScreen(canSwipeBack: !isSaving)
         .appAlert($alert)
-        .confirmationDialog("¿Borrar tu reseña?", isPresented: $isConfirmingDelete, titleVisibility: .visible)
-        {
-            Button("Borrar", role: .destructive, action: delete)
-        }
     }
     
     private var stars: some View
@@ -147,7 +140,7 @@ struct ReviewEditorView: View
             catch
             {
                 print("ERROR REVIEW:", error)
-                alert = AppAlert(title: "Error", message: "No se pudo guardar el cambio. Inténtalo de nuevo.")
+                alert = AppAlert(title: tr("Error"), message: tr("No se pudo guardar el cambio. Inténtalo de nuevo."))
             }
         }
     }

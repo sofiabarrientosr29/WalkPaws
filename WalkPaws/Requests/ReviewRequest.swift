@@ -50,6 +50,26 @@ class ReviewRequest
             .value
     }
     
+    /// Todas las reseñas de una persona, de perros y de refugios.
+    func getReviews(by userId: UUID) async throws -> [UserReview]
+    {
+        async let shelters: [UserReview] = client
+            .from("shelter_reviews")
+            .select("id, rating, comment, created_at, shelter:shelters(*)")
+            .eq("user_id", value: userId.uuidString)
+            .execute()
+            .value
+        
+        async let dogs: [UserReview] = client
+            .from("dog_reviews")
+            .select("id, rating, comment, created_at, dog:dogs(*)")
+            .eq("user_id", value: userId.uuidString)
+            .execute()
+            .value
+        
+        return try await (shelters + dogs).sorted { ($0.created_at ?? .distantPast) > ($1.created_at ?? .distantPast) }
+    }
+    
     /// Cada persona tiene una sola reseña de cada uno: si ya existe, se actualiza.
     func saveReview(_ subject: Subject, rating: Int, comment: String?) async throws
     {

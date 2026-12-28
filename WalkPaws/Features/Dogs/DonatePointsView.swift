@@ -5,13 +5,11 @@ import SwiftUI
 struct DonatePointsView: View
 {
     let dog: Dog
-    let onDonate: (Int) -> Void
     
     @State private var balance: Int?
     @State private var points = 1
     @State private var hasError = false
     @State private var isSending = false
-    @State private var isConfirming = false
     @State private var donated: Int?
     @State private var alert: AppAlert?
     
@@ -23,11 +21,7 @@ struct DonatePointsView: View
         {
             VStack(spacing: 18)
             {
-                Image("dog_\(dog.coat.rawValue)_1")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 120)
-                    .accessibilityHidden(true)
+                DogPortrait(dog: dog, size: 120)
                 
                 content
             }
@@ -35,10 +29,7 @@ struct DonatePointsView: View
             .padding(24)
             .padding(.top, 10)
         }
-        .background(Colors.beis)
-        .presentationDetents([.fraction(0.7), .large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(isSending)
+        .detailScreen(canSwipeBack: !isSending)
         .appAlert($alert)
         .task { await loadBalance() }
     }
@@ -48,31 +39,35 @@ struct DonatePointsView: View
     {
         if let donated
         {
-            title("¡Gracias!", "\(dog.name) ha recibido \(Self.text(donated)) de tu parte.")
-            PrimaryButton(title: "Listo") { dismiss() }
+            title(tr("¡Gracias!"), tr("\(dog.name) ha recibido \(Self.text(donated)) de tu parte."))
+            PrimaryButton(title: tr("Listo")) { dismiss() }
         }
         else if hasError
         {
-            title("No se pudo cargar", "Revisa tu conexión.")
-            PrimaryButton(title: "Reintentar") { Task { await loadBalance() } }
+            title(tr("No se pudo cargar"), tr("Revisa tu conexión."))
+            PrimaryButton(title: tr("Reintentar")) { Task { await loadBalance() } }
         }
         else if let balance
         {
-            if balance > 0
+            if dog.operationLeft == 0
             {
-                title("Dona a \(dog.name)", "Tienes \(Self.text(balance))")
-                picker(balance)
+                title(tr("¡Conseguido!"), tr("La operación de \(dog.name) ya está cubierta. Gracias por querer ayudar."))
+                PrimaryButton(title: tr("Entendido")) { dismiss() }
+            }
+            else if balance > 0
+            {
+                title(tr("Dona a \(dog.name)"), tr("Tienes \(Self.text(balance))"))
+                picker(min(balance, dog.operationLeft ?? balance))
                 
-                PrimaryButton(title: "Donar \(Self.text(points))", isLoading: isSending) { isConfirming = true }
-                    .confirmationDialog("¿Donar \(Self.text(points)) a \(dog.name)? No se puede deshacer.", isPresented: $isConfirming, titleVisibility: .visible)
-                    {
-                        Button("Donar") { donate() }
-                    }
+                PrimaryButton(title: tr("Donar \(Self.text(points))"), isLoading: isSending) 
+                {
+                    alert = .confirm(tr("¿Donar \(Self.text(points)) a \(dog.name)?"), message: tr("No se puede deshacer."), accept: tr("Donar"), action: donate)
+                }
             }
             else
             {
-                title("Aún no tienes puntos", "Pasea a un perro para ganarlos: 10 por cada kilómetro.")
-                PrimaryButton(title: "Entendido") { dismiss() }
+                title(tr("Aún no tienes puntos"), tr("Pasea a un perro para ganarlos: 10 por cada kilómetro."))
+                PrimaryButton(title: tr("Entendido")) { dismiss() }
             }
         }
         else
@@ -103,7 +98,7 @@ struct DonatePointsView: View
         {
             HStack(spacing: 22)
             {
-                stepButton("minus", label: "Quitar un punto", isEnabled: points > 1) { points -= 1 }
+                stepButton("minus", label: tr("Quitar un punto"), isEnabled: points > 1) { points -= 1 }
                 
                 Text(points, format: .number)
                     .font(Fonts.hand(48))
@@ -111,7 +106,7 @@ struct DonatePointsView: View
                     .contentTransition(.numericText())
                     .frame(minWidth: 100)
                 
-                stepButton("plus", label: "Añadir un punto", isEnabled: points < balance) { points += 1 }
+                stepButton("plus", label: tr("Añadir un punto"), isEnabled: points < balance) { points += 1 }
             }
             
             HStack(spacing: 10)
@@ -119,10 +114,10 @@ struct DonatePointsView: View
                 ForEach([10, 25, 50].filter { $0 < balance }, id: \.self)
                 {
                     value in
-                    chip(value.formatted(), isOn: points == value) { points = value }
+                    chip(value.formatted(.number.locale(AppLanguage.shared.locale)), isOn: points == value) { points = value }
                 }
                 
-                chip("Todos", isOn: points == balance) { points = balance }
+                chip(balance == dog.operationLeft ? tr("Lo que falta") : tr("Todos"), isOn: points == balance) { points = balance }
             }
         }
         .animation(.snappy, value: points)
@@ -165,7 +160,7 @@ struct DonatePointsView: View
     
     private static func text(_ points: Int) -> String
     {
-        points == 1 ? "1 punto" : "\(points.formatted()) puntos"
+        points == 1 ? tr("1 punto") : tr("\(points.formatted(.number.locale(AppLanguage.shared.locale))) puntos")
     }
     
     // MARK: - Requests
@@ -195,13 +190,21 @@ struct DonatePointsView: View
             {
                 balance = try await PointsRequest.shared.donate(amount, to: dog.id)
                 donated = amount
-                onDonate(amount)
             }
             catch
             {
                 print("ERROR DONATE:", error)
-                let isShort = (error as? PostgrestError)?.message == "not_enough_points"
-                alert = AppAlert(title: "No se pudo donar", message: isShort ? "No tienes puntos suficientes." : "Revisa tu conexión e inténtalo de nuevo.")
+                
+                let message = switch (error as? PostgrestError)?.message
+                {
+                case "not_enough_points": tr("No tienes puntos suficientes.")
+                case "goal_reached": tr("Alguien ha donado antes y ya falta menos. Vuelve atrás para ver cuánto queda.")
+                case "shelter_blocked": tr("Este refugio tiene una factura sin entregar. Sus donaciones están en pausa.")
+                case "dog_unavailable": tr("Este perro ya no está en el refugio.")
+                default: tr("Revisa tu conexión e inténtalo de nuevo.")
+                }
+                
+                alert = AppAlert(title: tr("No se pudo donar"), message: message)
             }
         }
     }
