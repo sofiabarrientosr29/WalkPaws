@@ -159,7 +159,7 @@ class ShelterAccountRequest
             .eq("shelter_id", value: shelterId.uuidString)
             .neq("status", value: "cancelled")
             .order("started_at", ascending: false)
-            .limit(300)
+            .limit(1000)
             .execute()
             .value
     }

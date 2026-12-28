@@ -34,6 +34,13 @@ extension Router
     func open(_ shelter: Shelter) { open { ShelterDetailView(shelter: shelter) } }
     func open(_ profile: PublicProfile) { open { UserProfileView(profile: profile) } }
     
+    func open(_ post: Post)
+    {
+        let viewModel = SocialViewModel()
+        Task { await viewModel.prepare(post) }
+        open { PostDetailView(post: post, viewModel: viewModel) }
+    }
+    
     func open(_ author: Author)
     {
         switch author

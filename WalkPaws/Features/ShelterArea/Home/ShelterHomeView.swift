@@ -8,7 +8,6 @@ struct ShelterHomeView: View
     
     @Environment(ShelterStore.self) private var store
     @Environment(Router.self) private var router
-    @Environment(VisitStore.self) private var visits
     
     var body: some View
     {
@@ -35,7 +34,6 @@ struct ShelterHomeView: View
                 shortcut(tr("Publicar"), icon: "camera.fill") { router.open { CreatePostView() } }
             }
             
-            shortcut(tr("Calendario de visitas"), icon: "calendar") { router.open { CalendarView() } }
             shortcut(tr("Donaciones y facturas"), icon: "gift.fill") { router.open { ShelterDonationsView() } }
             
             DetailSection(title: tr("Necesitan salir"))
@@ -66,18 +64,6 @@ struct ShelterHomeView: View
     private var notices: some View
     {
         let open = { router.open { ShelterDonationsView() } }
-        
-        ForEach(visits.unanswered.prefix(3))
-        {
-            visit in
-            notice(
-                tr("\(visits.visitors[visit.user_id]?.name ?? tr("Paseador")) quiere venir a pasear"),
-                visit.shortText,
-                icon: "calendar.badge.clock",
-                fill: Colors.softYellow,
-                action: { router.open { VisitDetailView(visit: visit) } }
-            )
-        }
         
         ForEach(store.pendingInvoices)
         {

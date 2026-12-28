@@ -58,7 +58,7 @@ struct ManagedDogRow: View
 extension Dog
 {
     /// Días que puede esperar entre paseos: cuanta más energía, menos.
-    private var daysBetweenWalks: Double
+    var daysBetweenWalks: Double
     {
         switch energy
         {

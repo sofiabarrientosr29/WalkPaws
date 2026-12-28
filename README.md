@@ -9,7 +9,7 @@ WalkPaws/
 ├── Models/         Datos (Profile, Shelter, Dog, Walk, reseñas y follows)
 ├── Requests/       Llamadas a Supabase
 ├── DesignSystem/   Colores, fuentes y componentes reutilizables
-├── Features/       Pantallas: Auth, Main, Home, Search, ShelterDetail, Dogs, Walk, Reviews, Social, Calendar, Profile, UserProfile, ShelterArea (cuentas de refugio)
+├── Features/       Pantallas: Auth, Main, Home, Search, ShelterDetail, Dogs, Walk, Reviews, Social, Calendar, Notices, Profile, UserProfile, ShelterArea (cuentas de refugio)
 └── Resources/      Imágenes, fuentes y pantalla de carga
 ```
 
@@ -42,6 +42,10 @@ El estilo dibujado está en `DesignSystem/Theme/SketchStyle.swift` y las ilustra
 `supabase/videos_en_publicaciones.sql` permite subir vídeos a las publicaciones, ya aplicado.
 
 `supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
+
+## Notificaciones
+
+La campana reúne los avisos que calcula `Features/Notices/NoticeStore.swift` con lo que ya hay en Supabase; lo leído se guarda en cada iPhone. Solo el recordatorio del día antes de una visita (`Core/VisitReminders.swift`) llega con la app cerrada. Para que lleguen los demás hacen falta notificaciones push de Apple y un servidor.
 
 ## Cuentas de refugio
 

@@ -4,6 +4,8 @@ import SwiftUI
 struct ShelterWalksView: View
 {
     @Environment(ShelterStore.self) private var store
+    @Environment(VisitStore.self) private var visits
+    @Environment(Router.self) private var router
     
     @State private var dogId: UUID?
     
@@ -31,6 +33,8 @@ struct ShelterWalksView: View
                 label: { SketchChip(title: dogId.flatMap(store.dog)?.name ?? tr("Todos los perros"), icon: "chevron.down", isOn: dogId != nil) }
             }
             
+            agenda
+            
             if walks.isEmpty
             {
                 DoodleMessage(image: .dogWalk, title: tr("Aún no hay paseos"), message: tr("Aquí verás quién pasea a tus perros, cuándo y cuánto."))
@@ -49,6 +53,36 @@ struct ShelterWalksView: View
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    
+    private var agenda: some View
+    {
+        let count = visits.unanswered.count
+        
+        return Button { router.open { ShelterAgendaView() } } label:
+        {
+            HStack(spacing: 14)
+            {
+                Image(systemName: "calendar").font(.system(size: 26, weight: .semibold)).foregroundStyle(Colors.orange)
+                
+                VStack(alignment: .leading, spacing: 1)
+                {
+                    Text("Agenda de paseos").font(Fonts.hand(20)).foregroundStyle(Colors.darkGreen)
+                    
+                    Text(count == 0 ? tr("Visitas y paseos, día a día") : count == 1 ? tr("1 visita por aprobar") : tr("\(count) visitas por aprobar"))
+                        .font(Fonts.Manrope.medium(14))
+                        .foregroundStyle(Colors.green)
+                }
+                
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.darkGreen)
+            }
+            .padding(16)
+            .sketchCard(fill: count == 0 ? .white : Colors.softYellow, seed: 24)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
     }
 }
 

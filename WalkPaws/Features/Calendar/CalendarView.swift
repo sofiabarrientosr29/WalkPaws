@@ -16,15 +16,9 @@ struct CalendarView: View
         _day = State(initialValue: Calendar.current.startOfDay(for: day))
     }
     
-    private var week: [Date]
-    {
-        guard let start = calendar.dateInterval(of: .weekOfYear, for: day)?.start else { return [] }
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
-    }
-    
     private var canPropose: Bool
     {
-        guard !store.isShelter, let last = calendar.date(byAdding: .day, value: VisitRequest.maxDays, to: .now) else { return false }
+        guard let last = calendar.date(byAdding: .day, value: VisitRequest.maxDays, to: .now) else { return false }
         return day >= calendar.startOfDay(for: .now) && day <= last
     }
     
@@ -34,25 +28,9 @@ struct CalendarView: View
         {
             VStack(alignment: .leading, spacing: 20)
             {
-                header
+                CalendarHeader(day: day, showsMonth: showsMonth, isMarked: store.hasVisits, onSelect: select)
                 
-                if showsMonth
-                {
-                    DatePicker("Día", selection: Binding(get: { day }, set: { select($0) }), displayedComponents: .date)
-                        .datePickerStyle(.graphical)
-                        .labelsHidden()
-                        .tint(Colors.darkGreen)
-                        .padding(10)
-                        .sketchCard(seed: 16)
-                }
-                else
-                {
-                    DayStrip(days: week, selection: day, isMarked: store.hasVisits, onSelect: select)
-                        .padding(8)
-                        .sketchCard(seed: 16)
-                }
-                
-                DetailSection(title: day.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(AppLanguage.shared.locale)).capitalizedFirst) { schedule }
+                DetailSection(title: day.dayTitle) { schedule }
                 
                 if !others.isEmpty
                 {
@@ -74,48 +52,8 @@ struct CalendarView: View
                     .background { Colors.beis.ignoresSafeArea(edges: .bottom) }
             }
         }
-        .detailScreen
-        {
-            Button { withAnimation(.snappy) { showsMonth.toggle() } } label: { CircleIcon(systemName: "calendar", fill: showsMonth ? Colors.leaf : .white) }
-                .buttonStyle(.plain)
-                .accessibilityLabel(showsMonth ? "Ver la semana" : "Ver el mes")
-        }
+        .detailScreen { MonthToggle(showsMonth: $showsMonth) }
         .task { await store.load() }
-    }
-    
-    private var header: some View
-    {
-        HStack(spacing: 4)
-        {
-            Text(day.formatted(.dateTime.month(.wide).year().locale(AppLanguage.shared.locale)).capitalizedFirst)
-                .font(Fonts.hand(28))
-                .foregroundStyle(Colors.darkGreen)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .accessibilityAddTraits(.isHeader)
-            
-            Spacer()
-            
-            if !showsMonth
-            {
-                arrow("chevron.left", tr("Semana anterior"), days: -7)
-                arrow("chevron.right", tr("Semana siguiente"), days: 7)
-            }
-        }
-    }
-    
-    private func arrow(_ icon: String, _ label: String, days: Int) -> some View
-    {
-        Button { if let date = calendar.date(byAdding: .day, value: days, to: day) { select(date) } } label:
-        {
-            Image(systemName: icon)
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Colors.darkGreen)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(label)
     }
     
     // MARK: - Horario
@@ -140,7 +78,7 @@ struct CalendarView: View
             DoodleMessage(
                 image: .leash,
                 title: tr("Nada para este día"),
-                message: store.isShelter ? tr("Aquí verás a quién quiere venir a pasear.") : canPropose ? tr("Dile a un refugio que te gustaría ir a pasear.") : tr("Elige otro día para ver o proponer visitas.")
+                message: canPropose ? tr("Dile a un refugio que te gustaría ir a pasear.") : tr("Elige otro día para ver o proponer visitas.")
             )
             .frame(maxWidth: .infinity)
         }
@@ -150,9 +88,4 @@ struct CalendarView: View
     {
         withAnimation(.snappy) { day = calendar.startOfDay(for: date) }
     }
-}
-
-private extension String
-{
-    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

@@ -24,7 +24,7 @@ final class VisitStore
             visits = isShelter ? list : list.filter { $0.status != .cancelled }
             hasLoaded = true
             hasError = false
-            if isShelter { await loadVisitors() }
+            if isShelter { await loadVisitors() } else { await VisitReminders.update(visits) }
         }
         catch
         {

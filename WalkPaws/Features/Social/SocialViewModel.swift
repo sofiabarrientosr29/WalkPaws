@@ -94,6 +94,15 @@ final class SocialViewModel
         isLoading = false
     }
     
+    /// Para abrir una publicación sin pasar por la lista.
+    func prepare(_ post: Post) async
+    {
+        guard !posts.contains(where: { $0.id == post.id }) else { return }
+        currentUserId = try? await AuthRequest.shared.currentUserId()
+        await loadExtras([post])
+        posts.append(post)
+    }
+    
     func loadMore() async
     {
         guard hasMore, !isLoadingMore else { return }

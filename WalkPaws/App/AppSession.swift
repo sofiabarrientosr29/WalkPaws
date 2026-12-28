@@ -38,6 +38,7 @@ final class AppSession
     func didLogout()
     {
         phase = .auth
+        VisitReminders.clear()
     }
     
     private func nextPhase() async -> Phase

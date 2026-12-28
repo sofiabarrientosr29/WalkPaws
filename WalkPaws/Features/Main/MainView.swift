@@ -11,10 +11,16 @@ struct MainView: View
     @State private var profile = ProfileViewModel()
     @State private var social = SocialViewModel()
     @State private var router = Router()
-    @State private var visits = VisitStore()
+    @State private var visits: VisitStore
+    @State private var notices: NoticeStore
+    
+    @Environment(\.scenePhase) private var scenePhase
     
     init(home: HomeViewModel = HomeViewModel(), search: SearchViewModel = SearchViewModel())
     {
+        let visits = VisitStore()
+        _visits = State(initialValue: visits)
+        _notices = State(initialValue: NoticeStore(visits: visits))
         _home = State(initialValue: home)
         _search = State(initialValue: search)
     }
@@ -39,7 +45,15 @@ struct MainView: View
         .environment(walk)
         .environment(router)
         .environment(visits)
+        .environment(notices)
         .task { await walk.restore() }
+        .task { await notices.load() }
+        .onChange(of: scenePhase)
+        {
+            guard scenePhase == .active, notices.hasLoaded else { return }
+            Task { await visits.load() }
+            Task { await notices.load() }
+        }
     }
     
     private var sections: some View

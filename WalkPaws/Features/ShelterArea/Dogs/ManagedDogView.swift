@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Gestión de un perro: editarlo, su operación, sus paseos y archivarlo.
+/// Gestión de un perro: sus datos, estadísticas, operación, paseos y archivarlo.
 struct ManagedDogView: View
 {
     let dogId: UUID
@@ -22,6 +22,8 @@ struct ManagedDogView: View
                 {
                     header(dog)
                     buttons(dog)
+                    DogWalkStats(dog: dog)
+                    information(dog)
                     operation(dog)
                     walks
                     
@@ -79,6 +81,32 @@ struct ManagedDogView: View
                 {
                     run { try await ShelterAccountRequest.shared.markWalked(dog.id) }
                 }
+            }
+        }
+    }
+    
+    private func information(_ dog: Dog) -> some View
+    {
+        let facts = [dog.ageText, dog.sexText, dog.sizeText, tr("Energía: \(dog.energyText)"), dog.status.title] + dog.personality
+        
+        return DetailSection(title: tr("Su información"))
+        {
+            FlowLayout
+            {
+                ForEach(facts.compactMap(\.self), id: \.self)
+                {
+                    Text($0)
+                        .font(Fonts.Manrope.bold(13))
+                        .foregroundStyle(Colors.darkGreen)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Colors.superLightGreen, in: .capsule)
+                }
+            }
+            
+            ForEach([dog.status_note, dog.description, dog.walk_tips].compactMap(\.self).filter { !$0.isEmpty }, id: \.self)
+            {
+                Text($0).font(Fonts.Manrope.medium(15)).foregroundStyle(Colors.green)
             }
         }
     }

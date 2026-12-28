@@ -19,6 +19,7 @@ struct MainHeader: View
                 .foregroundStyle(Colors.darkGreen)
             
             Spacer()
+            NoticeBell()
         }
         .padding(.horizontal, 14)
         .padding(.bottom, 6)

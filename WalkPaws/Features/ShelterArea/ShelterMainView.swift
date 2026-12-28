@@ -37,12 +37,21 @@ struct ShelterMainView: View
     @Environment(\.scenePhase) private var scenePhase
     @State private var tab = ShelterTab.home
     @State private var isScrolled = false
-    @State private var store = ShelterStore()
+    @State private var store: ShelterStore
     @State private var social = SocialViewModel()
     @State private var router = Router()
-    @State private var visits = VisitStore(isShelter: true)
+    @State private var visits: VisitStore
+    @State private var notices: NoticeStore
     /// Un refugio no pasea, pero las fichas de los perros lo necesitan.
     @State private var walk = WalkSession()
+    
+    init()
+    {
+        let store = ShelterStore(), visits = VisitStore(isShelter: true)
+        _store = State(initialValue: store)
+        _visits = State(initialValue: visits)
+        _notices = State(initialValue: NoticeStore(visits: visits, shelter: store))
+    }
     
     var body: some View
     {
@@ -68,8 +77,10 @@ struct ShelterMainView: View
         .environment(walk)
         .environment(router)
         .environment(visits)
+        .environment(notices)
         .task { await store.load() }
         .task { await visits.load() }
+        .task { await notices.load() }
         .onChange(of: scenePhase) { if scenePhase == .active { refresh() } }
     }
     
@@ -79,6 +90,7 @@ struct ShelterMainView: View
         guard store.hasLoaded else { return }
         Task { await store.load() }
         Task { await visits.load() }
+        Task { await notices.load() }
     }
     
     @ViewBuilder

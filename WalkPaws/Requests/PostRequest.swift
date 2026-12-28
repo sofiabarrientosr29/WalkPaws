@@ -96,6 +96,22 @@ class PostRequest
         }
     }
     
+    /// Me gusta o comentarios de otras personas en estas publicaciones, para los avisos.
+    func getActivity(_ table: String, postIds: [UUID], except userId: UUID) async throws -> [PostActivity]
+    {
+        guard !postIds.isEmpty else { return [] }
+        
+        return try await client
+            .from(table)
+            .select(table == "post_comments" ? "post_id, user_id, created_at, body" : "post_id, user_id, created_at")
+            .in("post_id", values: postIds.map(\.uuidString))
+            .neq("user_id", value: userId.uuidString)
+            .order("created_at", ascending: false)
+            .limit(200)
+            .execute()
+            .value
+    }
+    
     // MARK: - Comments
     func getComments(_ postId: UUID) async throws -> [PostComment]
     {
