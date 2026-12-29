@@ -4,22 +4,34 @@ App iOS en SwiftUI con Supabase.
 
 ```
 WalkPaws/
-├── App/            Entrada, sesión y vista raíz
-├── Core/           Cliente de Supabase y utilidades
-├── Models/         Datos (Profile, Shelter, Dog, Walk, reseñas y follows)
-├── Requests/       Llamadas a Supabase
-├── DesignSystem/   Colores, fuentes y componentes reutilizables
-├── Features/       Pantallas: Auth, Main, Home, Search, ShelterDetail, Dogs, Walk, Reviews, Social, Calendar, Notices, Profile, UserProfile, ShelterArea (cuentas de refugio)
-└── Resources/      Imágenes, fuentes y pantalla de carga
+├── Classes/
+│   ├── WalkPawsApp.swift   Entrada de la app
+│   ├── Components/         Piezas reutilizables: botones, campos, avisos, tarjetas...
+│   ├── Models/             Datos, con `mapping` desde lo que devuelve Supabase
+│   ├── Requests/           Llamadas a Supabase
+│   ├── Screens/            Pantallas, por zonas
+│   └── Utils/              Base, configuración, extensiones y managers
+└── Resources/              Imágenes, fuentes, textos y pantalla de carga
 ```
+
+## Pantallas
+
+Cada pantalla tiene su carpeta en `Classes/Screens`:
+
+- `XScreen.swift`: `XScreen` crea el ViewModel y une todo; `XView` es solo el dibujo, y recibe el estado y las acciones.
+- `XState.swift`: los datos que se ven. No existe si la pantalla no guarda nada.
+- `XViewModel.swift`: qué pasa al tocar algo, las peticiones y la navegación.
+- `View/`: trozos que solo usa esa pantalla.
+
+Todos los ViewModel heredan de `BaseViewModel` (`push`, `pop`, `showAlert`) y todas las pantallas se envuelven en `BaseScreen`, que enseña los avisos. Los datos que comparten varias pantallas están en `Utils/Managers`. Letras y colores de los textos: `Utils/Configuration/Styles.swift`.
 
 Las carpetas son grupos de Xcode: crea y mueve los archivos desde Xcode para que el proyecto los encuentre.
 
-El estilo dibujado está en `DesignSystem/Theme/SketchStyle.swift` y las ilustraciones en `Assets.xcassets/Doodles`.
+El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las ilustraciones en `Assets.xcassets/Doodles`.
 
 `supabase/permisos_social.sql` contiene los permisos de usuarios y reseñas, ya aplicados en Supabase.
 
-`supabase/perros_y_paseos.sql` contiene las tablas y funciones de perros y paseos, ya aplicadas. El radio (200 m) y los puntos están también en `Models/Walk.swift`: si cambias uno, cambia el otro.
+`supabase/perros_y_paseos.sql` contiene las tablas y funciones de perros y paseos, ya aplicadas. El radio (200 m) y los puntos están también en `Classes/Utils/Configuration/Constants.swift`: si cambias uno, cambia el otro.
 
 `supabase/donar_puntos.sql` contiene las donaciones de puntos, ya aplicadas. No hay dinero real.
 
@@ -43,9 +55,17 @@ El estilo dibujado está en `DesignSystem/Theme/SketchStyle.swift` y las ilustra
 
 `supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
 
+## Peticiones
+
+Todas las peticiones heredan de `Request`, y esta de `BaseRequest` (`Classes/Utils/Request`). `BaseRequest` hace la llamada, renueva la sesión si ha caducado y convierte cualquier fallo en un `AppError`. Los errores del servidor con su texto están en `ErrorCode`. En los ViewModel se enseñan con `showError`.
+
+## Logo
+
+`Classes/Components/Images/DogLogo.swift` dibuja el logo con los ojos cerrados, abiertos o guiñando uno. Lo usan la cabecera y la pantalla de carga; el icono de la app es una imagen con el mismo dibujo.
+
 ## Notificaciones
 
-La campana reúne los avisos que calcula `Features/Notices/NoticeStore.swift` con lo que ya hay en Supabase; lo leído se guarda en cada iPhone. Solo el recordatorio del día antes de una visita (`Core/VisitReminders.swift`) llega con la app cerrada. Para que lleguen los demás hacen falta notificaciones push de Apple y un servidor.
+La campana reúne los avisos que calcula `Classes/Utils/Managers/NoticeManager.swift` con lo que ya hay en Supabase; lo leído se guarda en cada iPhone. Solo el recordatorio del día antes de una visita (`Classes/Utils/Managers/ReminderManager.swift`) llega con la app cerrada. Para que lleguen los demás hacen falta notificaciones push de Apple y un servidor.
 
 ## Cuentas de refugio
 
@@ -61,4 +81,4 @@ El documento está en Storage, en `shelter-documents`. Al completar una operaci�
 
 ## Idiomas
 
-La app está en español, francés, alemán e inglés. Las traducciones están en `WalkPaws/Resources/Localizable.xcstrings` (se editan desde Xcode). Los textos nuevos se escriben en español: dentro de `Text("…")` se traducen solos y en el resto se usa `tr("…")`. Los textos de Supabase no se traducen.
+La app está en español, francés, alemán e inglés. Las traducciones están en `WalkPaws/Resources/Localizable.xcstrings` (se editan desde Xcode). Para un texto nuevo, añade ahí una clave en inglés (`my_dogs`) con sus cuatro traducciones y úsala como `Text(.myDogs)`; Xcode crea el nombre al compilar. Donde haga falta un `String`, `tr(.myDogs)`. Lo que no se traduce va con `Text(verbatim:)`. Los textos de Supabase no se traducen.
