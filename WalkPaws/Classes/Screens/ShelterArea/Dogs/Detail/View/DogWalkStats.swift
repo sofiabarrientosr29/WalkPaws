@@ -5,7 +5,7 @@ struct DogWalkStats: View
 {
     enum Period: CaseIterable
     {
-        case week, month, halfYear
+        case week, month, halfYear, custom
         
         var title: LocalizedStringResource
         {
@@ -14,9 +14,12 @@ struct DogWalkStats: View
             case .week: .sevenDays
             case .month: .fourWeeks
             case .halfYear: .sixMonths
+            case .custom: .dates
             }
         }
     }
+    
+    private enum Limit { case from, until }
     
     private enum Moment: CaseIterable
     {
@@ -64,6 +67,10 @@ struct DogWalkStats: View
     
     
     @State private var period = Period.week
+    @State private var from = Calendar.current.date(byAdding: .month, value: -1, to: Calendar.current.startOfDay(for: .now)) ?? .now
+    @State private var until = Date.now
+    /// La fecha que se está cambiando, con el calendario abierto.
+    @State private var editing: Limit?
     
     private let calendar = Calendar.current
     
@@ -71,7 +78,7 @@ struct DogWalkStats: View
     {
         let all = ShelterManager.shared.walks(of: dog.id).filter { $0.status == .completed }
         let bars = bars(all)
-        let walks = all.filter { $0.startedAt >= bars.first?.id ?? .now }
+        let walks = all.filter { $0.startedAt >= bars.first?.id ?? .now && $0.startedAt < end }
         
         DetailSection(title: .statistics)
         {
@@ -85,6 +92,8 @@ struct DogWalkStats: View
             .sketchCard(fill: Colors.leaf, seed: 45)
             
             ChipPicker(options: Period.allCases, title: \.title, selection: $period.animation(.snappy)).padding(.vertical, 6)
+            
+            if period == .custom { dates(since: all.last?.startedAt ?? .now) }
             
             VStack(alignment: .leading, spacing: 18)
             {
@@ -102,6 +111,72 @@ struct DogWalkStats: View
             .padding(16)
             .sketchCard(seed: 46)
         }
+    }
+    
+    // MARK: - Fechas
+    /// Se puede elegir desde el primer paseo o, si es más reciente, desde hace seis meses.
+    private func dates(since firstWalk: Date) -> some View
+    {
+        let oldest = min(calendar.startOfDay(for: firstWalk), calendar.date(byAdding: .month, value: -6, to: start(daysAgo: 0)) ?? .now)
+        
+        return VStack(spacing: 14)
+        {
+            HStack(spacing: 14)
+            {
+                FormField(title: .fromTime) { dateButton(.from, .fromTime, from) }
+                FormField(title: .toTime) { dateButton(.until, .toTime, until) }
+            }
+            
+            switch editing
+            {
+            case .from: datePicker(.fromTime, $from, in: oldest...max(oldest, until))
+            case .until: datePicker(.toTime, $until, in: from...max(from, .now))
+            case nil: EmptyView()
+            }
+        }
+        .padding(.bottom, 6)
+    }
+    
+    private func dateButton(_ limit: Limit, _ title: LocalizedStringResource, _ date: Date) -> some View
+    {
+        let text = date.formatted(.dateTime.day().month(.abbreviated).year().locale(LanguageManager.shared.locale))
+        
+        return Button { withAnimation(.snappy) { editing = editing == limit ? nil : limit } } label:
+        {
+            HStack(spacing: 8)
+            {
+                Image(.icnCalendar).iconSize(20).foregroundStyle(Colors.orange)
+                Text(text).style(Styles.button).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity)
+            .frame(height: 54)
+            .sketchCard(fill: editing == limit ? Colors.softYellow : .white, seed: 24)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(text)
+    }
+    
+    /// El calendario se cierra al elegir el día.
+    private func datePicker(_ title: LocalizedStringResource, _ date: Binding<Date>, in range: ClosedRange<Date>) -> some View
+    {
+        DatePicker(title, selection: date, in: range, displayedComponents: .date)
+            .datePickerStyle(.graphical)
+            .labelsHidden()
+            .tint(Colors.darkGreen)
+            .environment(\.locale, LanguageManager.shared.locale)
+            .padding(10)
+            .sketchCard(seed: 16)
+            .onChange(of: date.wrappedValue) { withAnimation(.snappy) { editing = nil } }
+    }
+    
+    /// Hasta cuándo se cuentan los paseos: el último día elegido entra entero.
+    private var end: Date
+    {
+        guard period == .custom else { return .distantFuture }
+        return calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: until)) ?? .now
     }
     
     // MARK: - Gráfico
@@ -156,14 +231,41 @@ struct DogWalkStats: View
             let month = calendar.dateInterval(of: .month, for: .now)?.start ?? .now
             starts = (0..<6).reversed().compactMap { calendar.date(byAdding: .month, value: -$0, to: month) }
             style = .dateTime.month(.abbreviated)
+        case .custom:
+            (starts, style) = customStarts()
         }
         
         return starts.enumerated().map
         {
             index, date in
-            let end = index + 1 < starts.count ? starts[index + 1] : .distantFuture
+            let end = index + 1 < starts.count ? starts[index + 1] : self.end
             return Bar(id: date, title: date.formatted(style.locale(locale)), count: walks.filter { $0.startedAt >= date && $0.startedAt < end }.count)
         }
+    }
+    
+    /// Barras por días, semanas o meses según lo largo que sea el periodo, para que nunca haya más de siete.
+    private func customStarts() -> ([Date], Date.FormatStyle)
+    {
+        let first = calendar.startOfDay(for: from)
+        let days = calendar.dateComponents([.day], from: first, to: end).day ?? 1
+        let day = Date.FormatStyle.dateTime.day().month(.abbreviated)
+        
+        if days <= 7 { return (starts(from: first, every: 1, .day), day) }
+        if days <= 49 { return (starts(from: first, every: 7, .day), day) }
+        
+        // La primera barra empieza el día elegido y las demás, el día 1 de su mes.
+        let month = calendar.dateInterval(of: .month, for: first)?.start ?? first
+        let count = starts(from: month, every: 1, .month).count
+        let months = starts(from: month, every: (count + 6) / 7, .month)
+        
+        return ([first] + months.dropFirst(), count <= 7 ? .dateTime.month(.abbreviated) : .dateTime.month(.twoDigits).year(.twoDigits))
+    }
+    
+    private func starts(from first: Date, every step: Int, _ unit: Calendar.Component) -> [Date]
+    {
+        var result = [first]
+        while let next = calendar.date(byAdding: unit, value: step * result.count, to: first), next < end { result.append(next) }
+        return result
     }
     
     private func start(daysAgo: Int) -> Date
@@ -176,7 +278,7 @@ struct DogWalkStats: View
     {
         let count = Double(walks.count), locale = LanguageManager.shared.locale
         let km = Double(walks.reduce(0) { $0 + $1.distance }) / 1000 / count
-        let weeks = max(1, Date.now.timeIntervalSince(start) / 86400 / 7)
+        let weeks = max(1, min(end, .now).timeIntervalSince(start) / 86400 / 7)
         let busiest = Dictionary(grouping: walks) { calendar.startOfDay(for: $0.startedAt) }.values.map(\.count).max() ?? 0
         
         return VStack(spacing: 14)

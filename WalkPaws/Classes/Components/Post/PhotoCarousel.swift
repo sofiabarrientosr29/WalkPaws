@@ -5,6 +5,8 @@ struct PhotoCarousel: View
 {
     let urls: [URL]
     let height: CGFloat
+    /// Los puntos van encima de la foto, para que ocupe menos.
+    var isCompact = false
     
     @State private var page: Int?
     
@@ -32,20 +34,33 @@ struct PhotoCarousel: View
             .scrollPosition(id: $page)
             .scrollDisabled(urls.count < 2)
             
-            if urls.count > 1
+            if urls.count > 1, !isCompact { dots }
+        }
+        .overlay(alignment: .bottom)
+        {
+            if urls.count > 1, isCompact
             {
-                HStack(spacing: 6)
-                {
-                    ForEach(urls.indices, id: \.self)
-                    {
-                        let isCurrent = $0 == (page ?? 0)
-                        Capsule().fill(isCurrent ? Colors.orange : Colors.lightGreenFooter.opacity(0.5)).frame(width: isCurrent ? 18 : 7, height: 7)
-                    }
-                }
-                .animation(.snappy, value: page)
-                .accessibilityHidden(true)
+                dots
+                    .padding(6)
+                    .background(Colors.beis.opacity(0.85), in: .capsule)
+                    .padding(.bottom, 8)
+                    .allowsHitTesting(false)
             }
         }
+    }
+    
+    private var dots: some View
+    {
+        HStack(spacing: 6)
+        {
+            ForEach(urls.indices, id: \.self)
+            {
+                let isCurrent = $0 == (page ?? 0)
+                Capsule().fill(isCurrent ? Colors.orange : Colors.lightGreenFooter.opacity(0.5)).frame(width: isCurrent ? 18 : 7, height: 7)
+            }
+        }
+        .animation(.snappy, value: page)
+        .accessibilityHidden(true)
     }
     
     @ViewBuilder
@@ -54,8 +69,13 @@ struct PhotoCarousel: View
         if url.pathExtension == "mp4" { PostVideo(url: url) }
         else
         {
+            // Al recortar tanto se quita más de abajo que de arriba, que es donde suele estar la cara.
             Colors.superLightGreen
-                .overlay { AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView().tint(Colors.darkGreen) } }
+                .overlay(alignment: .top)
+                {
+                    AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView().tint(Colors.darkGreen) }
+                        .alignmentGuide(.top) { ($0.height - height) / (isCompact ? 6 : 2) }
+                }
                 .accessibilityElement()
                 .accessibilityLabel(.photoPosition(index + 1, urls.count))
         }

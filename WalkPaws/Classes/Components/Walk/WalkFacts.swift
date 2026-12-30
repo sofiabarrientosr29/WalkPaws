@@ -6,6 +6,8 @@ struct WalkFacts: View
 {
     let meters: Int
     let duration: TimeInterval
+    /// Sin fondo y ocupando lo justo, para las listas.
+    var isCompact = false
     
     var body: some View
     {
@@ -24,9 +26,11 @@ struct WalkFacts: View
             Text(text).foregroundStyle(Colors.darkGreen)
         }
         .font(Fonts.Manrope.bold(14))
-        .frame(maxWidth: .infinity)
+        .lineLimit(1)
+        .fixedSize(horizontal: isCompact, vertical: false)
+        .frame(maxWidth: isCompact ? nil : .infinity)
         .frame(height: 34)
-        .background(Colors.superLightGreen, in: .capsule)
+        .background(isCompact ? .clear : Colors.superLightGreen, in: .capsule)
     }
 }
 
