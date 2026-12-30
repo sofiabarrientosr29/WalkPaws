@@ -28,6 +28,7 @@ enum ErrorCode: String
     case visitOverlap = "visit_overlap"
     case tooManyVisits = "too_many_visits"
     case visitClosed = "visit_closed"
+    case visitNotAllowed = "visit_not_allowed"
     
     // Mensajes
     case mustFollow = "must_follow"
@@ -65,6 +66,7 @@ enum ErrorCode: String
         case .visitOverlap: .visitOverlap
         case .tooManyVisits: .tooManyVisits
         case .visitClosed: .visitAlreadyChanged
+        case .visitNotAllowed: .cantRequestVisit
         case .mustFollow: .onlyFollowersCanChat
         case .chatNotAllowed: .chatNotAllowed
         case .tooManyMessages: .tooManyMessages

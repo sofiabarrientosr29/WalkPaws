@@ -61,6 +61,8 @@ El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las 
 
 `supabase/conversaciones_y_reportes.sql` contiene las conversaciones entre dos cuentas cualquiera (con solicitud previa, visto, fotos y vídeos), los bloqueos, los reportes y las listas de seguidores. Ya aplicado. La cabecera explica cómo nombrar a un administrador, que revisa los reportes en Perfil > Reportes.
 
+`supabase/visitas_y_bloqueos.sql` impide proponer visitas entre cuentas bloqueadas, ya aplicado. Las visitas que ya existían no cambian.
+
 `supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
 
 ## Peticiones

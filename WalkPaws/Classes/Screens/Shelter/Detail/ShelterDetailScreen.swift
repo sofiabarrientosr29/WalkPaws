@@ -58,7 +58,7 @@ struct ShelterDetailView: View
             VStack(alignment: .leading, spacing: 20)
             {
                 ShelterActions(state: state)
-                if !state.session.isShelter { PrimaryButton(title: .requestAVisit) { onVisit() } }
+                if !state.session.isShelter, !state.isBlocked { PrimaryButton(title: .requestAVisit) { onVisit() } }
                 
                 DetailSection(title: .theirDogs) { dogsGrid }
                 
