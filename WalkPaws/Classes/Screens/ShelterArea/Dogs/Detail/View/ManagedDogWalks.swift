@@ -3,7 +3,7 @@ import SwiftUI
 struct ManagedDogWalks: View
 {
     @ObservedObject var state: ManagedDogState
-    let onWalker: (PublicProfile) -> Void
+    let onWalk: (ShelterWalk) -> Void
     
     var body: some View
     {
@@ -19,7 +19,7 @@ struct ManagedDogWalks: View
                     .style(Styles.text2)
             }
             
-            ForEach(walks.prefix(20)) { ShelterWalkRow(walk: $0, showsDog: false, onWalker: onWalker) }
+            ForEach(walks.prefix(20)) { ShelterWalkRow(walk: $0, showsDog: false, onWalk: onWalk) }
         }
     }
 }

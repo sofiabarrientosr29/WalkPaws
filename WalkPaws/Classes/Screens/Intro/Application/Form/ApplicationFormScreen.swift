@@ -62,18 +62,18 @@ struct ApplicationFormView: View
                 .sketchCard(fill: Colors.softOrange, seed: 33)
             }
             
-            FormField(title: .shelterName) { AppTextField(placeholder: .shelterName, icon: "icn_paw_darkGreen", text: $state.name) }
+            FormField(title: .shelterName) { AppTextField(placeholder: .shelterName, icon: .icnPawDarkGreen, text: $state.name) }
             
             FormField(title: .taxIdCif)
             {
-                AppTextField(placeholder: "G12345678", icon: "icn_user", text: $state.cif)
+                AppTextField(placeholder: "G12345678", icon: .icnUser, text: $state.cif)
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
             }
             
             FormField(title: .phone) { PhoneField(phone: $state.phone) }
-            FormField(title: .address) { AppTextField(placeholder: .streetAndNumber, icon: "icn_location", text: $state.address) }
-            FormField(title: .city) { AppTextField(placeholder: .city, icon: "icn_location", text: $state.city) }
+            FormField(title: .address) { AppTextField(placeholder: .streetAndNumber, icon: .icnLocation, text: $state.address) }
+            FormField(title: .city) { AppTextField(placeholder: .city, icon: .icnLocation, text: $state.city) }
             
             location
             
@@ -102,7 +102,7 @@ struct ApplicationFormView: View
                 HStack(spacing: 8)
                 {
                     if state.isLocating { ProgressView().tint(Colors.darkGreen) }
-                    else { Image(systemName: "mappin.and.ellipse") }
+                    else { Image(.icnPin) }
                     Text(.findOnTheMap)
                 }
                 .style(Styles.button)

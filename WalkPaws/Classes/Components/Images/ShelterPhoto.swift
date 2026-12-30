@@ -18,7 +18,7 @@ struct ShelterPhoto: View
                 }
                 placeholder:
                 {
-                    Image("img_shelter_placeholder").resizable().scaledToFill()
+                    Image(.imgShelterPlaceholder).resizable().scaledToFill()
                 }
             }
             .clipped()

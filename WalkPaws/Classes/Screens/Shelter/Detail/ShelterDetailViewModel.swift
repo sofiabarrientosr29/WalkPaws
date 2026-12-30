@@ -33,7 +33,43 @@ class ShelterDetailViewModel: BaseViewModel
         state.isLoadingDogs = false
     }
     
+    func loadFollowers() async
+    {
+        if let count = try? await request.getFollowers(state.shelter.id) { state.followers = count }
+    }
+    
+    /// Para empezar a hablar hay que seguir al refugio, salvo que ya haya escrito él.
+    func message()
+    {
+        guard state.shelter.isFollowing != true, MessageManager.shared.conversation(with: state.shelter.profileId) == nil else { return openChat(.shelter(state.shelter)) }
+        showAlert(.confirm(.followToChatTitle(state.shelter.name), message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
+    }
+    
+    func showOptions()
+    {
+        showOptions(.shelter(state.shelter))
+        {
+            self.state.shelter.isFollowing = false
+            Task { await self.loadFollowers() }
+        }
+    }
+    
+    func unblock()
+    {
+        unblock(.shelter(state.shelter))
+    }
+    
+    func openFollowers()
+    {
+        openFollows(state.shelter.profileId, .followers)
+    }
+    
     func toggleFollow()
+    {
+        toggleFollow(opensChat: false)
+    }
+    
+    private func toggleFollow(opensChat: Bool)
     {
         let shouldFollow = !(state.shelter.isFollowing ?? false)
         state.isUpdatingFollow = true
@@ -48,6 +84,8 @@ class ShelterDetailViewModel: BaseViewModel
                 else { try await request.unfollowShelter(state.shelter.id) }
                 
                 state.shelter.isFollowing = shouldFollow
+                await loadFollowers()
+                if opensChat { openChat(.shelter(state.shelter)) }
             }
             catch
             {

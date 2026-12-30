@@ -8,8 +8,8 @@ struct AchievementCard: View
     {
         VStack(spacing: 8)
         {
-            Image(systemName: achievement.icon)
-                .font(.system(size: 24, weight: .semibold))
+            Image(achievement.icon)
+                .iconSize(31)
                 .foregroundStyle(achievement.isDone ? Colors.darkGreen : Colors.lightGreyGreen)
                 .frame(width: 58, height: 58)
                 .background(achievement.isDone ? Colors.yellow : Colors.superLightGreen, in: SketchShape(radius: 29, seed: 7))

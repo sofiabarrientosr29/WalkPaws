@@ -75,7 +75,7 @@ struct WalkPickerView: View
                 {
                     Picker(.date, selection: $state.period) { ForEach(WalkPeriod.allCases, id: \.self) { Text($0.title).tag($0) } }
                 }
-                label: { SketchChip(title: state.period == .all ? .date : state.period.title, icon: "chevron.down", isOn: state.period != .all) }
+                label: { SketchChip(title: state.period == .all ? .date : state.period.title, icon: .icnChevronDown, isOn: state.period != .all) }
             }
             .padding(.vertical, 2)
         }
@@ -92,7 +92,7 @@ struct WalkPickerView: View
                 ForEach(options, id: \.self) { Text($0).tag(String?.some($0)) }
             }
         }
-        label: { SketchChip(title: selection.wrappedValue.map { .text($0) } ?? title, icon: "chevron.down", isOn: selection.wrappedValue != nil) }
+        label: { SketchChip(title: selection.wrappedValue.map { .text($0) } ?? title, icon: .icnChevronDown, isOn: selection.wrappedValue != nil) }
     }
     
     @ViewBuilder

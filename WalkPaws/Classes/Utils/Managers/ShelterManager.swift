@@ -12,11 +12,13 @@ final class ShelterManager
     private(set) var shelter: Shelter?
     private(set) var dogs: [Dog] = []
     private(set) var walks: [ShelterWalk] = []
-    private(set) var walkers: [UUID: PublicProfile] = [:]
+    /// Quienes han paseado o donado a sus perros.
+    private(set) var people: [UUID: PublicProfile] = [:]
     private(set) var avatarURLs: [String: URL] = [:]
     private(set) var donations: [ShelterDonation] = []
     private(set) var payouts: [OperationPayout] = []
     private(set) var invoiceNotes: [UUID: String] = [:]
+    private(set) var followers: Int?
     private(set) var hasError = false
     
     /// También los archivados, para que el historial conserve su nombre y su foto.
@@ -46,7 +48,8 @@ final class ShelterManager
             self.shelter = shelter
             hasError = false
             
-            await loadWalkers()
+            await loadPeople()
+            if let count = try? await ShelterRequest().getFollowers(shelter.id) { followers = count }
         }
         catch
         {
@@ -57,6 +60,9 @@ final class ShelterManager
     
     // MARK: - Consultas
     func dog(_ id: UUID) -> Dog? { allDogs[id] }
+    func avatarURL(of profile: PublicProfile?) -> URL? { profile?.avatarPath.flatMap { avatarURLs[$0] } }
+    /// El cobro de su operación, si ya se ha hecho.
+    func payout(of dog: Dog) -> OperationPayout? { dog.operationCollectedAt == nil ? nil : payouts.first { $0.dogId == dog.id } }
     func walks(of dogId: UUID) -> [ShelterWalk] { walks.filter { $0.dogId == dogId } }
     
     var waitingDogs: [Dog]
@@ -75,12 +81,12 @@ final class ShelterManager
     var raisingDogs: [Dog] { dogs.filter { ($0.operationLeft ?? 0) > 0 } }
     var pendingInvoices: [OperationPayout] { payouts.filter(\.isPending).sorted { $0.invoiceDueAt < $1.invoiceDueAt } }
     
-    private func loadWalkers() async
+    private func loadPeople() async
     {
-        let ids = Array(Set(walks.map(\.userId)))
+        let ids = Array(Set(walks.map(\.userId) + donations.map(\.userId)))
         guard let profiles = try? await ProfileRequest().getProfiles(ids) else { return }
         
-        walkers = Dictionary(profiles.map { ($0.id, $0) }) { $1 }
+        people = Dictionary(profiles.map { ($0.id, $0) }) { $1 }
         avatarURLs = (try? await PostRequest().getAvatarURLs(profiles.compactMap(\.avatarPath))) ?? [:]
     }
 }

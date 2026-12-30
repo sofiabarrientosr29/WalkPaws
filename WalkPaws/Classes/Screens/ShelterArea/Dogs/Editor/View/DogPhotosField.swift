@@ -22,7 +22,7 @@ struct DogPhotosField: View
                             VStack(spacing: 6)
                             {
                                 if isLoading { ProgressView().tint(Colors.darkGreen) }
-                                else { Image(systemName: "camera.fill").font(.system(size: 24)) }
+                                else { Image(.icnCamera).iconSize(31) }
                                 Text(.add).font(Fonts.Manrope.bold(13))
                             }
                             .foregroundStyle(Colors.darkGreen)
@@ -62,8 +62,8 @@ struct DogPhotosField: View
             {
                 Button { state.draft.photos.removeAll { $0.id == photo.id } } label:
                 {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 11, weight: .bold))
+                    Image(.icnClose)
+                        .iconSize(14)
                         .foregroundStyle(Colors.beis)
                         .frame(width: 26, height: 26)
                         .background(Colors.darkGreen, in: .circle)

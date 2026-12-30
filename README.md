@@ -1,84 +1,86 @@
-# WalkPaws_User
+<div align="center">
 
-App iOS en SwiftUI con Supabase.
+<img src="docs/images/logo.png" alt="Logo de WalkPaws" width="150">
+
+# WalkPaws
+
+**Pasea perros de refugio, gana puntos y ayuda a pagar sus operaciones.**
+
+![iOS 26.2+](https://img.shields.io/badge/iOS-26.2%2B-315C4A?logo=apple&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-F18C3C?logo=swift&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-315C4A?logo=supabase&logoColor=white)
+![4 idiomas](https://img.shields.io/badge/idiomas-ES%20%7C%20EN%20%7C%20FR%20%7C%20DE-F18C3C)
+
+</div>
+
+<p align="center">
+  <img src="docs/images/inicio.png" alt="Pantalla de inicio" width="23%">
+  <img src="docs/images/perro.png" alt="Ficha de un perro" width="23%">
+  <img src="docs/images/social.png" alt="Publicaciones" width="23%">
+  <img src="docs/images/perfil.png" alt="Perfil de una persona" width="23%">
+</p>
+
+## Qué es
+
+WalkPaws une a las personas que quieren pasear perros con los refugios que los cuidan. Eliges un refugio, eliges un perro y sales a caminar. Cada paseo da puntos, y esos puntos se donan para las operaciones de los perros que lo necesitan.
+
+> Proyecto en desarrollo. Los puntos y los cobros son ficticios: no se mueve dinero real.
+
+## Funciones
+
+**Para quien pasea**
+
+- Buscador de refugios, perros y personas, con filtros y mapa.
+- Paseos con recorrido, distancia y puntos.
+- Donación de puntos a la operación de un perro, con su barra de progreso.
+- Calendario para proponer visitas a un refugio.
+- Publicaciones con fotos y vídeos, me gusta y comentarios.
+- Mensajes con solicitud previa, confirmación de visto, fotos y vídeos.
+
+**Para los refugios**
+
+- Alta con revisión de la documentación.
+- Gestión de los perros, con estadísticas de cada uno.
+- Agenda para responder a las visitas.
+- Donaciones, donantes y facturas.
+
+**Seguridad**
+
+- Bloqueo y reporte de cuentas, con revisión por administradores.
+- Permisos comprobados en la base de datos (Row Level Security).
+
+## Tecnología
+
+| | |
+|---|---|
+| **App** | Swift y SwiftUI |
+| **Arquitectura** | MVVM: `Screen`, `State` y `ViewModel` por pantalla |
+| **Servidor** | Supabase: cuentas, PostgreSQL y archivos |
+| **Diseño** | Estilo dibujado a mano, con iconos e ilustraciones propios |
+
+## Estructura
 
 ```
 WalkPaws/
 ├── Classes/
-│   ├── WalkPawsApp.swift   Entrada de la app
-│   ├── Components/         Piezas reutilizables: botones, campos, avisos, tarjetas...
-│   ├── Models/             Datos, con `mapping` desde lo que devuelve Supabase
-│   ├── Requests/           Llamadas a Supabase
-│   ├── Screens/            Pantallas, por zonas
-│   └── Utils/              Base, configuración, extensiones y managers
-└── Resources/              Imágenes, fuentes, textos y pantalla de carga
+│   ├── Components/   Piezas reutilizables
+│   ├── Models/       Datos
+│   ├── Requests/     Llamadas a Supabase
+│   ├── Screens/      Pantallas, por zonas
+│   └── Utils/        Base, configuración y managers
+└── Resources/        Imágenes, fuentes y textos
+supabase/             Tablas, permisos y funciones
+docs/                 Guía de desarrollo e imágenes
 ```
 
-## Pantallas
+La [guía de desarrollo](docs/DESARROLLO.md) explica cada parte con detalle.
 
-Cada pantalla tiene su carpeta en `Classes/Screens`:
+## Cómo abrirlo
 
-- `XScreen.swift`: `XScreen` crea el ViewModel y une todo; `XView` es solo el dibujo, y recibe el estado y las acciones.
-- `XState.swift`: los datos que se ven. No existe si la pantalla no guarda nada.
-- `XViewModel.swift`: qué pasa al tocar algo, las peticiones y la navegación.
-- `View/`: trozos que solo usa esa pantalla.
+1. Clona el repositorio y abre `WalkPaws.xcodeproj` con Xcode 26.2 o posterior.
+2. Espera a que Xcode descargue los paquetes.
+3. Elige un simulador de iPhone y pulsa *Run*.
 
-Todos los ViewModel heredan de `BaseViewModel` (`push`, `pop`, `showAlert`) y todas las pantallas se envuelven en `BaseScreen`, que enseña los avisos. Los datos que comparten varias pantallas están en `Utils/Managers`. Letras y colores de los textos: `Utils/Configuration/Styles.swift`.
+## Autora
 
-Las carpetas son grupos de Xcode: crea y mueve los archivos desde Xcode para que el proyecto los encuentre.
-
-El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las ilustraciones en `Assets.xcassets/Doodles`.
-
-`supabase/permisos_social.sql` contiene los permisos de usuarios y reseñas, ya aplicados en Supabase.
-
-`supabase/perros_y_paseos.sql` contiene las tablas y funciones de perros y paseos, ya aplicadas. El radio (200 m) y los puntos están también en `Classes/Utils/Configuration/Constants.swift`: si cambias uno, cambia el otro.
-
-`supabase/donar_puntos.sql` contiene las donaciones de puntos, ya aplicadas. No hay dinero real.
-
-`supabase/foto_perfil.sql` contiene la foto de perfil, ya aplicada.
-
-`supabase/publicaciones.sql` contiene las publicaciones de Social, sus fotos y el recorrido de los paseos, ya aplicado.
-
-`supabase/foto_en_publicaciones.sql` deja ver la foto de perfil a otros usuarios con sesión, ya aplicado.
-
-`supabase/paseos_publicos.sql` contiene la opción de hacer públicos los paseos, desactivada por defecto, ya aplicada.
-
-`supabase/proteger_tipo_cuenta.sql` impide cambiar el tipo de cuenta desde la app, ya aplicado.
-
-`supabase/funciones_sociales.sql` contiene me gusta, comentarios, seguidores, favoritos, bio y operaciones de los perros, ya aplicado.
-
-`supabase/cuentas_refugio.sql` contiene las cuentas de refugio, sus permisos, los cobros ficticios y las facturas, ya aplicado.
-
-`supabase/visitas.sql` contiene el calendario: las visitas que propone un usuario y responde el refugio, ya aplicado.
-
-`supabase/videos_en_publicaciones.sql` permite subir vídeos a las publicaciones, ya aplicado.
-
-`supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
-
-## Peticiones
-
-Todas las peticiones heredan de `Request`, y esta de `BaseRequest` (`Classes/Utils/Request`). `BaseRequest` hace la llamada, renueva la sesión si ha caducado y convierte cualquier fallo en un `AppError`. Los errores del servidor con su texto están en `ErrorCode`. En los ViewModel se enseñan con `showError`.
-
-## Logo
-
-`Classes/Components/Images/DogLogo.swift` dibuja el logo con los ojos cerrados, abiertos o guiñando uno. Lo usan la cabecera y la pantalla de carga; el icono de la app es una imagen con el mismo dibujo.
-
-## Notificaciones
-
-La campana reúne los avisos que calcula `Classes/Utils/Managers/NoticeManager.swift` con lo que ya hay en Supabase; lo leído se guarda en cada iPhone. Solo el recordatorio del día antes de una visita (`Classes/Utils/Managers/ReminderManager.swift`) llega con la app cerrada. Para que lleguen los demás hacen falta notificaciones push de Apple y un servidor.
-
-## Cuentas de refugio
-
-Quien se registra como refugio envía sus datos, el CIF y un documento. La cuenta no se activa hasta que alguien la aprueba desde el editor SQL de Supabase:
-
-```sql
-select user_id, name, cif, city, document_path from public.shelter_requests where status = 'pending';
-select public.approve_shelter('user_id');
-select public.reject_shelter('user_id', 'Motivo que verá en la app');
-```
-
-El documento está en Storage, en `shelter-documents`. Al completar una operación, el refugio la cobra de forma ficticia (1 punto = 1 € simbólico) y tiene 15 días para subir la factura. Si no lo hace, deja de recibir donaciones. Para rechazar una factura: `select public.reject_invoice('id', 'Motivo');`.
-
-## Idiomas
-
-La app está en español, francés, alemán e inglés. Las traducciones están en `WalkPaws/Resources/Localizable.xcstrings` (se editan desde Xcode). Para un texto nuevo, añade ahí una clave en inglés (`my_dogs`) con sus cuatro traducciones y úsala como `Text(.myDogs)`; Xcode crea el nombre al compilar. Donde haga falta un `String`, `tr(.myDogs)`. Lo que no se traduce va con `Text(verbatim:)`. Los textos de Supabase no se traducen.
+Sofía Barrientos · [@sofiabarrientosr29](https://github.com/sofiabarrientosr29)

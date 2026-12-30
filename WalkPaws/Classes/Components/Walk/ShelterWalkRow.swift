@@ -4,20 +4,20 @@ struct ShelterWalkRow: View
 {
     let walk: ShelterWalk
     var showsDog = true
-    let onWalker: (PublicProfile) -> Void
+    let onWalk: (ShelterWalk) -> Void
     
     var body: some View
     {
-        let walker = ShelterManager.shared.walkers[walk.userId]
+        let walker = ShelterManager.shared.people[walk.userId]
         
-        Button { if let walker { onWalker(walker) } } label:
+        Button { onWalk(walk) } label:
         {
             VStack(spacing: 12)
             {
                 HStack(spacing: 12)
                 {
                     if showsDog, let dog = ShelterManager.shared.dog(walk.dogId) { DogPortrait(dog: dog, size: 52) }
-                    else { UserAvatar(name: walker?.name ?? "?", url: walker?.avatarPath.flatMap { ShelterManager.shared.avatarURLs[$0] }, size: 44) }
+                    else { UserAvatar(name: walker?.name ?? "?", url: ShelterManager.shared.avatarURL(of: walker), size: 44) }
                     
                     VStack(alignment: .leading, spacing: 1)
                     {
@@ -32,13 +32,14 @@ struct ShelterWalkRow: View
                     .lineLimit(1)
                     
                     Spacer(minLength: 0)
+                    Image(.icnChevronRight).iconSize(18).foregroundStyle(Colors.green).accessibilityHidden(true)
                 }
                 
                 if walk.isOngoing
                 {
                     HStack(spacing: 6)
                     {
-                        Image(systemName: "figure.walk").foregroundStyle(Colors.orange)
+                        Image(.icnWalk).iconSize(18).foregroundStyle(Colors.orange)
                         Text(.walkingSince(walk.duration.durationText)).foregroundStyle(Colors.darkGreen)
                     }
                     .font(Fonts.Manrope.bold(14))

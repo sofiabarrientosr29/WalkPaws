@@ -24,8 +24,9 @@ struct ManagedDogScreen: View
                 onPreview: viewModel.preview,
                 onWalked: viewModel.markWalked,
                 onDonations: viewModel.openDonations,
+                onDonors: viewModel.openDogDonations,
                 onArchive: viewModel.confirmArchive,
-                onWalker: viewModel.openProfile
+                onWalk: viewModel.openWalk
             )
         }
     }
@@ -39,8 +40,9 @@ struct ManagedDogView: View
     var onPreview: (Dog) -> Void = { _ in }
     var onWalked: (Dog) -> Void = { _ in }
     var onDonations: () -> Void = {}
+    var onDonors: (UUID) -> Void = { _ in }
     var onArchive: (Dog) -> Void = { _ in }
-    var onWalker: (PublicProfile) -> Void = { _ in }
+    var onWalk: (ShelterWalk) -> Void = { _ in }
     
     
     // MARK: - Body
@@ -56,8 +58,8 @@ struct ManagedDogView: View
                     buttons(dog)
                     DogWalkStats(dog: dog)
                     ManagedDogInfo(dog: dog)
-                    ManagedDogOperation(state: state, dog: dog, onDonations: onDonations)
-                    ManagedDogWalks(state: state, onWalker: onWalker)
+                    ManagedDogOperation(state: state, dog: dog, onDonations: onDonations) { onDonors(dog.id) }
+                    ManagedDogWalks(state: state, onWalk: onWalk)
                     
                     Button(.removeFromTheShelter) { onArchive(dog) }
                         .style(Styles.link)
@@ -79,22 +81,22 @@ struct ManagedDogView: View
         {
             HStack(spacing: 12)
             {
-                button(.edit, icon: "pencil", fill: Colors.softYellow) { onEdit(dog) }
-                button(.viewPage, icon: "eye", fill: .white) { onPreview(dog) }
+                button(.edit, icon: .icnPencil, fill: Colors.softYellow) { onEdit(dog) }
+                button(.viewPage, icon: .icnEye, fill: .white) { onPreview(dog) }
             }
             
             if dog.needsWalk
             {
-                button(.alreadyWentOutToday, icon: "checkmark", fill: Colors.leaf) { onWalked(dog) }
+                button(.alreadyWentOutToday, icon: .icnCheck, fill: Colors.leaf) { onWalked(dog) }
             }
         }
     }
     
-    private func button(_ title: LocalizedStringResource, icon: String, fill: Color, action: @escaping () -> Void) -> some View
+    private func button(_ title: LocalizedStringResource, icon: ImageResource, fill: Color, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
-            Label(title, systemImage: icon)
+            Label(title, image: icon)
                 .style(Styles.button)
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)

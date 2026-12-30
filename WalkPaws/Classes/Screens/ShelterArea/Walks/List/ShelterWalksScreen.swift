@@ -15,7 +15,7 @@ struct ShelterWalksScreen: View
             ShelterWalksView(
                 state: viewModel.state,
                 onAgenda: viewModel.openAgenda,
-                onWalker: viewModel.openProfile
+                onWalk: viewModel.openWalk
             )
         }
     }
@@ -26,7 +26,7 @@ struct ShelterWalksView: View
 {
     @ObservedObject var state: ShelterWalksState
     var onAgenda: () -> Void = {}
-    var onWalker: (PublicProfile) -> Void = { _ in }
+    var onWalk: (ShelterWalk) -> Void = { _ in }
     
     
     // MARK: - Body
@@ -36,23 +36,10 @@ struct ShelterWalksView: View
         
         VStack(alignment: .leading, spacing: 16)
         {
-            HStack
-            {
-                Text(.walks).style(Styles.title3).accessibilityAddTraits(.isHeader)
-                Spacer()
-                
-                Menu
-                {
-                    Picker(.dog, selection: $state.dogId)
-                    {
-                        Text(.allDogs).tag(UUID?.none)
-                        ForEach(state.store.dogs) { Text(verbatim: $0.name).tag(UUID?.some($0.id)) }
-                    }
-                }
-                label: { SketchChip(title: state.dogId.flatMap(state.store.dog).map { .text($0.name) } ?? .allDogs, icon: "chevron.down", isOn: state.dogId != nil) }
-            }
+            Text(.walks).style(Styles.title3).accessibilityAddTraits(.isHeader)
             
             agenda
+            WalkDogSearch(state: state)
             
             if state.walks.isEmpty
             {
@@ -61,13 +48,13 @@ struct ShelterWalksView: View
                     .padding(.top, 20)
             }
             
-            if !ongoing.isEmpty { DetailSection(title: .walkingNow) { ForEach(ongoing) { ShelterWalkRow(walk: $0, onWalker: onWalker) } } }
+            if !ongoing.isEmpty { DetailSection(title: .walkingNow) { ForEach(ongoing) { ShelterWalkRow(walk: $0, onWalk: onWalk) } } }
             
             if !past.isEmpty
             {
                 DetailSection(title: .history)
                 {
-                    LazyVStack(spacing: 12) { ForEach(past) { ShelterWalkRow(walk: $0, onWalker: onWalker) } }
+                    LazyVStack(spacing: 12) { ForEach(past) { ShelterWalkRow(walk: $0, onWalk: onWalk) } }
                 }
             }
         }
@@ -82,7 +69,7 @@ struct ShelterWalksView: View
         {
             HStack(spacing: 14)
             {
-                Image(systemName: "calendar").font(.system(size: 26, weight: .semibold)).foregroundStyle(Colors.orange)
+                Image(.icnCalendar).iconSize(34).foregroundStyle(Colors.orange)
                 
                 VStack(alignment: .leading, spacing: 1)
                 {
@@ -93,7 +80,7 @@ struct ShelterWalksView: View
                 }
                 
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.darkGreen)
+                Image(.icnChevronRight).iconSize(18).foregroundStyle(Colors.darkGreen)
             }
             .padding(16)
             .sketchCard(fill: count == 0 ? .white : Colors.softYellow, seed: 24)

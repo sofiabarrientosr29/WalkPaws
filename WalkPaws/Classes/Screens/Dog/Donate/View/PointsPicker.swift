@@ -11,7 +11,7 @@ struct PointsPicker: View
         {
             HStack(spacing: 22)
             {
-                stepButton("minus", label: .removeOnePoint, isEnabled: state.points > 1) { state.points -= 1 }
+                stepButton(.icnMinus, label: .removeOnePoint, isEnabled: state.points > 1) { state.points -= 1 }
                 
                 Text(state.points, format: .number)
                     .font(Fonts.hand(48))
@@ -19,7 +19,7 @@ struct PointsPicker: View
                     .contentTransition(.numericText())
                     .frame(minWidth: 100)
                 
-                stepButton("plus", label: .addOnePoint, isEnabled: state.points < balance) { state.points += 1 }
+                stepButton(.icnPlus, label: .addOnePoint, isEnabled: state.points < balance) { state.points += 1 }
             }
             
             HStack(spacing: 10)
@@ -40,12 +40,12 @@ struct PointsPicker: View
         .sketchCard(fill: Colors.softYellow, seed: 37)
     }
     
-    private func stepButton(_ icon: String, label: LocalizedStringResource, isEnabled: Bool, action: @escaping () -> Void) -> some View
+    private func stepButton(_ icon: ImageResource, label: LocalizedStringResource, isEnabled: Bool, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
-            Image(systemName: icon)
-                .font(.system(size: 18, weight: .bold))
+            Image(icon)
+                .iconSize(23)
                 .foregroundStyle(Colors.beis)
                 .frame(width: 46, height: 46)
                 .background(Colors.orange, in: SketchShape(radius: 23, seed: 3))

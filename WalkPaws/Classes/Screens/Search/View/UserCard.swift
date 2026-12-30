@@ -15,7 +15,7 @@ struct UserCard: View
         {
             Color.clear
                 .frame(height: 74)
-                .overlay { Image("img_user_placeholder").resizable().scaledToFill() }
+                .overlay { Image(.imgUserPlaceholder).resizable().scaledToFill() }
                 .clipShape(SketchShape(radius: 14, seed: 5))
                 .accessibilityHidden(true)
             

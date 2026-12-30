@@ -39,8 +39,8 @@ struct PostVideo: View
                 .clipped()
                 .overlay
                 {
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 24))
+                    Image(.icnPlay)
+                        .iconSize(31)
                         .foregroundStyle(Colors.beis)
                         .frame(width: 64, height: 64)
                         .background(Colors.darkGreen.opacity(0.85), in: .circle)

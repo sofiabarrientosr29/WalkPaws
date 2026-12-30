@@ -29,6 +29,13 @@ enum ErrorCode: String
     case tooManyVisits = "too_many_visits"
     case visitClosed = "visit_closed"
     
+    // Mensajes
+    case mustFollow = "must_follow"
+    case chatNotAllowed = "chat_not_allowed"
+    case tooManyMessages = "too_many_messages"
+    case waitForAnswer = "wait_for_answer"
+    case userBlocked = "user_blocked"
+    
     // Cuenta de refugio
     case cifInUse = "cif_in_use"
     case alreadySent = "already_sent"
@@ -58,6 +65,11 @@ enum ErrorCode: String
         case .visitOverlap: .visitOverlap
         case .tooManyVisits: .tooManyVisits
         case .visitClosed: .visitAlreadyChanged
+        case .mustFollow: .onlyFollowersCanChat
+        case .chatNotAllowed: .chatNotAllowed
+        case .tooManyMessages: .tooManyMessages
+        case .waitForAnswer: .waitForAnswer
+        case .userBlocked: .cantFollowAccount
         case .cifInUse: .taxIdInUse
         case .alreadySent: .requestAlreadySent
         case .operationLocked: .operationHasDonations

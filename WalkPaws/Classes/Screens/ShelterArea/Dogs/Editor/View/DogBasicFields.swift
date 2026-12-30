@@ -9,8 +9,8 @@ struct DogBasicFields: View
     {
         VStack(alignment: .leading, spacing: 16)
         {
-            FormField(title: .firstName) { AppTextField(placeholder: .firstName, icon: "icn_paw_darkGreen", text: $state.draft.name) }
-            FormField(title: .breed) { AppTextField(placeholder: .mixedBreedLabrador, icon: "icn_paw_darkGreen", text: $state.draft.breed) }
+            FormField(title: .firstName) { AppTextField(placeholder: .firstName, icon: .icnPawDarkGreen, text: $state.draft.name) }
+            FormField(title: .breed) { AppTextField(placeholder: .mixedBreedLabrador, icon: .icnPawDarkGreen, text: $state.draft.breed) }
             FormField(title: .sex) { ChipPicker(options: DogSex.allCases, title: \.title, selection: $state.draft.sex) }
             
             VStack(spacing: 10)

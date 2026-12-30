@@ -12,6 +12,8 @@ struct OperationCard: View
     var isForShelter = false
     /// Sin acción solo informa.
     var onDonate: (() -> Void)?
+    /// En la zona del refugio, para ver quién ha donado.
+    var onDonors: (() -> Void)?
     
     private var progress: Double { min(1, Double(raised) / Double(cost)) }
     private var isDone: Bool { raised >= cost }
@@ -22,8 +24,8 @@ struct OperationCard: View
         {
             HStack(alignment: .top, spacing: 10)
             {
-                Image(systemName: isDone ? "checkmark.seal.fill" : "cross.case.fill")
-                    .font(.system(size: 22, weight: .semibold))
+                Image(isDone ? .icnVerified : .icnHealthFill)
+                    .iconSize(29)
                     .foregroundStyle(isDone ? Colors.green : Colors.orange)
                     .accessibilityHidden(true)
                 
@@ -60,6 +62,20 @@ struct OperationCard: View
                 
                 if let onDonate { DonateButton(action: onDonate).frame(maxWidth: .infinity) }
             }
+            
+            if let onDonors, raised > 0
+            {
+                Button(action: onDonors)
+                {
+                    Label(.seeDonors, image: .icnPeople)
+                        .style(Styles.button)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .sketchCard(lineWidth: 1.4, radius: 22, seed: 16, offset: 0)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -76,7 +92,7 @@ struct OperationCard: View
         else if payout.isPending { .collectedInvoiceDue(date) }
         else { .invoiceSubmittedOn(date) }
         
-        return Label(text, systemImage: payout.isOverdue ? "exclamationmark.triangle.fill" : payout.isPending ? "clock" : "doc.text.fill")
+        return Label { Text(text) } icon: { Image(payout.isOverdue ? .icnWarning : payout.isPending ? .icnClock : .icnDocument).iconSize(17) }
             .font(Fonts.Manrope.bold(13))
             .foregroundStyle(payout.isOverdue ? Colors.orange : Colors.darkGreen)
     }
@@ -90,7 +106,7 @@ struct DonateButton: View
     {
         Button(action: action)
         {
-            Label(.donatePoints, systemImage: "heart.fill")
+            Label(.donatePoints, image: .icnHeartFill)
                 .font(Fonts.Manrope.bold(15))
                 .lineLimit(1)
                 .fixedSize()

@@ -8,8 +8,6 @@ struct ProfileTotals: View
     {
         HStack(spacing: 0)
         {
-            total(state.walks.count.formatted(.number.locale(LanguageManager.shared.locale)), state.walks.count == 1 ? .walk : .walks)
-            separator
             total((Double(state.meters) / 1000).formatted(.number.precision(.fractionLength(1)).locale(LanguageManager.shared.locale)), .kilometres)
             separator
             total(state.duration.durationText, .time)

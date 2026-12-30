@@ -72,7 +72,7 @@ struct DialCodePickerView: View
             Text(verbatim: country.name(in: locale)).style(Styles.value).multilineTextAlignment(.leading)
             Spacer(minLength: 0)
             Text(verbatim: "+\(country.code)").style(Styles.text2)
-            if country == selection { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.orange) }
+            if country == selection { Image(.icnCheck).iconSize(18).foregroundStyle(Colors.orange) }
         }
         .padding(.vertical, 12)
         .contentShape(.rect)

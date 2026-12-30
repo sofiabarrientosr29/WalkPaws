@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// El perro de WalkPaws, dibujado para que pueda abrir los ojos y guiñar uno. Es el mismo del icono de la app.
+/// El perro del logo de WalkPaws, dibujado para que pueda abrir los ojos y guiñar uno. Es el mismo del icono de la app.
 struct DogLogo: View
 {
     enum Face { case asleep, awake, wink }
@@ -11,18 +11,24 @@ struct DogLogo: View
     {
         ZStack
         {
-            LogoShape.tongue.fill(Colors.coral)
-            LogoShape.tongue.stroke(Colors.darkGreen, style: LogoShape.line(14))
-            LogoShape.tongueLine.stroke(Colors.darkGreen, style: LogoShape.line(9))
+            LogoShape.tongue.stroke(Colors.darkGreen, style: LogoShape.line(15))
+            LogoShape.tongueLine.fill(Colors.darkGreen)
             LogoShape.mouth.stroke(Colors.darkGreen, style: LogoShape.line(14))
             LogoShape.whiskers.fill(Colors.darkGreen)
             LogoShape.nose.fill(Colors.darkGreen)
-            LogoShape.shine.fill(.white.opacity(0.35))
             LogoShape.ear.fill(Colors.darkGreen)
-            LogoShape.pin.fill(Colors.orange)
             
-            LogoEye(isOpen: face != .asleep, closedColor: Colors.beis).position(x: 113, y: 194)
-            LogoEye(isOpen: face == .awake, closedColor: Colors.darkGreen).position(x: 322, y: 212)
+            LogoEye(isOpen: face != .asleep, color: Colors.orange)
+            {
+                LogoShape.pin.fill(Colors.orange, style: FillStyle(eoFill: true)).frame(width: 110, height: 144)
+            }
+            .position(x: 113, y: 211)
+            
+            LogoEye(isOpen: face == .awake, color: Colors.darkGreen)
+            {
+                Ellipse().fill(Colors.darkGreen).frame(width: 48, height: 56)
+            }
+            .position(x: 322, y: 212)
         }
         .offset(x: -LogoShape.origin.x, y: -LogoShape.origin.y)
         .frame(width: LogoShape.size.width, height: LogoShape.size.height, alignment: .topLeading)
@@ -33,29 +39,23 @@ struct DogLogo: View
 
 
 // MARK: - Eye
-private struct LogoEye: View
+private struct LogoEye<OpenEye: View>: View
 {
     let isOpen: Bool
-    let closedColor: Color
+    let color: Color
+    @ViewBuilder let openEye: OpenEye
     
     var body: some View
     {
         ZStack
         {
-            ZStack
-            {
-                Circle().fill(.white)
-                Circle().stroke(Colors.darkGreen, lineWidth: 8)
-                Circle().fill(Colors.darkGreen).frame(width: 27, height: 27)
-                Circle().fill(.white).frame(width: 9, height: 9).offset(x: 5, y: -5)
-            }
-            .frame(width: 50, height: 50)
-            .scaleEffect(y: isOpen ? 1 : 0.08)
-            .opacity(isOpen ? 1 : 0)
+            openEye
+                .scaleEffect(y: isOpen ? 1 : 0.1)
+                .opacity(isOpen ? 1 : 0)
             
             LogoShape.closedEye
-                .stroke(closedColor, style: LogoShape.line(11))
-                .frame(width: 48, height: 24)
+                .stroke(color, style: LogoShape.line(11))
+                .frame(width: 50, height: 26)
                 .scaleEffect(y: isOpen ? 0.2 : 1)
                 .opacity(isOpen ? 0 : 1)
         }
@@ -86,18 +86,10 @@ private struct LogoScale: ViewModifier
 // MARK: - Shapes
 private enum LogoShape
 {
-    static let origin = CGPoint(x: 48, y: 92)
-    static let size = CGSize(width: 441, height: 361)
+    static let origin = CGPoint(x: 58, y: 98)
+    static let size = CGSize(width: 424, height: 351)
     
     static func line(_ width: CGFloat) -> StrokeStyle { StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round) }
-    
-    static let pin = path
-    {
-        $0.move(to: CGPoint(x: 113, y: 283))
-        $0.addCurve(to: CGPoint(x: 58, y: 194), control1: CGPoint(x: 96, y: 262), control2: CGPoint(x: 58, y: 230))
-        $0.addArc(center: CGPoint(x: 113, y: 194), radius: 55, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
-        $0.addCurve(to: CGPoint(x: 113, y: 283), control1: CGPoint(x: 168, y: 230), control2: CGPoint(x: 130, y: 262))
-    }
     
     static let ear = path
     {
@@ -118,8 +110,6 @@ private enum LogoShape
         $0.addCurve(to: CGPoint(x: 235, y: 253), control1: CGPoint(x: 183, y: 260), control2: CGPoint(x: 202, y: 253))
     }
     
-    static let shine = path { $0.addEllipse(in: CGRect(x: 203, y: 264, width: 30, height: 12)) }
-    
     static let mouth = path
     {
         $0.move(to: CGPoint(x: 99, y: 341))
@@ -129,17 +119,18 @@ private enum LogoShape
     
     static let tongue = path
     {
-        $0.move(to: CGPoint(x: 176, y: 374))
-        $0.addCurve(to: CGPoint(x: 234, y: 439), control1: CGPoint(x: 176, y: 414), control2: CGPoint(x: 200, y: 439))
-        $0.addCurve(to: CGPoint(x: 292, y: 374), control1: CGPoint(x: 268, y: 439), control2: CGPoint(x: 292, y: 414))
-        $0.addQuadCurve(to: CGPoint(x: 235, y: 346), control: CGPoint(x: 254, y: 376))
-        $0.addQuadCurve(to: CGPoint(x: 176, y: 374), control: CGPoint(x: 216, y: 376))
+        $0.move(to: CGPoint(x: 176, y: 376))
+        $0.addCurve(to: CGPoint(x: 235, y: 439), control1: CGPoint(x: 176, y: 415), control2: CGPoint(x: 201, y: 439))
+        $0.addCurve(to: CGPoint(x: 293, y: 376), control1: CGPoint(x: 268, y: 439), control2: CGPoint(x: 293, y: 415))
     }
     
     static let tongueLine = path
     {
-        $0.move(to: CGPoint(x: 235, y: 350))
-        $0.addLine(to: CGPoint(x: 235, y: 390))
+        $0.move(to: CGPoint(x: 227, y: 330))
+        $0.addLine(to: CGPoint(x: 230, y: 390))
+        $0.addQuadCurve(to: CGPoint(x: 239, y: 390), control: CGPoint(x: 234.5, y: 400))
+        $0.addLine(to: CGPoint(x: 242, y: 330))
+        $0.closeSubpath()
     }
     
     static let whiskers = path
@@ -150,10 +141,22 @@ private enum LogoShape
         }
     }
     
+    /// El ojo izquierdo: un icono de localización con su círculo vacío dentro.
+    static let pin = path
+    {
+        $0.move(to: CGPoint(x: 51, y: 142))
+        $0.addCurve(to: CGPoint(x: 0, y: 55), control1: CGPoint(x: 28, y: 119), control2: CGPoint(x: 0, y: 82))
+        $0.addArc(center: CGPoint(x: 55, y: 55), radius: 55, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+        $0.addCurve(to: CGPoint(x: 59, y: 142), control1: CGPoint(x: 110, y: 82), control2: CGPoint(x: 82, y: 119))
+        $0.addQuadCurve(to: CGPoint(x: 51, y: 142), control: CGPoint(x: 55, y: 146))
+        $0.closeSubpath()
+        $0.addEllipse(in: CGRect(x: 29, y: 29, width: 51, height: 51))
+    }
+    
     static let closedEye = path
     {
-        $0.move(to: CGPoint(x: 0, y: 22))
-        $0.addQuadCurve(to: CGPoint(x: 48, y: 22), control: CGPoint(x: 24, y: -14))
+        $0.move(to: CGPoint(x: 1, y: 22))
+        $0.addCurve(to: CGPoint(x: 49, y: 26), control1: CGPoint(x: 9, y: -1), control2: CGPoint(x: 40, y: -2))
     }
     
     private static func path(_ draw: (inout Path) -> Void) -> Path { Path(draw) }

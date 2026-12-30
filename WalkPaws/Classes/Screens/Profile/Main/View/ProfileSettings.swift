@@ -5,6 +5,8 @@ struct ProfileSettings: View
     @ObservedObject var state: ProfileState
     let profile: Profile
     let onWalksPublic: (Bool) -> Void
+    let onBlocked: () -> Void
+    let onReports: () -> Void
     
     var body: some View
     {
@@ -28,6 +30,8 @@ struct ProfileSettings: View
             .disabled(state.walksPublic != nil)
             
             LanguageRow()
+            SettingsLink(title: .blockedAccounts, action: onBlocked)
+            if state.isAdmin { SettingsLink(title: .reports, action: onReports) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)

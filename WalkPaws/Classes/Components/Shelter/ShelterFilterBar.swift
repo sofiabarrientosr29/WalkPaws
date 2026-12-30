@@ -17,8 +17,8 @@ struct ShelterFilterBar: View
                 {
                     Button { filters = ShelterFilters() } label:
                     {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .bold))
+                        Image(.icnClose)
+                            .iconSize(17)
                             .foregroundStyle(Colors.darkGreen)
                             .frame(width: 36, height: 36)
                             .background(Colors.yellow, in: .circle)
@@ -61,7 +61,7 @@ struct ShelterFilterBar: View
         }
         label:
         {
-            SketchChip(title: filters.city.map { .text($0) } ?? .city, icon: "chevron.down", isOn: filters.city != nil)
+            SketchChip(title: filters.city.map { .text($0) } ?? .city, icon: .icnChevronDown, isOn: filters.city != nil)
         }
     }
 }

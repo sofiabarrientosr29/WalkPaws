@@ -30,6 +30,7 @@ class ProfileViewModel: BaseViewModel
             async let counts = try? request.getCounts(result.0.id)
             if let list = await favorites { state.favorites = list }
             if let value = await counts { state.counts = value }
+            state.isAdmin = (try? await AccountRequest().isAdmin()) ?? false
             
             await loadAvatar()
         }
@@ -85,8 +86,19 @@ class ProfileViewModel: BaseViewModel
         push(EditProfileScreen(profile: profile, avatar: state.avatar, onSave: load))
     }
     
+    func openWalk(_ walk: Walk)
+    {
+        push(WalkDetailScreen(walk: walk))
+    }
+    
     func openFollows(_ kind: FollowKind)
     {
-        push(FollowListScreen(kind: kind))
+        guard let profile = state.profile else { return }
+        openFollows(profile.id, kind)
+    }
+    
+    func openReports()
+    {
+        push(ReportsScreen())
     }
 }

@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 enum ShelterFilter
 {
@@ -20,14 +20,14 @@ enum ShelterFilter
         }
     }
     
-    var icon: String
+    var icon: ImageResource
     {
         switch self
         {
-        case .nearby, .close: "location"
-        case .following: "heart"
-        case .topRated: "star"
-        case .withDogs: "pawprint"
+        case .nearby, .close: .icnNavigate
+        case .following: .icnHeart
+        case .topRated: .icnStarLine
+        case .withDogs: .icnPaw
         }
     }
 }

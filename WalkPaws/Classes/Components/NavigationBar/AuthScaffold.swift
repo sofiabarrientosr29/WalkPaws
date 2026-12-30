@@ -40,7 +40,7 @@ struct AuthScaffold<Content: View>: View
         .statusBarShade()
         .overlay(alignment: .topLeading)
         {
-            Button { dismiss() } label: { CircleIcon(systemName: "arrow.left") }
+            Button { dismiss() } label: { CircleIcon(icon: .icnArrowLeft) }
                 .buttonStyle(.plain)
                 .padding(.leading, 20)
                 .padding(.top, 6)
@@ -85,8 +85,8 @@ struct AuthBackground: View
                 {
                     let step = CGFloat($0)
                     
-                    Image(systemName: "pawprint.fill")
-                        .font(.system(size: 15))
+                    Image(.icnPawFill)
+                        .iconSize(20)
                         .foregroundStyle(Colors.lightGreenFooter.opacity(0.6))
                         .rotationEffect(.degrees(65))
                         .position(x: size.width * (0.14 + step * 0.11), y: size.height * (0.965 - step.truncatingRemainder(dividingBy: 2) * 0.014))

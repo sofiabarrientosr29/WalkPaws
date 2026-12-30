@@ -29,7 +29,7 @@ struct SplashView: View
     {
         VStack(spacing: 14)
         {
-            DogLogo(face: state.face).frame(width: 230)
+            DogLogo(face: state.face).frame(width: 250)
             Text(verbatim: "WalkPaws").font(Fonts.hand(44)).foregroundStyle(Colors.darkGreen)
         }
         .scaleEffect(state.isShown ? 1 : 0.8)

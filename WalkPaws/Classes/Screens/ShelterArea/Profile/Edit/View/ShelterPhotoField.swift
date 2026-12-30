@@ -30,7 +30,7 @@ struct ShelterPhotoField: View
                     Group
                     {
                         if isLoading { ProgressView().tint(Colors.darkGreen) }
-                        else { Image(systemName: "camera.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Colors.darkGreen) }
+                        else { Image(.icnCamera).iconSize(20).foregroundStyle(Colors.darkGreen) }
                     }
                     .frame(width: 38, height: 38)
                     .background(Colors.yellow, in: .circle)

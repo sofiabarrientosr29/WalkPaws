@@ -82,6 +82,11 @@ class ShelterRequest: Request
             .eq("shelter_id", value: shelterId.uuidString))
     }
 
+    func getFollowers(_ shelterId: UUID) async throws -> Int
+    {
+        try await getValue(client.rpc("get_shelter_followers", params: ["p_shelter_id": shelterId.uuidString]))
+    }
+
     // MARK: - Following Status
     private func configureFollowing(_ shelters: [Shelter]) async throws -> [Shelter]
     {

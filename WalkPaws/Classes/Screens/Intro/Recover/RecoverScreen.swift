@@ -39,7 +39,7 @@ struct RecoverView: View
         {
             VStack(spacing: 30)
             {
-                AppTextField(placeholder: .email, icon: "icn_email", kind: .email, text: $state.email)
+                AppTextField(placeholder: .email, icon: .icnEmail, kind: .email, text: $state.email)
                 PrimaryButton(title: .sendCode, isLoading: state.isLoading, action: onSend)
             }
         }

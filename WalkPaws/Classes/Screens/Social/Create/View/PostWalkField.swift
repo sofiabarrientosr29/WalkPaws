@@ -27,7 +27,7 @@ struct PostWalkField: View
         {
             Button { onWalk() } label:
             {
-                Label(.chooseWalkFromHistory, systemImage: "pawprint.fill")
+                Label(.chooseWalkFromHistory, image: .icnPawFill)
                     .style(Styles.button)
                     .frame(maxWidth: .infinity)
                     .frame(height: 54)

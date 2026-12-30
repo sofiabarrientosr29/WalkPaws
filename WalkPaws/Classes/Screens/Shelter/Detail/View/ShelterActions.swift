@@ -8,16 +8,16 @@ struct ShelterActions: View
     {
         HStack(spacing: 14)
         {
-            if let url = state.shelter.directionsURL { link(.directions, icon: "map", url: url, fill: Colors.leaf) }
-            if let url = state.shelter.phoneURL { link(.call, icon: "phone", url: url, fill: Colors.softOrange) }
+            if let url = state.shelter.directionsURL { link(.directions, icon: .icnMap, url: url, fill: Colors.leaf) }
+            if let url = state.shelter.phoneURL { link(.call, icon: .icnCall, url: url, fill: Colors.softOrange) }
         }
     }
     
-    private func link(_ title: LocalizedStringResource, icon: String, url: URL, fill: Color) -> some View
+    private func link(_ title: LocalizedStringResource, icon: ImageResource, url: URL, fill: Color) -> some View
     {
         Link(destination: url)
         {
-            Label(title, systemImage: icon)
+            Label(title, image: icon)
                 .style(Styles.button)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)

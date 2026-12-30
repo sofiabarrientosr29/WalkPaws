@@ -8,7 +8,7 @@ struct RatingLabel: View
     {
         HStack(spacing: 4)
         {
-            Image(shelter.averageRating == nil ? "icn_star_gray" : "icn_star")
+            Image(shelter.averageRating == nil ? .icnStarGray : .icnStar)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 14, height: 14)

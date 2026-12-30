@@ -38,9 +38,9 @@ struct ShelterInfoView: View
                 VStack(alignment: .leading, spacing: 14)
                 {
                     Text(.haveReady).style(Styles.card)
-                    item(.entityTaxId, icon: "number")
-                    item(.proofDocument, icon: "doc.text")
-                    item(.pickupAddress, icon: "mappin.and.ellipse")
+                    item(.entityTaxId, icon: .icnNumber)
+                    item(.proofDocument, icon: .icnDocument)
+                    item(.pickupAddress, icon: .icnPin)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
@@ -50,7 +50,7 @@ struct ShelterInfoView: View
                 {
                     HStack(alignment: .top, spacing: 10)
                     {
-                        Image(state.isConfirmed ? "icn_square_fill" : "icn_square_empty").resizable().scaledToFit().frame(width: 24, height: 24)
+                        Image(state.isConfirmed ? .icnSquareFill : .icnSquareEmpty).resizable().scaledToFit().frame(width: 24, height: 24)
                         
                         Text(.representShelter)
                             .style(Styles.button)
@@ -72,11 +72,11 @@ struct ShelterInfoView: View
         }
     }
     
-    private func item(_ text: LocalizedStringResource, icon: String) -> some View
+    private func item(_ text: LocalizedStringResource, icon: ImageResource) -> some View
     {
         HStack(alignment: .top, spacing: 12)
         {
-            Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(Colors.orange).frame(width: 24).accessibilityHidden(true)
+            Image(icon).iconSize(21).foregroundStyle(Colors.orange).frame(width: 24).accessibilityHidden(true)
             Text(text).style(Styles.text2)
         }
         .multilineTextAlignment(.leading)

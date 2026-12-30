@@ -33,6 +33,8 @@ class ContainerViewModel: BaseViewModel
     func onFirstAppear()
     {
         Task { await NoticeManager.shared.load() }
+        Task { await MessageManager.shared.load() }
+        Task { await MessageManager.shared.loadBlocked() }
         
         if isShelter
         {
@@ -50,6 +52,7 @@ class ContainerViewModel: BaseViewModel
         if isShelter { Task { await ShelterManager.shared.load() } }
         Task { await VisitManager.shared.load() }
         Task { await NoticeManager.shared.load() }
+        Task { await MessageManager.shared.load() }
     }
     
     func select(_ section: ContainerSection)

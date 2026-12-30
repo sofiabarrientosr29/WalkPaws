@@ -52,6 +52,8 @@ struct SocialView: View
         .task(id: state.filter) { await onRefresh() }
     }
     
+    private var isShelter: Bool { AppSingleton.shared.isShelter }
+    
     private var createButton: some View
     {
         Button(action: onCreate)
@@ -60,14 +62,14 @@ struct SocialView: View
             {
                 VStack(alignment: .leading, spacing: 2)
                 {
-                    Text(.tellUsYourWalk).style(Styles.section)
-                    Text(.shareMediaAndRoute).style(Styles.text3)
+                    Text(isShelter ? .tellUsYourNews : .tellUsYourWalk).style(Styles.section)
+                    Text(isShelter ? .shareShelterNews : .shareMediaAndRoute).style(Styles.text3)
                 }
                 
                 Spacer(minLength: 0)
                 
-                Image(systemName: "plus")
-                    .font(.system(size: 20, weight: .bold))
+                Image(.icnPlus)
+                    .iconSize(26)
                     .foregroundStyle(Colors.beis)
                     .frame(width: 48, height: 48)
                     .background(Colors.orange, in: SketchShape(radius: 24, seed: 3))
@@ -129,7 +131,7 @@ struct SocialView: View
         {
         case .all: .beFirstToShare
         case .following: .followedPostsHere
-        case .mine: .shareFirstWalk
+        case .mine: isShelter ? .shareShelterNews : .shareFirstWalk
         }
     }
 }

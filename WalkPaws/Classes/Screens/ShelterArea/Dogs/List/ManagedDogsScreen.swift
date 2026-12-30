@@ -37,7 +37,7 @@ struct ManagedDogsView: View
             {
                 Text(.myDogs).style(Styles.title3).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button { onAddDog() } label: { CircleIcon(systemName: "plus", fill: Colors.softYellow) }
+                Button { onAddDog() } label: { CircleIcon(icon: .icnPlus, fill: Colors.softYellow) }
                     .buttonStyle(.plain)
                     .accessibilityLabel(.addDog)
             }

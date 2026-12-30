@@ -39,8 +39,8 @@ struct ChangePasswordView: View
         {
             VStack(spacing: 12)
             {
-                AppTextField(placeholder: .password, icon: "icn_lock", kind: .password, text: $state.password)
-                AppTextField(placeholder: .confirmPassword, icon: "icn_lock", kind: .password, text: $state.passwordConfirmation)
+                AppTextField(placeholder: .password, icon: .icnLock, kind: .password, text: $state.password)
+                AppTextField(placeholder: .confirmPassword, icon: .icnLock, kind: .password, text: $state.passwordConfirmation)
                 
                 PrimaryButton(title: .confirm, isLoading: state.isLoading, action: onSave)
                     .padding(.top, 23)

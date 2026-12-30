@@ -33,6 +33,21 @@ class Request: BaseRequest
         try await makeRequest { try await client.storage.from(bucket).upload(path, data: data, options: FileOptions(contentType: contentType)) }
     }
     
+    /// Enlaces a archivos privados, que caducan en una hora.
+    func signedURLs(_ paths: [String], bucket: String) async throws -> [String: URL]
+    {
+        // Los datos de ejemplo usan fotos de Unsplash, que ya son un enlace.
+        let samples = paths.filter { $0.hasPrefix(Urls.samplePhotos) }
+        var urls = Dictionary(samples.compactMap { path in URL(string: path).map { (path, $0) } }) { $1 }
+        
+        let paths = paths.filter { !$0.hasPrefix("https://") }
+        guard !paths.isEmpty else { return urls }
+        
+        let results = try await makeRequest { try await client.storage.from(bucket).createSignedURLs(paths: paths, expiresIn: 3600) }
+        for case .success(let path, let url) in results { urls[path] = url }
+        return urls
+    }
+    
     /// Si no se pueden borrar no pasa nada: ya no se usan.
     func removeFiles(_ paths: [String], bucket: String) async
     {

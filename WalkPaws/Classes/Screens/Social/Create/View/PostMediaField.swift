@@ -24,7 +24,7 @@ struct PostMediaField: View
                             if isLoading { ProgressView().tint(Colors.darkGreen) }
                             else
                             {
-                                Image(systemName: "camera.fill").font(.system(size: 22))
+                                Image(.icnCamera).iconSize(29)
                                 Text(.add).font(Fonts.Manrope.bold(13))
                             }
                         }
@@ -54,8 +54,8 @@ struct PostMediaField: View
             {
                 if item.kind == .video
                 {
-                    Image(systemName: "video.fill")
-                        .font(.system(size: 11, weight: .bold))
+                    Image(.icnVideo)
+                        .iconSize(14)
                         .foregroundStyle(Colors.beis)
                         .frame(width: 34, height: 24)
                         .background(Colors.darkGreen, in: .capsule)
@@ -66,8 +66,8 @@ struct PostMediaField: View
             {
                 Button { withAnimation { state.media.removeAll { $0.id == item.id } } } label:
                 {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 11, weight: .bold))
+                    Image(.icnClose)
+                        .iconSize(14)
                         .foregroundStyle(Colors.beis)
                         .frame(width: 26, height: 26)
                         .background(Colors.darkGreen, in: .circle)

@@ -44,12 +44,12 @@ struct RegisterView: View
         {
             VStack(alignment: .leading, spacing: 14)
             {
-                AppTextField(placeholder: .firstName, icon: "icn_user", text: $state.firstName)
-                AppTextField(placeholder: .lastName, icon: "icn_user", text: $state.lastName)
-                AppTextField(placeholder: .email, icon: "icn_email", kind: .email, text: $state.email)
+                AppTextField(placeholder: .firstName, icon: .icnUser, text: $state.firstName)
+                AppTextField(placeholder: .lastName, icon: .icnUser, text: $state.lastName)
+                AppTextField(placeholder: .email, icon: .icnEmail, kind: .email, text: $state.email)
                 PhoneField(phone: $state.phone)
-                AppTextField(placeholder: .password, icon: "icn_lock", kind: .password, text: $state.password)
-                AppTextField(placeholder: .confirmPassword, icon: "icn_lock", kind: .password, text: $state.passwordConfirmation)
+                AppTextField(placeholder: .password, icon: .icnLock, kind: .password, text: $state.password)
+                AppTextField(placeholder: .confirmPassword, icon: .icnLock, kind: .password, text: $state.passwordConfirmation)
                 
                 termsButton
                 
@@ -65,7 +65,7 @@ struct RegisterView: View
         {
             HStack(spacing: 6)
             {
-                Image(state.isTermsAccepted ? "icn_square_fill" : "icn_square_empty")
+                Image(state.isTermsAccepted ? .icnSquareFill : .icnSquareEmpty)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 20, height: 20)

@@ -16,7 +16,7 @@ struct LanguageRow: View
                     ForEach(LanguageManager.Option.allCases, id: \.self) { Text($0.name).tag($0) }
                 }
             }
-            label: { SketchChip(title: .text(LanguageManager.shared.current.name), icon: "globe", isOn: false) }
+            label: { SketchChip(title: .text(LanguageManager.shared.current.name), icon: .icnGlobe, isOn: false) }
             .accessibilityLabel(.language)
             .accessibilityValue(LanguageManager.shared.current.name)
         }

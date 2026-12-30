@@ -130,13 +130,7 @@ class ProfileRequest: Request
     // MARK: - Follows
     func getCounts(_ userId: UUID) async throws -> FollowTotals
     {
-        FollowTotals.mapping(try await getObject(client.rpc("get_follow_counts", params: ["p_user_id": userId.uuidString]).single()))
-    }
-
-    /// Solo los propios: de los demás se ve el número, no la lista.
-    func getFollowers() async throws -> [PublicProfile]
-    {
-        PublicProfile.mappingArray(try await getArray(client.rpc("get_my_followers")))
+        FollowTotals.mapping(try await getObject(client.rpc("get_profile_totals", params: ["p_user_id": userId.uuidString]).single()))
     }
 
     func getFollowingIds() async throws -> Set<UUID>

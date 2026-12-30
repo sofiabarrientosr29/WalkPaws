@@ -59,7 +59,7 @@ struct VisitDetailView: View
                         VisitBadge(visit: state.visit).padding(.top, 6)
                     }
                     
-                    Label(state.visit.hoursText, systemImage: "clock").font(Fonts.Manrope.bold(17)).foregroundStyle(Colors.green)
+                    Label(state.visit.hoursText, image: .icnClock).font(Fonts.Manrope.bold(17)).foregroundStyle(Colors.green)
                 }
                 .padding(16)
                 .sketchCard(fill: state.visit.status == .accepted ? Colors.leaf : state.visit.isOpen ? Colors.softYellow : .white, seed: 22)
@@ -117,7 +117,7 @@ struct VisitDetailView: View
                     .multilineTextAlignment(.leading)
                     
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.darkGreen)
+                    Image(.icnChevronRight).iconSize(18).foregroundStyle(Colors.darkGreen)
                 }
                 .padding(12)
                 .sketchCard(seed: UInt64(name.count + 14))
@@ -136,7 +136,7 @@ struct VisitDetailView: View
             {
                 Link(destination: url)
                 {
-                    Label(.directions, systemImage: "map")
+                    Label(.directions, image: .icnMap)
                         .style(Styles.button)
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)

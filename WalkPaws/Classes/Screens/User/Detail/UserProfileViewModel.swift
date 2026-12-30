@@ -51,7 +51,34 @@ class UserProfileViewModel: BaseViewModel
         state.isLoading = false
     }
     
+    /// Para empezar a hablar hay que seguir a la otra persona, salvo que ya haya escrito ella.
+    func message()
+    {
+        guard state.isFollowing != true, MessageManager.shared.conversation(with: state.profile.id) == nil else { return openChat(state.account) }
+        showAlert(.confirm(.followToChatTitle(state.profile.name), message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
+    }
+    
+    func showOptions()
+    {
+        showOptions(state.account) { Task { await self.load() } }
+    }
+    
+    func unblock()
+    {
+        unblock(state.account)
+    }
+    
+    func openFollows(_ kind: FollowKind)
+    {
+        openFollows(state.profile.id, kind)
+    }
+    
     func toggleFollow()
+    {
+        toggleFollow(opensChat: false)
+    }
+    
+    private func toggleFollow(opensChat: Bool)
     {
         guard let wasFollowing = state.isFollowing, !state.isUpdatingFollow else { return }
         state.isUpdatingFollow = true
@@ -65,6 +92,7 @@ class UserProfileViewModel: BaseViewModel
                 if wasFollowing { try await request.unfollowUser(state.profile.id) }
                 else { try await request.followUser(state.profile.id) }
                 state.isFollowing = !wasFollowing
+                if opensChat { openChat(state.account) }
                 state.counts = try? await request.getCounts(state.profile.id)
             }
             catch

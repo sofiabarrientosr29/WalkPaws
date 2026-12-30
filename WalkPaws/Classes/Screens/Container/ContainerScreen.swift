@@ -20,7 +20,7 @@ struct ContainerScreen: View
                     // Durante el paseo el mapa ocupa toda la pantalla.
                     if viewModel.selected != .walk || WalkManager.shared.active == nil
                     {
-                        ContainerHeader(isShelter: viewModel.isShelter, showsLine: viewModel.isScrolled, onCalendar: viewModel.openCalendar, onNotices: viewModel.openNotices)
+                        ContainerHeader(isShelter: viewModel.isShelter, showsLine: viewModel.isScrolled, onCalendar: viewModel.openCalendar, onMessages: viewModel.openMessages, onNotices: viewModel.openNotices)
                     }
                     
                     viewModel.selected.view(viewModel, $viewModel.isScrolled)

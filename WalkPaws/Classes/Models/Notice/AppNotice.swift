@@ -14,7 +14,7 @@ struct AppNotice: Identifiable
     
     /// Si cambia lo que cuenta el aviso, cambia el id y vuelve a salir como nuevo.
     let id: String
-    let icon: String
+    let icon: ImageResource
     let fill: Color
     let title: LocalizedStringResource
     let detail: String

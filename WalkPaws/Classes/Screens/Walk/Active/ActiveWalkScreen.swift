@@ -52,8 +52,8 @@ struct ActiveWalkView: View
             {
                 Button { withAnimation { state.camera = .userLocation(fallback: .automatic) } } label:
                 {
-                    Image(systemName: "location.fill")
-                        .font(.system(size: 17, weight: .bold))
+                    Image(.icnNavigate)
+                        .iconSize(22)
                         .foregroundStyle(Colors.darkGreen)
                         .frame(width: 46, height: 46)
                         .background(Colors.beis, in: .circle)

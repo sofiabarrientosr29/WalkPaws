@@ -156,7 +156,7 @@ class ShelterAccountRequest: Request
     
     func getDonations() async throws -> [ShelterDonation]
     {
-        ShelterDonation.mappingArray(try await getArray(client.rpc("get_shelter_donations")))
+        ShelterDonation.mappingArray(try await getArray(client.rpc("get_shelter_donors")))
     }
     
     func getPayouts(_ shelterId: UUID) async throws -> [OperationPayout]

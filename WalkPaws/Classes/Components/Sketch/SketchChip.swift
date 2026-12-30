@@ -4,14 +4,14 @@ import SwiftUI
 struct SketchChip: View
 {
     let title: LocalizedStringResource
-    var icon: String?
+    var icon: ImageResource?
     let isOn: Bool
     
     var body: some View
     {
         HStack(spacing: 6)
         {
-            if let icon { Image(systemName: icon).font(.system(size: 12, weight: .bold)) }
+            if let icon { Image(icon).iconSize(16) }
             Text(title).font(Fonts.Manrope.bold(14)).lineLimit(1)
         }
         .foregroundStyle(isOn ? Colors.beis : Colors.darkGreen)

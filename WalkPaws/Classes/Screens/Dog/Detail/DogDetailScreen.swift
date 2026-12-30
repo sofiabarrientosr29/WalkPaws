@@ -82,7 +82,7 @@ struct DogDetailView: View
                     {
                         HStack(alignment: .top, spacing: 10)
                         {
-                            Image("icn_paw_darkGreen").resizable().scaledToFit().frame(width: 20, height: 20).accessibilityHidden(true)
+                            Image(.icnPawDarkGreen).resizable().scaledToFit().frame(width: 20, height: 20).accessibilityHidden(true)
                             text(tips)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -107,9 +107,9 @@ struct DogDetailView: View
         {
             if !state.session.isShelter
             {
-                Button(action: onFavorite) { CircleIcon(systemName: state.isFavorite ? "heart.fill" : "heart", fill: state.isFavorite ? Colors.softOrange : .white) }
+                Button(action: onFavorite) { CircleIcon(icon: state.isFavorite ? .icnHeartFill : .icnHeart, fill: state.isFavorite ? Colors.softOrange : .white) }
                     .buttonStyle(.plain)
-                    .symbolEffect(.bounce, value: state.isFavorite)
+                    .bounce(state.isFavorite)
                     .accessibilityLabel(state.isFavorite ? .removeFromFavourites : .addToFavourites)
             }
         }

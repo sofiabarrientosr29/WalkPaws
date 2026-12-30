@@ -4,7 +4,7 @@ struct AgendaDays: View
 {
     @ObservedObject var state: ShelterAgendaState
     let onVisit: (Visit) -> Void
-    let onWalker: (PublicProfile) -> Void
+    let onWalk: (ShelterWalk) -> Void
     
     var body: some View
     {
@@ -28,7 +28,7 @@ struct AgendaDays: View
                 VStack(spacing: 12)
                 {
                     ForEach(state.visits.visits(on: date)) { VisitRow(visit: $0, onOpen: onVisit) }
-                    ForEach(state.walks(on: date)) { ShelterWalkRow(walk: $0, onWalker: onWalker) }
+                    ForEach(state.walks(on: date)) { ShelterWalkRow(walk: $0, onWalk: onWalk) }
                 }
             }
         }

@@ -16,5 +16,9 @@ class UserProfileState: ObservableObject
     @Published var isLoading = true
     @Published var hasError = false
     
-    let session = AppSingleton.shared
+    
+    // MARK: - Others
+    var account: Account { Account(id: profile.id, author: .user(profile), avatarURL: avatarURL) }
+    var isMe: Bool { currentUserId == profile.id }
+    var isBlocked: Bool { MessageManager.shared.blockedIds.contains(profile.id) }
 }

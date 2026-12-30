@@ -70,8 +70,8 @@ struct PostCard: View
             {
                 Button(action: onDelete)
                 {
-                    Image(systemName: "trash")
-                        .font(.system(size: 16, weight: .semibold))
+                    Image(.icnTrash)
+                        .iconSize(21)
                         .foregroundStyle(Colors.gray)
                         .frame(width: 40, height: 40)
                         .contentShape(.rect)

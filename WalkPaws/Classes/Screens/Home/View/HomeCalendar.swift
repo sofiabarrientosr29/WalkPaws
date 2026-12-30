@@ -22,7 +22,7 @@ struct HomeCalendar: View
                 {
                     Text(.yourCalendar).font(Fonts.hand(22)).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    Image(systemName: "arrow.right").font(.system(size: 15, weight: .bold))
+                    Image(.icnArrowRight).iconSize(20)
                 }
                 .foregroundStyle(Colors.darkGreen)
                 .contentShape(.rect)
@@ -50,7 +50,7 @@ struct HomeCalendar: View
         {
             HStack(spacing: 12)
             {
-                Image(systemName: "calendar.badge.plus").font(.system(size: 22, weight: .semibold)).foregroundStyle(Colors.orange)
+                Image(.icnCalendarPlus).iconSize(29).foregroundStyle(Colors.orange)
                 
                 VStack(alignment: .leading, spacing: 1)
                 {

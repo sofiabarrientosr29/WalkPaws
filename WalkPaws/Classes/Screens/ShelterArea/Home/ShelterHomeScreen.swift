@@ -59,11 +59,11 @@ struct ShelterHomeView: View
             
             HStack(spacing: 12)
             {
-                shortcut(.addDog, icon: "plus") { onAddDog() }
-                shortcut(.post, icon: "camera.fill") { onPost() }
+                shortcut(.addDog, icon: .icnPlus) { onAddDog() }
+                shortcut(.post, icon: .icnCamera) { onPost() }
             }
             
-            shortcut(.donationsAndInvoices, icon: "gift.fill") { onDonations() }
+            shortcut(.donationsAndInvoices, icon: .icnGift) { onDonations() }
             
             DetailSection(title: .needAWalk)
             {
@@ -106,11 +106,11 @@ struct ShelterHomeView: View
         .accessibilityElement(children: .combine)
     }
     
-    private func shortcut(_ title: LocalizedStringResource, icon: String, action: @escaping () -> Void) -> some View
+    private func shortcut(_ title: LocalizedStringResource, icon: ImageResource, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
-            Label(title, systemImage: icon)
+            Label(title, image: icon)
                 .style(Styles.button)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

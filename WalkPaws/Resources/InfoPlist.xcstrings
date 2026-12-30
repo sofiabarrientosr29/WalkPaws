@@ -1,34 +1,47 @@
 {
-  "sourceLanguage": "es",
-  "strings": {
-    "NSLocationWhenInUseUsageDescription": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WalkPaws verwendet deinen Standort, um dir Tierheime in der Nähe zu zeigen und deine Spaziergänge zu messen."
+  "sourceLanguage" : "es",
+  "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "WalkPaws"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WalkPaws verwendet deinen Standort, um dir Tierheime in der Nähe zu zeigen und deine Spaziergänge zu messen."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WalkPaws uses your location to show you nearby shelters and measure your walks."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WalkPaws uses your location to show you nearby shelters and measure your walks."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WalkPaws usa tu ubicación para mostrarte los refugios cercanos y medir tus paseos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WalkPaws usa tu ubicación para mostrarte los refugios cercanos y medir tus paseos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WalkPaws utilise ta position pour te montrer les refuges proches et mesurer tes balades."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WalkPaws utilise ta position pour te montrer les refuges proches et mesurer tes balades."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

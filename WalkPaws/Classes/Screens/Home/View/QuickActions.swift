@@ -9,11 +9,11 @@ struct QuickActions: View
     {
         HStack(spacing: 0)
         {
-            action(.shelters, icon: "ico_home") { onSearch(.shelters, nil) }
+            action(.shelters, icon: .icoHome) { onSearch(.shelters, nil) }
             separator
-            action(.nearMe, icon: "ico_pin") { onSearch(.shelters, .nearby) }
+            action(.nearMe, icon: .icoPin) { onSearch(.shelters, .nearby) }
             separator
-            action(.friends, icon: "ico_people") { onSearch(.users, nil) }
+            action(.friends, icon: .icoPeople) { onSearch(.users, nil) }
         }
         .padding(.vertical, 16)
         .background(Colors.darkGreen, in: SketchShape(radius: 20, seed: 12, wobble: 1.6))
@@ -26,7 +26,7 @@ struct QuickActions: View
             .frame(width: 1, height: 74)
     }
     
-    private func action(_ title: LocalizedStringResource, icon: String, perform: @escaping () -> Void) -> some View
+    private func action(_ title: LocalizedStringResource, icon: ImageResource, perform: @escaping () -> Void) -> some View
     {
         Button(action: perform)
         {

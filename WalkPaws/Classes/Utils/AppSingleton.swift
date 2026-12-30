@@ -70,6 +70,7 @@ final class AppSingleton
         VisitManager.reset()
         ShelterManager.reset()
         NoticeManager.reset()
+        MessageManager.reset()
         WalkManager.reset()
     }
 }

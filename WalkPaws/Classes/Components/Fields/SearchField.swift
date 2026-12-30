@@ -18,7 +18,7 @@ struct SearchField: View
             
             if text.isEmpty
             {
-                Image("icn_search")
+                Image(.icnSearch)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
@@ -28,8 +28,8 @@ struct SearchField: View
             {
                 Button { text = "" } label:
                 {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 15, weight: .bold))
+                    Image(.icnClose)
+                        .iconSize(20)
                         .foregroundStyle(Colors.darkGreen)
                         .frame(width: 30, height: 30)
                         .contentShape(.rect)

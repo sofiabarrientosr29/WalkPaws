@@ -4,29 +4,41 @@ struct ShelterHeader: View
 {
     @ObservedObject var state: ShelterDetailState
     let onFollow: () -> Void
+    let onMessage: () -> Void
+    let onUnblock: () -> Void
+    let onFollowers: () -> Void
     
     var body: some View
     {
-        HStack(alignment: .top)
+        ProfileCover(height: 260)
         {
-            VStack(alignment: .leading, spacing: 6)
-            {
-                Text(state.shelter.name)
-                    .style(Styles.title3)
-                    .accessibilityAddTraits(.isHeader)
-                
-                Text(verbatim: "\(state.shelter.address), \(state.shelter.city)")
-                    .style(Styles.detail2)
-                
-                RatingLabel(shelter: state.shelter)
-            }
+            ShelterPhoto(url: state.shelter.bannerImageUrl ?? state.shelter.profileImageUrl)
+        }
+        photo:
+        {
+            UserAvatar(name: state.shelter.name, url: state.shelter.profileImageUrl.flatMap(URL.init(string:)), size: Constants.profilePhotoSize)
+        }
+        content:
+        {
+            ProfileName(name: state.shelter.name, place: "\(state.shelter.address), \(state.shelter.city)")
+            RatingLabel(shelter: state.shelter).padding(.top, 6)
             
-            Spacer(minLength: 8)
+            ProfileStats(items: [
+                ProfileStat(icon: .icnPawFill, value: state.shelter.dogsCount, title: .dogs),
+                ProfileStat(icon: .icnPeople, value: state.followers, title: .followers, action: onFollowers),
+                ProfileStat(icon: .icnWalk, value: state.walksCount, title: .walks)
+            ])
+            .padding(.top, 16)
             
-            if !state.session.isShelter
+            if state.isBlocked { ProfileButton(title: .unblock, isFilled: true, action: onUnblock).frame(maxWidth: 220).padding(.top, 16) }
+            else if !state.session.isShelter
             {
-                FollowButton(isFollowing: state.shelter.isFollowing ?? false, isLoading: state.isUpdatingFollow, action: onFollow)
-                    .padding(.top, 6)
+                HStack(spacing: 14)
+                {
+                    ProfileButton(title: state.shelter.isFollowing == true ? .following : .follow, icon: state.shelter.isFollowing == true ? .icnCheck : nil, isLoading: state.isUpdatingFollow, action: onFollow)
+                    ProfileButton(title: .message, icon: .icnComment, isFilled: true, action: onMessage)
+                }
+                .padding(.top, 16)
             }
         }
     }

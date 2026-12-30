@@ -42,13 +42,13 @@ struct DogWalkStats: View
             }
         }
         
-        var icon: String
+        var icon: ImageResource
         {
             switch self
             {
-            case .morning: "sunrise.fill"
-            case .afternoon: "sun.max.fill"
-            case .night: "moon.stars.fill"
+            case .morning: .icnSunrise
+            case .afternoon: .icnSun
+            case .night: .icnMoon
             }
         }
     }
@@ -220,7 +220,7 @@ struct DogWalkStats: View
                 
                 HStack(spacing: 10)
                 {
-                    Image(systemName: moment.icon).font(.system(size: 14)).foregroundStyle(Colors.orange).frame(width: 20).accessibilityHidden(true)
+                    Image(moment.icon).iconSize(18).foregroundStyle(Colors.orange).frame(width: 20).accessibilityHidden(true)
                     Text(moment.title).style(Styles.text3).lineLimit(1).minimumScaleFactor(0.7).frame(width: 74, alignment: .leading)
                     SketchProgress(value: Double(count) / Double(walks.count), color: Colors.yellow, height: 16)
                     Text(count, format: .number).style(Styles.message).frame(width: 26, alignment: .trailing)
@@ -235,7 +235,7 @@ struct DogWalkStats: View
     {
         let counts = Dictionary(grouping: walks, by: \.userId).mapValues(\.count)
         
-        if let best = counts.max(by: { ($0.value, $1.key.uuidString) < ($1.value, $0.key.uuidString) }), best.value > 1, let walker = ShelterManager.shared.walkers[best.key]
+        if let best = counts.max(by: { ($0.value, $1.key.uuidString) < ($1.value, $0.key.uuidString) }), best.value > 1, let walker = ShelterManager.shared.people[best.key]
         {
             HStack(spacing: 12)
             {

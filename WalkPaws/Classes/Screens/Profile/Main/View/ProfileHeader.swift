@@ -6,34 +6,22 @@ struct ProfileHeader: View
     let profile: Profile
     let onFollows: (FollowKind) -> Void
     let onEdit: () -> Void
+    let onMessages: () -> Void
     
     var body: some View
     {
-        VStack(spacing: 0)
+        ProfileCover
         {
-            Color.clear
-                .frame(height: 96)
-                .overlay { Image("img_user_placeholder").resizable().scaledToFill() }
-                .clipShape(SketchShape(radius: 18, seed: 5))
-                .accessibilityHidden(true)
-            
-            ProfileAvatar(image: state.avatar, name: profile.firstName)
-                .padding(.top, -48)
-            
-            Text(profile.name)
-                .font(Fonts.hand(25))
-                .foregroundStyle(Colors.darkGreen)
-                .multilineTextAlignment(.center)
-                .padding(.top, 8)
-                .accessibilityAddTraits(.isHeader)
-            
-            Text(profile.email)
-                .style(Styles.text2)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.top, 2)
-            
-            ProfileIntro(city: profile.city, bio: profile.bio)
+            Image(.imgUserPlaceholder).resizable().scaledToFill()
+        }
+        photo:
+        {
+            ProfileAvatar(image: state.avatar, name: profile.firstName, size: Constants.profilePhotoSize)
+        }
+        content:
+        {
+            ProfileName(name: profile.name, place: profile.city)
+            if let bio = profile.bio { Text(bio).style(Styles.text2).multilineTextAlignment(.center).padding(.top, 8) }
             
             if let date = profile.createdAt
             {
@@ -42,23 +30,19 @@ struct ProfileHeader: View
                     .padding(.top, 4)
             }
             
-            FollowCounts(counts: state.counts) { onFollows($0) }
-                .padding(.top, 12)
+            ProfileStats(items: [
+                ProfileStat(icon: .icnPawFill, value: state.walks.count, title: state.walks.count == 1 ? .walk : .walks),
+                ProfileStat(icon: .icnPeople, value: state.counts?.followers, title: .followers) { onFollows(.followers) },
+                ProfileStat(icon: .icnHeartFill, value: state.counts?.following, title: .followedPeople) { onFollows(.following) }
+            ])
+            .padding(.top, 16)
             
-            Button(action: onEdit)
+            HStack(spacing: 14)
             {
-                Label(.editProfile, systemImage: "pencil")
-                    .style(Styles.button)
-                    .padding(.horizontal, 18)
-                    .frame(height: 42)
-                    .sketchCard(fill: Colors.leaf, radius: 21, seed: 9)
-                    .contentShape(.capsule)
+                ProfileButton(title: .editProfile, icon: .icnPencil, action: onEdit)
+                ProfileButton(title: .messages, icon: .icnComment, isFilled: true, action: onMessages)
             }
-            .buttonStyle(.plain)
-            .padding(.top, 12)
+            .padding(.top, 16)
         }
-        .padding(12)
-        .padding(.bottom, 6)
-        .sketchCard(seed: 41)
     }
 }

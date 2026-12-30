@@ -15,7 +15,7 @@ struct ShelterAgendaScreen: View
                 state: viewModel.state,
                 onDay: viewModel.select,
                 onVisit: viewModel.openVisit,
-                onWalker: viewModel.openProfile,
+                onWalk: viewModel.openWalk,
                 onRefresh: viewModel.load
             )
         }
@@ -29,7 +29,7 @@ struct ShelterAgendaView: View
     @ObservedObject var state: ShelterAgendaState
     var onDay: (Date, Bool) -> Void = { _, _ in }
     var onVisit: (Visit) -> Void = { _ in }
-    var onWalker: (PublicProfile) -> Void = { _ in }
+    var onWalk: (ShelterWalk) -> Void = { _ in }
     var onRefresh: () async -> Void = {}
     
     
@@ -54,7 +54,7 @@ struct ShelterAgendaView: View
                 
                 AgendaShortcuts(state: state, onDay: onDay)
                 AgendaSummary(state: state)
-                AgendaDays(state: state, onVisit: onVisit, onWalker: onWalker)
+                AgendaDays(state: state, onVisit: onVisit, onWalk: onWalk)
                 confirmed
             }
             .padding(.horizontal, 20)

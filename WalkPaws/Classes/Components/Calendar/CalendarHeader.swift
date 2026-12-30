@@ -31,8 +31,8 @@ struct CalendarHeader: View
                 
                 if !showsMonth
                 {
-                    arrow("chevron.left", .previousWeek, days: -7)
-                    arrow("chevron.right", .nextWeek, days: 7)
+                    arrow(.icnChevronLeft, .previousWeek, days: -7)
+                    arrow(.icnChevronRight, .nextWeek, days: 7)
                 }
             }
             
@@ -55,12 +55,12 @@ struct CalendarHeader: View
         }
     }
     
-    private func arrow(_ icon: String, _ label: LocalizedStringResource, days: Int) -> some View
+    private func arrow(_ icon: ImageResource, _ label: LocalizedStringResource, days: Int) -> some View
     {
         Button { if let date = calendar.date(byAdding: .day, value: days, to: day) { (onWeek ?? onSelect)(date) } } label:
         {
-            Image(systemName: icon)
-                .font(.system(size: 17, weight: .bold))
+            Image(icon)
+                .iconSize(22)
                 .foregroundStyle(Colors.darkGreen)
                 .frame(width: 44, height: 44)
                 .contentShape(.rect)
@@ -77,7 +77,7 @@ struct MonthToggle: View
     
     var body: some View
     {
-        Button { withAnimation(.snappy) { showsMonth.toggle() } } label: { CircleIcon(systemName: "calendar", fill: showsMonth ? Colors.leaf : .white) }
+        Button { withAnimation(.snappy) { showsMonth.toggle() } } label: { CircleIcon(icon: .icnCalendar, fill: showsMonth ? Colors.leaf : .white) }
             .buttonStyle(.plain)
             .accessibilityLabel(showsMonth ? .showWeek : .showMonth)
     }

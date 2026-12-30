@@ -11,16 +11,16 @@ struct WalkFacts: View
     {
         HStack(spacing: 10)
         {
-            fact((Double(meters) / 1000).formatted(.number.precision(.fractionLength(2)).locale(LanguageManager.shared.locale)) + " km", icon: "point.bottomleft.forward.to.point.topright.scurvepath")
-            fact(duration.durationText, icon: "clock")
+            fact((Double(meters) / 1000).formatted(.number.precision(.fractionLength(2)).locale(LanguageManager.shared.locale)) + " km", icon: .icnRoute)
+            fact(duration.durationText, icon: .icnClock)
         }
     }
     
-    private func fact(_ text: String, icon: String) -> some View
+    private func fact(_ text: String, icon: ImageResource) -> some View
     {
         HStack(spacing: 6)
         {
-            Image(systemName: icon).foregroundStyle(Colors.orange).accessibilityHidden(true)
+            Image(icon).iconSize(18).foregroundStyle(Colors.orange).accessibilityHidden(true)
             Text(text).foregroundStyle(Colors.darkGreen)
         }
         .font(Fonts.Manrope.bold(14))

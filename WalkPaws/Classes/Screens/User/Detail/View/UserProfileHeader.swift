@@ -4,43 +4,43 @@ struct UserProfileHeader: View
 {
     @ObservedObject var state: UserProfileState
     let onFollow: () -> Void
+    let onMessage: () -> Void
+    let onUnblock: () -> Void
+    let onFollows: (FollowKind) -> Void
     
     var body: some View
     {
-        VStack(spacing: 0)
+        ProfileCover(height: 230)
         {
-            Color.clear
-                .frame(height: 96)
-                .overlay { Image("img_user_placeholder").resizable().scaledToFill() }
-                .clipShape(SketchShape(radius: 18, seed: 5))
-                .accessibilityHidden(true)
+            Image(.imgUserPlaceholder).resizable().scaledToFill()
+        }
+        photo:
+        {
+            UserAvatar(name: state.profile.name, url: state.avatarURL, size: Constants.profilePhotoSize)
+        }
+        content:
+        {
+            ProfileName(name: state.profile.name, place: state.profile.city)
+            if let bio = state.profile.bio { Text(bio).style(Styles.text2).multilineTextAlignment(.center).padding(.top, 8) }
             
-            UserAvatar(name: state.profile.name, url: state.avatarURL, size: 92).padding(.top, -48)
+            ProfileStats(items: [
+                ProfileStat(icon: .icnPhoto, value: state.counts?.posts, title: .posts),
+                ProfileStat(icon: .icnPeople, value: state.counts?.followers, title: .followers) { onFollows(.followers) },
+                ProfileStat(icon: .icnHeartFill, value: state.counts?.following, title: .followedPeople) { onFollows(.following) }
+            ])
+            .padding(.top, 16)
             
-            Text(state.profile.name)
-                .font(Fonts.hand(25))
-                .foregroundStyle(Colors.darkGreen)
-                .multilineTextAlignment(.center)
-                .padding(.top, 8)
-                .accessibilityAddTraits(.isHeader)
-            
-            ProfileIntro(city: state.profile.city, bio: state.profile.bio)
-            FollowCounts(counts: state.counts).padding(.top, 12)
-            
-            if let currentUserId = state.currentUserId
+            if state.isMe { Text(.othersSeeProfile).style(Styles.text3).padding(.top, 12) }
+            else if state.isBlocked { ProfileButton(title: .unblock, isFilled: true, action: onUnblock).frame(maxWidth: 220).padding(.top, 16) }
+            else if let isFollowing = state.isFollowing
             {
-                if currentUserId == state.profile.id
+                HStack(spacing: 14)
                 {
-                    Text(.othersSeeProfile).style(Styles.text3).padding(.top, 4)
+                    ProfileButton(title: isFollowing ? .following : .follow, icon: isFollowing ? .icnCheck : nil, isLoading: state.isUpdatingFollow, action: onFollow)
+                    ProfileButton(title: .message, icon: .icnComment, isFilled: true, action: onMessage)
                 }
-                else if let isFollowing = state.isFollowing, !state.session.isShelter
-                {
-                    FollowButton(isFollowing: isFollowing, isLoading: state.isUpdatingFollow, action: onFollow).padding(.top, 12)
-                }
+                .padding(.top, 16)
             }
         }
-        .padding(12)
-        .padding(.bottom, 6)
-        .sketchCard(seed: 41)
     }
 }

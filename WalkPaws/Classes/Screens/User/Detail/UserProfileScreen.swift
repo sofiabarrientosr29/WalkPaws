@@ -23,7 +23,11 @@ struct UserProfileScreen: View
                 posts: viewModel.posts.state,
                 list: PostList(viewModel: viewModel.posts, opensAuthor: false).any,
                 onRefresh: viewModel.load,
-                onFollow: viewModel.toggleFollow
+                onFollow: viewModel.toggleFollow,
+                onMessage: viewModel.message,
+                onUnblock: viewModel.unblock,
+                onFollows: viewModel.openFollows,
+                onOptions: viewModel.showOptions
             )
         }
         .task { await viewModel.load() }
@@ -38,6 +42,10 @@ struct UserProfileView: View
     var list: AnyView = EmptyView().any
     var onRefresh: () async -> Void = {}
     var onFollow: () -> Void = {}
+    var onMessage: () -> Void = {}
+    var onUnblock: () -> Void = {}
+    var onFollows: (FollowKind) -> Void = { _ in }
+    var onOptions: () -> Void = {}
     
     
     // MARK: - Body
@@ -45,10 +53,10 @@ struct UserProfileView: View
     {
         ScrollView
         {
+            UserProfileHeader(state: state, onFollow: onFollow, onMessage: onMessage, onUnblock: onUnblock, onFollows: onFollows)
+            
             VStack(spacing: 20)
             {
-                UserProfileHeader(state: state, onFollow: onFollow)
-                
                 HStack(spacing: 10)
                 {
                     ForEach(UserProfileTab.allCases, id: \.self)
@@ -65,10 +73,18 @@ struct UserProfileView: View
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 20)
-            .padding(.top, 8)
+            .padding(.top, 20)
             .padding(.bottom, 28)
         }
-        .detailScreen()
+        .detailScreen(isFloating: true)
+        {
+            if state.currentUserId != nil, !state.isMe
+            {
+                Button(action: onOptions) { CircleIcon(icon: .icnMore) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(.moreOptions)
+            }
+        }
         .refreshable { await onRefresh() }
     }
 }

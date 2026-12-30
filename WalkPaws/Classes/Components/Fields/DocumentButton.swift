@@ -17,8 +17,8 @@ struct DocumentButton: View
     {
         Menu
         {
-            Button(.chooseAPhoto, systemImage: "photo") { isPickingPhoto = true }
-            Button(.chooseAPdf, systemImage: "doc") { isPickingFile = true }
+            Button(.chooseAPhoto, image: .icnPhoto) { isPickingPhoto = true }
+            Button(.chooseAPdf, image: .icnDocument) { isPickingFile = true }
         }
         label:
         {
@@ -27,7 +27,7 @@ struct DocumentButton: View
                 Group
                 {
                     if isLoading { ProgressView().tint(Colors.darkGreen) }
-                    else { Image(systemName: document == nil ? "paperclip" : "checkmark.circle.fill").font(.system(size: 20, weight: .semibold)).foregroundStyle(document == nil ? Colors.orange : Colors.green) }
+                    else { Image(document == nil ? .icnClip : .icnCheckCircle).iconSize(26).foregroundStyle(document == nil ? Colors.orange : Colors.green) }
                 }
                 .frame(width: 26)
                 

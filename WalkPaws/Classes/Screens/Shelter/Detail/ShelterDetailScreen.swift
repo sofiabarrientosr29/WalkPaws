@@ -21,11 +21,16 @@ struct ShelterDetailScreen: View
                 state: viewModel.state,
                 onReviews: viewModel.updateRating,
                 onFollow: viewModel.toggleFollow,
+                onMessage: viewModel.message,
+                onUnblock: viewModel.unblock,
+                onFollowers: viewModel.openFollowers,
+                onOptions: viewModel.showOptions,
                 onVisit: viewModel.proposeVisit,
                 onDog: viewModel.open
             )
         }
         .task { await viewModel.loadDogs() }
+        .task { await viewModel.loadFollowers() }
     }
 }
 
@@ -35,6 +40,10 @@ struct ShelterDetailView: View
     @ObservedObject var state: ShelterDetailState
     var onReviews: ([Review]) -> Void = { _ in }
     var onFollow: () -> Void = {}
+    var onMessage: () -> Void = {}
+    var onUnblock: () -> Void = {}
+    var onFollowers: () -> Void = {}
+    var onOptions: () -> Void = {}
     var onVisit: () -> Void = {}
     var onDog: (Dog) -> Void = { _ in }
     
@@ -44,14 +53,10 @@ struct ShelterDetailView: View
     {
         ScrollView
         {
+            ShelterHeader(state: state, onFollow: onFollow, onMessage: onMessage, onUnblock: onUnblock, onFollowers: onFollowers)
+            
             VStack(alignment: .leading, spacing: 20)
             {
-                ShelterPhoto(url: state.shelter.bannerImageUrl ?? state.shelter.profileImageUrl)
-                    .frame(height: 210)
-                    .clipShape(SketchShape(radius: 22, seed: 14))
-                    .overlay { SketchShape(radius: 22, seed: 14).stroke(Colors.darkGreen, lineWidth: 2) }
-                
-                ShelterHeader(state: state, onFollow: onFollow)
                 ShelterActions(state: state)
                 if !state.session.isShelter { PrimaryButton(title: .requestAVisit) { onVisit() } }
                 
@@ -69,10 +74,18 @@ struct ShelterDetailView: View
                 ReviewsScreen(subject: .shelter(state.shelter.id), name: state.shelter.name, onLoad: onReviews)
             }
             .padding(.horizontal, 20)
-            .padding(.top, 8)
+            .padding(.top, 20)
             .padding(.bottom, 28)
         }
-        .detailScreen()
+        .detailScreen(isFloating: true)
+        {
+            if !state.isMine
+            {
+                Button(action: onOptions) { CircleIcon(icon: .icnMore) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(.moreOptions)
+            }
+        }
     }
     
     // MARK: - Sections

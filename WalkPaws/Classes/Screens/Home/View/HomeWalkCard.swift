@@ -19,8 +19,8 @@ struct HomeWalkCard: View
                     Text(state.manager.active.map { .walkingWithYou($0.dog.name) } ?? .pickShelterAndDog)
                         .style(Styles.text3)
                     
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 15, weight: .bold))
+                    Image(.icnArrowRight)
+                        .iconSize(20)
                         .foregroundStyle(Colors.beis)
                         .frame(width: 36, height: 36)
                         .background(Colors.orange, in: SketchShape(radius: 18, seed: 3))

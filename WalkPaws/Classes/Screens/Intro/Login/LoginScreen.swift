@@ -34,8 +34,8 @@ struct LoginView: View
         {
             VStack(spacing: 16)
             {
-                AppTextField(placeholder: .email, icon: "icn_email", kind: .email, text: $state.email)
-                AppTextField(placeholder: .password, icon: "icn_lock", kind: .password, text: $state.password)
+                AppTextField(placeholder: .email, icon: .icnEmail, kind: .email, text: $state.email)
+                AppTextField(placeholder: .password, icon: .icnLock, kind: .password, text: $state.password)
                 
                 Button(.forgotPassword, action: onForgot)
                     .font(Fonts.Manrope.semiBold(15))

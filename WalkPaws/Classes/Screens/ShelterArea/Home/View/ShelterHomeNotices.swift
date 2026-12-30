@@ -14,7 +14,7 @@ struct ShelterHomeNotices: View
             notice(
                 payout.isOverdue ? .overdueInvoice : .pendingInvoice,
                 payout.isOverdue ? .operationInvoiceOverdue(payout.title, date) : .operationInvoiceDue(payout.title, date),
-                icon: payout.isOverdue ? "exclamationmark.triangle.fill" : "doc.text.fill",
+                icon: payout.isOverdue ? .icnWarning : .icnDocument,
                 fill: payout.isOverdue ? Colors.softOrange : Colors.softYellow,
                 action: onDonations
             )
@@ -23,17 +23,17 @@ struct ShelterHomeNotices: View
         ForEach(ShelterManager.shared.collectableDogs)
         {
             dog in
-            notice(.dogReachedGoal(dog.name), .canCollectOperation, icon: "party.popper.fill", fill: Colors.leaf, action: onDonations)
+            notice(.dogReachedGoal(dog.name), .canCollectOperation, icon: .icnParty, fill: Colors.leaf, action: onDonations)
         }
     }
     
-    private func notice(_ title: LocalizedStringResource, _ detail: LocalizedStringResource, icon: String, fill: Color, action: @escaping () -> Void) -> some View
+    private func notice(_ title: LocalizedStringResource, _ detail: LocalizedStringResource, icon: ImageResource, fill: Color, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
             HStack(spacing: 12)
             {
-                Image(systemName: icon).font(.system(size: 22, weight: .semibold)).foregroundStyle(Colors.orange).frame(width: 30)
+                Image(icon).iconSize(29).foregroundStyle(Colors.orange).frame(width: 30)
                 
                 VStack(alignment: .leading, spacing: 1)
                 {
@@ -43,7 +43,7 @@ struct ShelterHomeNotices: View
                 .multilineTextAlignment(.leading)
                 
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.darkGreen)
+                Image(.icnChevronRight).iconSize(18).foregroundStyle(Colors.darkGreen)
             }
             .padding(14)
             .sketchCard(fill: fill, seed: UInt64(title.key.count + 8))

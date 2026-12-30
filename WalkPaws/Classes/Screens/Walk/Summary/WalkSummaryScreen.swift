@@ -71,7 +71,7 @@ struct WalkSummaryView: View
                 
                 if state.hasPosted
                 {
-                    Label(.postedOnSocial, systemImage: "checkmark.circle.fill")
+                    Label(.postedOnSocial, image: .icnCheckCircle)
                         .font(Fonts.Manrope.bold(15))
                         .foregroundStyle(Colors.green)
                 }
@@ -79,7 +79,7 @@ struct WalkSummaryView: View
                 {
                     Button(action: onPost)
                     {
-                        Label(.postThisWalk, systemImage: "camera.fill")
+                        Label(.postThisWalk, image: .icnCamera)
                             .style(Styles.value)
                             .frame(maxWidth: .infinity)
                             .frame(height: 54)

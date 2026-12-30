@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Pestañas del historial en el perfil propio.
 enum ProfileTab: CaseIterable
@@ -16,14 +16,14 @@ enum ProfileTab: CaseIterable
         }
     }
     
-    var icon: String
+    var icon: ImageResource
     {
         switch self
         {
-        case .walks: "pawprint.fill"
-        case .favorites: "heart.fill"
-        case .achievements: "medal.fill"
-        case .donations: "gift.fill"
+        case .walks: .icnPawFill
+        case .favorites: .icnHeartFill
+        case .achievements: .icnMedal
+        case .donations: .icnGift
         }
     }
 }

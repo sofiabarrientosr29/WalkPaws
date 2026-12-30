@@ -14,55 +14,55 @@ struct ContainerSection: Identifiable, Equatable
     static let walker: [ContainerSection] = [home, search, walk, social, profile]
     static let shelter: [ContainerSection] = [shelterHome, shelterDogs, shelterWalks, social, shelterProfile]
     
-    static let home = ContainerSection(id: "home", image: Image("icn_home_off"), selected: Image("icn_home"), title: .home)
+    static let home = ContainerSection(id: "home", image: Image(.icnHomeOff), selected: Image(.icnHome), title: .home)
     {
         container, isScrolled in
         HomeScreen(viewModel: container.home, isScrolled: isScrolled, onSearch: container.openSearch, onWalk: { container.select(walk) }).any
     }
     
-    static let search = ContainerSection(id: "search", image: Image("icn_search_off"), selected: Image("icn_search"), title: .search)
+    static let search = ContainerSection(id: "search", image: Image(.icnSearchOff), selected: Image(.icnSearch), title: .search)
     {
         container, isScrolled in
         SearchScreen(viewModel: container.search, isScrolled: isScrolled).any
     }
     
-    static let walk = ContainerSection(id: "walk", image: Image("icn_dog_off"), selected: Image("icn_dog"), title: .goWalking)
+    static let walk = ContainerSection(id: "walk", image: Image(.icnDogOff), selected: Image(.icnDog), title: .goWalking)
     {
         _, isScrolled in
         WalkScreen(isScrolled: isScrolled).any
     }
     
-    static let social = ContainerSection(id: "social", image: Image("icn_image_off"), selected: Image("icn_image"), title: .social)
+    static let social = ContainerSection(id: "social", image: Image(.icnSocialOff), selected: Image(.icnSocial), title: .social)
     {
         container, isScrolled in
         SocialScreen(viewModel: container.social, isScrolled: isScrolled).any
     }
     
-    static let profile = ContainerSection(id: "profile", image: Image("icn_profile_off"), selected: Image("icn_profile"), title: .profile)
+    static let profile = ContainerSection(id: "profile", image: Image(.icnProfileOff), selected: Image(.icnProfile), title: .profile)
     {
         container, isScrolled in
         ProfileScreen(viewModel: container.profile, isScrolled: isScrolled, onWalk: { container.select(walk) }).any
     }
     
-    static let shelterHome = ContainerSection(id: "shelterHome", image: Image("icn_home_off"), selected: Image("icn_home"), title: .home)
+    static let shelterHome = ContainerSection(id: "shelterHome", image: Image(.icnHomeOff), selected: Image(.icnHome), title: .home)
     {
         container, isScrolled in
         ShelterHomeScreen(isScrolled: isScrolled, onDogs: { container.select(shelterDogs) }, onWalks: { container.select(shelterWalks) }).any
     }
     
-    static let shelterDogs = ContainerSection(id: "shelterDogs", image: Image("icn_dog_off"), selected: Image("icn_dog"), title: .dogs)
+    static let shelterDogs = ContainerSection(id: "shelterDogs", image: Image(.icnDogOff), selected: Image(.icnDog), title: .dogs)
     {
         _, isScrolled in
         ManagedDogsScreen(isScrolled: isScrolled).any
     }
     
-    static let shelterWalks = ContainerSection(id: "shelterWalks", image: Image(systemName: "pawprint"), selected: Image(systemName: "pawprint.fill"), title: .walks)
+    static let shelterWalks = ContainerSection(id: "shelterWalks", image: Image(.icnPaw), selected: Image(.icnPawFill), title: .walks)
     {
         _, isScrolled in
         ShelterWalksScreen(isScrolled: isScrolled).any
     }
     
-    static let shelterProfile = ContainerSection(id: "shelterProfile", image: Image("icn_profile_off"), selected: Image("icn_profile"), title: .shelter)
+    static let shelterProfile = ContainerSection(id: "shelterProfile", image: Image(.icnProfileOff), selected: Image(.icnProfile), title: .shelter)
     {
         _, isScrolled in
         MyShelterScreen(isScrolled: isScrolled).any

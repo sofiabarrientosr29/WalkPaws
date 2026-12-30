@@ -5,7 +5,7 @@ struct ShelterPin: View
 {
     var body: some View
     {
-        Image("ico_home")
+        Image(.icoHome)
             .resizable()
             .scaledToFit()
             .padding(7)

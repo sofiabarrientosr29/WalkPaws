@@ -11,7 +11,7 @@ struct AppTextField: View
     }
     
     let placeholder: LocalizedStringResource
-    let icon: String
+    let icon: ImageResource
     var kind: Kind = .normal
     @Binding var text: String
     
@@ -97,7 +97,7 @@ struct AppTextField: View
         }
         label:
         {
-            Image(isPasswordVisible ? "icn_eye_open" : "icn_eye_close")
+            Image(isPasswordVisible ? .icnEyeOpen : .icnEyeClose)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 30, height: 30)

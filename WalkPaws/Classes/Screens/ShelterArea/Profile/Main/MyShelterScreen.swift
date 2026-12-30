@@ -16,6 +16,8 @@ struct MyShelterScreen: View
                 onEdit: viewModel.edit,
                 onShelter: viewModel.openShelter,
                 onDonations: viewModel.openDonations,
+                onMessages: viewModel.openMessages,
+                onFollows: viewModel.openFollows,
                 onLogout: viewModel.confirmLogout
             )
         }
@@ -28,6 +30,8 @@ struct MyShelterView: View
     var onEdit: () -> Void = {}
     var onShelter: (Shelter) -> Void = { _ in }
     var onDonations: () -> Void = {}
+    var onMessages: () -> Void = {}
+    var onFollows: (UUID, FollowKind) -> Void = { _, _ in }
     var onLogout: () -> Void = {}
     
     
@@ -38,37 +42,66 @@ struct MyShelterView: View
         {
             VStack(spacing: 18)
             {
-                ShelterPhoto(url: shelter.bannerImageUrl ?? shelter.profileImageUrl)
-                    .frame(height: 170)
-                    .clipShape(SketchShape(radius: 22, seed: 14))
-                    .overlay { SketchShape(radius: 22, seed: 14).stroke(Colors.darkGreen, lineWidth: 2) }
+                header(shelter)
                 
-                VStack(spacing: 4)
+                button(.viewAsOthers, icon: .icnEye, fill: .white) { onShelter(shelter) }
+                button(.donationsAndInvoices, icon: .icnGift, fill: .white) { onDonations() }
+                
+                VStack(spacing: 14)
                 {
-                    Text(shelter.name).style(Styles.title3).accessibilityAddTraits(.isHeader)
-                    Text(verbatim: "\(shelter.address), \(shelter.city)").style(Styles.detail2)
-                    
-                    Label(.verifiedShelter, systemImage: "checkmark.seal.fill")
-                        .style(Styles.fieldLabel)
-                        .padding(.top, 4)
+                    LanguageRow()
+                    SettingsLink(title: .blockedAccounts) { onFollows(shelter.profileId, .blocked) }
                 }
-                .multilineTextAlignment(.center)
+                .padding(16)
+                .sketchCard(seed: 47)
                 
-                button(.editInformation, icon: "pencil", fill: Colors.softYellow) { onEdit() }
-                button(.viewAsOthers, icon: "eye", fill: .white) { onShelter(shelter) }
-                button(.donationsAndInvoices, icon: "gift.fill", fill: .white) { onDonations() }
-                
-                LanguageRow().padding(16).sketchCard(seed: 47)
                 LogoutButton(action: onLogout).padding(.top, 8)
             }
         }
     }
     
-    private func button(_ title: LocalizedStringResource, icon: String, fill: Color, action: @escaping () -> Void) -> some View
+    /// La portada ocupa todo el ancho, sin los márgenes de la sección.
+    private func header(_ shelter: Shelter) -> some View
+    {
+        ProfileCover
+        {
+            ShelterPhoto(url: shelter.bannerImageUrl ?? shelter.profileImageUrl)
+        }
+        photo:
+        {
+            UserAvatar(name: shelter.name, url: shelter.profileImageUrl.flatMap(URL.init(string:)), size: Constants.profilePhotoSize)
+        }
+        content:
+        {
+            ProfileName(name: shelter.name, place: "\(shelter.address), \(shelter.city)")
+            
+            Label { Text(.verifiedShelter) } icon: { Image(.icnVerified).iconSize(17) }
+                .style(Styles.fieldLabel)
+                .padding(.top, 6)
+            
+            ProfileStats(items: [
+                ProfileStat(icon: .icnPawFill, value: ShelterManager.shared.dogs.count, title: .dogs),
+                ProfileStat(icon: .icnPeople, value: ShelterManager.shared.followers, title: .followers) { onFollows(shelter.profileId, .followers) },
+                ProfileStat(icon: .icnWalk, value: ShelterManager.shared.dogs.reduce(0) { $0 + $1.walksCount }, title: .walks)
+            ])
+            .padding(.top, 16)
+            
+            HStack(spacing: 14)
+            {
+                ProfileButton(title: .editProfile, icon: .icnPencil, action: onEdit)
+                ProfileButton(title: .messages, icon: .icnComment, isFilled: true, action: onMessages)
+            }
+            .padding(.top, 16)
+        }
+        .padding(.horizontal, -20)
+        .padding(.top, -8)
+    }
+    
+    private func button(_ title: LocalizedStringResource, icon: ImageResource, fill: Color, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
-            Label(title, systemImage: icon)
+            Label(title, image: icon)
                 .style(Styles.value)
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)

@@ -27,7 +27,7 @@ struct PhoneField: View
                 HStack(spacing: 6)
                 {
                     Text(verbatim: "\(country.flag) +\(country.code)").font(Fonts.Manrope.bold(15)).lineLimit(1)
-                    Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold))
+                    Image(.icnChevronDown).iconSize(14)
                 }
                 .foregroundStyle(Colors.darkGreen)
                 .fixedSize()
@@ -40,7 +40,7 @@ struct PhoneField: View
             .accessibilityLabel(.countryCode)
             .accessibilityValue(Text(verbatim: "\(country.name(in: LanguageManager.shared.locale)), +\(country.code)"))
             
-            AppTextField(placeholder: .phoneNumber, icon: "icn_phone", kind: .phone, text: $number)
+            AppTextField(placeholder: .phoneNumber, icon: .icnPhone, kind: .phone, text: $number)
         }
         .onChange(of: number)
         {

@@ -130,18 +130,4 @@ class PostRequest: Request
     // Las fotos y los vídeos son privados: cada uno se ve con un enlace que caduca en una hora.
     func getPhotoURLs(_ paths: [String]) async throws -> [String: URL] { try await signedURLs(paths, bucket: Self.path) }
     func getAvatarURLs(_ paths: [String]) async throws -> [String: URL] { try await signedURLs(paths, bucket: ProfileRequest.avatars) }
-    
-    private func signedURLs(_ paths: [String], bucket: String) async throws -> [String: URL]
-    {
-        // Los datos de ejemplo usan fotos de Unsplash, que ya son un enlace.
-        let samples = paths.filter { $0.hasPrefix(Urls.samplePhotos) }
-        var urls = Dictionary(samples.compactMap { path in URL(string: path).map { (path, $0) } }) { $1 }
-        
-        let paths = paths.filter { !$0.hasPrefix("https://") }
-        guard !paths.isEmpty else { return urls }
-        
-        let results = try await makeRequest { try await client.storage.from(bucket).createSignedURLs(paths: paths, expiresIn: 3600) }
-        for case .success(let path, let url) in results { urls[path] = url }
-        return urls
-    }
 }

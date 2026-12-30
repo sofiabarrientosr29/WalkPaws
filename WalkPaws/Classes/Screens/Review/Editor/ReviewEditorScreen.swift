@@ -84,8 +84,8 @@ struct ReviewEditorView: View
                 value in
                 Button { state.rating = value } label:
                 {
-                    Image(systemName: value <= state.rating ? "star.fill" : "star")
-                        .font(.system(size: 32, weight: .semibold))
+                    Image(value <= state.rating ? .icnStarFill : .icnStarLine)
+                        .iconSize(42)
                         .foregroundStyle(value <= state.rating ? Colors.orange : Colors.lightGreenFooter)
                         .frame(width: 46, height: 46)
                         .contentShape(.rect)

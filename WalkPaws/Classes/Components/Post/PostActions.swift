@@ -13,14 +13,14 @@ struct PostActions: View
     {
         HStack(spacing: 22)
         {
-            button(likes, icon: isLiked ? "heart.fill" : "heart", color: isLiked ? Colors.orange : Colors.darkGreen, action: onLike)
-                .symbolEffect(.bounce, value: isLiked)
+            button(likes, icon: isLiked ? .icnHeartFill : .icnHeart, color: isLiked ? Colors.orange : Colors.darkGreen, action: onLike)
+                .bounce(isLiked)
                 .sensoryFeedback(.impact(weight: .light), trigger: isLiked)
                 .accessibilityLabel(.like)
                 .accessibilityValue(Text(verbatim: "\(likes)"))
                 .accessibilityAddTraits(isLiked ? .isSelected : [])
             
-            button(comments, icon: "bubble.left", color: Colors.darkGreen, action: onComment)
+            button(comments, icon: .icnComment, color: Colors.darkGreen, action: onComment)
                 .accessibilityLabel(.comments)
                 .accessibilityValue(Text(verbatim: "\(comments)"))
             
@@ -28,13 +28,13 @@ struct PostActions: View
         }
     }
     
-    private func button(_ count: Int, icon: String, color: Color, action: @escaping () -> Void) -> some View
+    private func button(_ count: Int, icon: ImageResource, color: Color, action: @escaping () -> Void) -> some View
     {
         Button(action: action)
         {
             HStack(spacing: 7)
             {
-                Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(color)
+                Image(icon).iconSize(26).foregroundStyle(color)
                 Text(count, format: .number).style(Styles.button).contentTransition(.numericText())
             }
             .frame(minHeight: 40)

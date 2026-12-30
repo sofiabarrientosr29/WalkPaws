@@ -77,7 +77,7 @@ struct VisitRow: View
     {
         if let dog = visit.dog { DogPortrait(dog: dog, size: 40) }
         else if VisitManager.shared.isShelter { UserAvatar(name: title, url: visitor?.avatarPath.flatMap { VisitManager.shared.avatarURLs[$0] }, size: 40) }
-        else { Image(systemName: "pawprint.fill").font(.system(size: 18)).foregroundStyle(Colors.orange).frame(width: 32) }
+        else { Image(.icnPawFill).iconSize(23).foregroundStyle(Colors.orange).frame(width: 32) }
     }
 }
 

@@ -20,7 +20,10 @@ struct ProfileScreen: View
                 onDog: viewModel.openDog,
                 onFollows: viewModel.openFollows,
                 onEdit: viewModel.edit,
+                onMessages: viewModel.openMessages,
+                onWalkDetail: viewModel.openWalk,
                 onWalksPublic: viewModel.setWalksPublic,
+                onReports: viewModel.openReports,
                 onLogout: viewModel.confirmLogout
             )
         }
@@ -38,7 +41,10 @@ struct ProfileView: View
     var onDog: (Dog?, Shelter?) -> Void = { _, _ in }
     var onFollows: (FollowKind) -> Void = { _ in }
     var onEdit: () -> Void = {}
+    var onMessages: () -> Void = {}
+    var onWalkDetail: (Walk) -> Void = { _ in }
     var onWalksPublic: (Bool) -> Void = { _ in }
+    var onReports: () -> Void = {}
     var onLogout: () -> Void = {}
     
     
@@ -47,15 +53,16 @@ struct ProfileView: View
     {
         ScrollView
         {
+            if let profile = state.profile { ProfileHeader(state: state, profile: profile, onFollows: onFollows, onEdit: onEdit, onMessages: onMessages) }
+            
             VStack(spacing: 20)
             {
                 if let profile = state.profile
                 {
-                    ProfileHeader(state: state, profile: profile, onFollows: onFollows, onEdit: onEdit)
                     ProfileTotals(state: state)
                     ProfilePoints(state: state)
-                    ProfileHistory(state: state, onWalk: onWalk, onDog: onDog)
-                    ProfileSettings(state: state, profile: profile, onWalksPublic: onWalksPublic)
+                    ProfileHistory(state: state, onWalk: onWalk, onWalkDetail: onWalkDetail, onDog: onDog)
+                    ProfileSettings(state: state, profile: profile, onWalksPublic: onWalksPublic, onBlocked: { onFollows(.blocked) }, onReports: onReports)
                 }
                 else if state.hasError
                 {
@@ -75,7 +82,7 @@ struct ProfileView: View
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 20)
-            .padding(.top, 6)
+            .padding(.top, 18)
             .padding(.bottom, 28)
         }
         .refreshable { await onRefresh() }

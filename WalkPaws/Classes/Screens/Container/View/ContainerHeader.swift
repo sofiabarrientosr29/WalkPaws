@@ -5,13 +5,14 @@ struct ContainerHeader: View
     let isShelter: Bool
     let showsLine: Bool
     let onCalendar: () -> Void
+    let onMessages: () -> Void
     let onNotices: () -> Void
     
     var body: some View
     {
         HStack(spacing: 8)
         {
-            DogLogo().frame(width: 46).padding(.vertical, 5)
+            DogLogo().frame(width: 48).padding(.vertical, 5)
             
             Text(verbatim: "WalkPaws")
                 .font(Fonts.hand(21))
@@ -21,8 +22,10 @@ struct ContainerHeader: View
             
             HStack(spacing: 2)
             {
-                calendarButton
-                NoticeBell(action: onNotices)
+                // El paseador abre su calendario; el refugio, su agenda de paseos.
+                HeaderButton(icon: .icnCalendar, title: isShelter ? .walkPlanner : .calendar, action: onCalendar)
+                HeaderButton(icon: MessageManager.shared.unread > 0 ? .icnCommentFill : .icnComment, title: .messages, count: MessageManager.shared.unread, action: onMessages)
+                HeaderButton(icon: NoticeManager.shared.unread.isEmpty ? .icnBell : .icnBellFill, title: .notifications, count: NoticeManager.shared.unread.count, action: onNotices)
             }
         }
         .padding(.horizontal, 14)
@@ -33,20 +36,5 @@ struct ContainerHeader: View
                 .frame(height: 1)
                 .opacity(showsLine ? 1 : 0)
         }
-    }
-    
-    /// El paseador abre su calendario; el refugio, su agenda de paseos.
-    private var calendarButton: some View
-    {
-        Button(action: onCalendar)
-        {
-            Image(systemName: "calendar")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(Colors.darkGreen)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(isShelter ? .walkPlanner : .calendar)
     }
 }

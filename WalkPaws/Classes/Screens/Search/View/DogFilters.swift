@@ -36,8 +36,8 @@ struct DogFilterBar: View
                 {
                     Button { filters = DogFilters() } label:
                     {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .bold))
+                        Image(.icnClose)
+                            .iconSize(17)
                             .foregroundStyle(Colors.darkGreen)
                             .frame(width: 36, height: 36)
                             .background(Colors.yellow, in: .circle)
@@ -46,8 +46,8 @@ struct DogFilterBar: View
                     .accessibilityLabel(.clearFilters)
                 }
                 
-                toggle(.availablePlural, icon: "pawprint", isOn: $filters.onlyAvailable)
-                toggle(.needHelp, icon: "cross.case", isOn: $filters.onlyOperation)
+                toggle(.availablePlural, icon: .icnPaw, isOn: $filters.onlyAvailable)
+                toggle(.needHelp, icon: .icnHealth, isOn: $filters.onlyOperation)
                 menu(.size, all: .all, options: DogSize.allCases, title: \.title, selection: $filters.size)
                 menu(.energy, all: .allFeminine, options: DogEnergy.allCases, title: \.title, selection: $filters.energy)
                 menu(.city, all: .allCities, options: cities, title: { .text($0) }, selection: $filters.city)
@@ -57,7 +57,7 @@ struct DogFilterBar: View
         }
     }
     
-    private func toggle(_ title: LocalizedStringResource, icon: String, isOn: Binding<Bool>) -> some View
+    private func toggle(_ title: LocalizedStringResource, icon: ImageResource, isOn: Binding<Bool>) -> some View
     {
         Button { isOn.wrappedValue.toggle() } label: { SketchChip(title: title, icon: icon, isOn: isOn.wrappedValue) }
             .buttonStyle(.plain)
@@ -74,6 +74,6 @@ struct DogFilterBar: View
                 ForEach(options, id: \.self) { Text(title($0)).tag(Option?.some($0)) }
             }
         }
-        label: { SketchChip(title: selection.wrappedValue.map(title) ?? name, icon: "chevron.down", isOn: selection.wrappedValue != nil) }
+        label: { SketchChip(title: selection.wrappedValue.map(title) ?? name, icon: .icnChevronDown, isOn: selection.wrappedValue != nil) }
     }
 }

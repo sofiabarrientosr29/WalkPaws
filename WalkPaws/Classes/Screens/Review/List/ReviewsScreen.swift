@@ -79,7 +79,7 @@ struct ReviewsView: View
     {
         Button(action: onEdit)
         {
-            Label(state.myReview == nil ? .writeAReview : .editMyReview, systemImage: "pencil")
+            Label(state.myReview == nil ? .writeAReview : .editMyReview, image: .icnPencil)
                 .style(Styles.button)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)

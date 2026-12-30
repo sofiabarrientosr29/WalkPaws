@@ -20,7 +20,7 @@ struct DogCard: View
                 {
                     if let cost = dog.operationCost, let left = dog.operationLeft, left > 0
                     {
-                        Label((Double(cost - left) / Double(cost)).formatted(.percent.precision(.fractionLength(0)).locale(LanguageManager.shared.locale)), systemImage: "cross.case.fill")
+                        Label { Text((Double(cost - left) / Double(cost)).formatted(.percent.precision(.fractionLength(0)).locale(LanguageManager.shared.locale))) } icon: { Image(.icnHealthFill).iconSize(15) }
                             .font(Fonts.Manrope.bold(12))
                             .foregroundStyle(Colors.beis)
                             .padding(.horizontal, 9)
@@ -46,7 +46,7 @@ struct DogCard: View
             {
                 HStack(spacing: 3)
                 {
-                    Image("icn_location").resizable().scaledToFit().frame(width: 13, height: 13).accessibilityHidden(true)
+                    Image(.icnLocation).resizable().scaledToFit().frame(width: 13, height: 13).accessibilityHidden(true)
                     Text(shelter.name).style(Styles.text5)
                 }
             }

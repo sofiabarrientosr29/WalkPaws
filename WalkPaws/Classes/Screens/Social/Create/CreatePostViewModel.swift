@@ -1,7 +1,6 @@
 import Combine
 import PhotosUI
 import SwiftUI
-import UniformTypeIdentifiers
 
 class CreatePostViewModel: BaseViewModel
 {
@@ -44,7 +43,7 @@ class CreatePostViewModel: BaseViewModel
         for item in state.pickerItems
         {
             if item.isVideo, (state.media + loaded).count(where: { $0.kind == .video }) >= Constants.maxPostVideos { hasExtraVideos = true }
-            else if let ready = await prepare(item) { loaded.append(ready) }
+            else if let ready = await MediaLoader.load(item) { loaded.append(ready) }
             else { failed = true }
         }
         
@@ -56,23 +55,6 @@ class CreatePostViewModel: BaseViewModel
         
         if failed { showAlert(title: .fileUnavailable, text: .someMediaNotOpened) }
         else if hasExtraVideos { showAlert(title: .tooManyVideos, text: .videosLimit(Constants.maxPostVideos)) }
-    }
-    
-    private func prepare(_ item: PhotosPickerItem) async -> PostMedia?
-    {
-        if item.isVideo
-        {
-            guard let video = try? await item.loadTransferable(type: PickedVideo.self) else { return nil }
-            defer { try? FileManager.default.removeItem(at: video.url) }
-            return try? await VideoCompressor.media(from: video.url)
-        }
-        
-        guard let data = try? await item.loadTransferable(type: Data.self),
-              let jpeg = await Task.detached(operation: { ImageResizer.jpeg(from: data, maxSize: 1600) }).value,
-              let image = UIImage(data: jpeg)
-        else { return nil }
-        
-        return PostMedia(kind: .photo, data: jpeg, preview: image)
     }
     
     // MARK: - Walk
@@ -110,15 +92,5 @@ class CreatePostViewModel: BaseViewModel
                 showError(error, title: .couldntPost)
             }
         }
-    }
-}
-
-
-private extension PhotosPickerItem
-{
-    /// Las Live Photos llevan un vídeo dentro, pero cuentan como foto.
-    var isVideo: Bool
-    {
-        supportedContentTypes.contains { $0.conforms(to: .movie) } && !supportedContentTypes.contains { $0.conforms(to: .image) }
     }
 }

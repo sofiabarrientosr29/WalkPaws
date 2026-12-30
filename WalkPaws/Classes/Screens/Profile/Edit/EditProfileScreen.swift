@@ -53,10 +53,10 @@ struct EditProfileView: View
                 
                 VStack(spacing: 14)
                 {
-                    field(.firstName) { AppTextField(placeholder: .firstName, icon: "icn_user", text: $state.firstName) }
-                    field(.lastName) { AppTextField(placeholder: .lastName, icon: "icn_user", text: $state.lastName) }
+                    field(.firstName) { AppTextField(placeholder: .firstName, icon: .icnUser, text: $state.firstName) }
+                    field(.lastName) { AppTextField(placeholder: .lastName, icon: .icnUser, text: $state.lastName) }
                     field(.phone) { PhoneField(phone: $state.phone) }
-                    field(.city) { AppTextField(placeholder: .whereDoYouLive, icon: "icn_location", text: $state.city) }
+                    field(.city) { AppTextField(placeholder: .whereDoYouLive, icon: .icnLocation, text: $state.city) }
                     field(.aboutYou) { SketchTextArea(placeholder: .aboutYouOptional, text: $state.bio, limit: 200, lines: 3...6) }
                     
                     Text(.publicProfileInfo)
@@ -83,7 +83,7 @@ struct EditProfileView: View
             
             PhotosPicker(selection: $state.pickerItem, matching: .images)
             {
-                Label(state.hasPhoto ? .changePhoto : .addPhoto, systemImage: "camera.fill")
+                Label(state.hasPhoto ? .changePhoto : .addPhoto, image: .icnCamera)
                     .style(Styles.button)
                     .padding(.horizontal, 18)
                     .frame(height: 44)

@@ -39,6 +39,11 @@ class ShelterDonationsViewModel: BaseViewModel
         await ShelterManager.shared.load()
     }
     
+    func openAllDonations()
+    {
+        push(DonationHistoryScreen())
+    }
+    
     func sendInvoice(_ payout: OperationPayout)
     {
         push(InvoiceScreen(payout: payout))

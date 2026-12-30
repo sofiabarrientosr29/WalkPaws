@@ -15,7 +15,9 @@ struct ShelterDonationsScreen: View
                 state: viewModel.state,
                 onRefresh: viewModel.load,
                 onCollect: viewModel.confirmCollect,
-                onInvoice: viewModel.sendInvoice
+                onInvoice: viewModel.sendInvoice,
+                onDonors: viewModel.openDogDonations,
+                onAll: viewModel.openAllDonations
             )
         }
     }
@@ -28,6 +30,8 @@ struct ShelterDonationsView: View
     var onRefresh: () async -> Void = {}
     var onCollect: (Dog) -> Void = { _ in }
     var onInvoice: (OperationPayout) -> Void = { _ in }
+    var onDonors: (UUID) -> Void = { _ in }
+    var onAll: () -> Void = {}
     
     
     // MARK: - Body
@@ -38,9 +42,6 @@ struct ShelterDonationsView: View
             VStack(alignment: .leading, spacing: 22)
             {
                 Text(.donations).style(Styles.title3).accessibilityAddTraits(.isHeader)
-                
-                Text(.simulationInfo)
-                    .style(Styles.detail2)
                 
                 if state.store.payouts.isEmpty, state.store.donations.isEmpty, state.store.raisingDogs.isEmpty, state.store.collectableDogs.isEmpty
                 {
@@ -58,7 +59,7 @@ struct ShelterDonationsView: View
                         ForEach(state.store.raisingDogs)
                         {
                             dog in
-                            OperationCard(title: "\(dog.name) · \(dog.operationTitle ?? "")", raised: dog.operationRaised, cost: dog.operationCost ?? 1, isForShelter: true)
+                            OperationCard(title: "\(dog.name) · \(dog.operationTitle ?? "")", raised: dog.operationRaised, cost: dog.operationCost ?? 1, isForShelter: true, onDonors: { onDonors(dog.id) })
                         }
                     }
                 }
@@ -70,10 +71,12 @@ struct ShelterDonationsView: View
                 {
                     DetailSection(title: .latestDonations)
                     {
-                        LazyVStack(spacing: 10)
+                        VStack(spacing: 10)
                         {
-                            ForEach(state.store.donations.prefix(30)) { row($0.dogId, nil, $0.points.pointsText, date: $0.createdAt) }
+                            ForEach(state.store.donations.prefix(5)) { row($0.dogId, nil, $0.points.pointsText, date: $0.createdAt) }
                         }
+                        
+                        if state.store.donations.count > 5 { PrimaryButton(title: .seeAllDonations) { onAll() }.padding(.top, 8) }
                     }
                 }
             }
@@ -89,12 +92,19 @@ struct ShelterDonationsView: View
     {
         VStack(spacing: 12)
         {
-            OperationCard(title: "\(dog.name) · \(dog.operationTitle ?? "")", raised: dog.operationRaised, cost: dog.operationCost ?? 1, isForShelter: true)
+            OperationCard(title: "\(dog.name) · \(dog.operationTitle ?? "")", raised: dog.operationRaised, cost: dog.operationCost ?? 1, isForShelter: true, onDonors: { onDonors(dog.id) })
             PrimaryButton(title: .collectAmount(dog.operationRaised.euros), isLoading: state.collecting == dog.id) { onCollect(dog) }
         }
     }
     
+    /// Al tocarla se ven las donaciones de ese perro.
     private func row(_ dogId: UUID, _ detail: String?, _ amount: String, date: Date) -> some View
+    {
+        Button { onDonors(dogId) } label: { rowContent(dogId, detail, amount, date: date) }
+            .buttonStyle(.plain)
+    }
+    
+    private func rowContent(_ dogId: UUID, _ detail: String?, _ amount: String, date: Date) -> some View
     {
         HStack(spacing: 12)
         {
@@ -111,9 +121,11 @@ struct ShelterDonationsView: View
             
             Spacer(minLength: 0)
             Text(amount).style(Styles.cellTitle)
+            Image(.icnChevronRight).iconSize(16).foregroundStyle(Colors.green).accessibilityHidden(true)
         }
         .padding(12)
         .sketchCard(lineWidth: 1.4, seed: UInt64(amount.count + 14), offset: 2)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

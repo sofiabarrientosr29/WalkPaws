@@ -5,12 +5,14 @@ class FollowListViewModel: BaseViewModel
 {
     @Published var state = FollowListState()
     
-    let request = ProfileRequest()
+    let request = AccountRequest()
+    private let userId: UUID
     
     
     // MARK: - Init
-    init(kind: FollowKind)
+    init(userId: UUID, kind: FollowKind)
     {
+        self.userId = userId
         super.init()
         state.kind = kind
     }
@@ -21,20 +23,13 @@ class FollowListViewModel: BaseViewModel
     {
         do
         {
-            let list = switch state.kind
-            {
-            case .followers: try await request.getFollowers()
-            case .following: try await request.getProfiles(Array(request.getFollowingIds())).sorted { $0.name < $1.name }
-            }
-            
-            state.profiles = list
+            state.accounts = try await request.getAccounts(request.getFollowIds(userId, kind: state.kind))
             state.hasError = false
-            state.avatarURLs = (try? await PostRequest().getAvatarURLs(list.compactMap(\.avatarPath))) ?? [:]
         }
         catch
         {
             guard !Task.isCancelled else { return }
-            state.hasError = state.profiles == nil
+            state.hasError = state.accounts == nil
         }
     }
 }

@@ -24,7 +24,7 @@ struct ShelterCard: View
                 
                 HStack(spacing: 3)
                 {
-                    Image("icn_location").resizable().scaledToFit().frame(width: 14, height: 14).accessibilityHidden(true)
+                    Image(.icnLocation).resizable().scaledToFit().frame(width: 14, height: 14).accessibilityHidden(true)
                     Text(location).style(Styles.detail3).lineLimit(1)
                 }
                 
@@ -63,7 +63,7 @@ struct ShelterCard: View
         {
             HStack(spacing: 5)
             {
-                Image("icn_paw_darkGreen").resizable().scaledToFit().frame(width: 16, height: 16).accessibilityHidden(true)
+                Image(.icnPawDarkGreen).resizable().scaledToFit().frame(width: 16, height: 16).accessibilityHidden(true)
                 Text(count == 1 ? .oneDog : .dogsCount(count)).style(Styles.tag)
             }
             .lineLimit(1)

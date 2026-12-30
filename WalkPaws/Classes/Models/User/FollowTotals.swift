@@ -1,10 +1,11 @@
 import Foundation
 
-/// Cuántos seguidores tiene una persona y a cuántos sigue.
+/// Cuántos seguidores tiene una cuenta, a cuántas sigue y cuánto ha publicado.
 struct FollowTotals
 {
     var followers = 0
     var following = 0
+    var posts = 0
     
     
     // MARK: - Mapping
@@ -14,6 +15,7 @@ struct FollowTotals
         
         totals.followers = params["followers"] as? Int ?? 0
         totals.following = params["following"] as? Int ?? 0
+        totals.posts = params["posts"] as? Int ?? 0
         
         return totals
     }

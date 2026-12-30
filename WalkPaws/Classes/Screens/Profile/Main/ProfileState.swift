@@ -12,6 +12,8 @@ class ProfileState: ObservableObject
     @Published var tab = ProfileTab.walks
     /// Mientras se guarda el interruptor.
     @Published var walksPublic: Bool?
+    /// Puede revisar los reportes.
+    @Published var isAdmin = false
     @Published var hasLoaded = false
     @Published var hasError = false
     

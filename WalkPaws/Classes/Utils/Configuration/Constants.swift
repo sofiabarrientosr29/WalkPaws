@@ -13,7 +13,15 @@ enum Constants
     /// Hora a la que se recuerda la visita del día siguiente.
     static let reminderHour = 18
     
+    /// Foto redonda de los perfiles.
+    static let profilePhotoSize = 108.0
+    
     static let maxDogPhotos = 8
     static let maxPostMedia = 10
     static let maxPostVideos = 3
+    
+    /// Fotos y vídeos que se mandan de una vez en un chat.
+    static let maxChatMedia = 5
+    /// Mensajes que se pueden mandar antes de que acepten la conversación, igual que en Supabase.
+    static let maxPendingMessages = 3
 }

@@ -24,7 +24,7 @@ struct ManagedDogRow: View
                     
                     if let cost = dog.operationCost
                     {
-                        tag((Double(min(dog.operationRaised, cost)) / Double(cost)).formatted(.percent.precision(.fractionLength(0)).rounded(rule: .down).locale(LanguageManager.shared.locale)), icon: "cross.case.fill", fill: Colors.softOrange)
+                        tag((Double(min(dog.operationRaised, cost)) / Double(cost)).formatted(.percent.precision(.fractionLength(0)).rounded(rule: .down).locale(LanguageManager.shared.locale)), icon: .icnHealthFill, fill: Colors.softOrange)
                     }
                 }
             }
@@ -32,7 +32,7 @@ struct ManagedDogRow: View
             .minimumScaleFactor(0.8)
             
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Colors.green)
+            Image(.icnChevronRight).iconSize(18).foregroundStyle(Colors.green)
         }
         .padding(12)
         .sketchCard(seed: UInt64(dog.name.count + 30))
@@ -40,11 +40,11 @@ struct ManagedDogRow: View
         .accessibilityElement(children: .combine)
     }
     
-    private func tag(_ text: String, icon: String? = nil, fill: Color) -> some View
+    private func tag(_ text: String, icon: ImageResource? = nil, fill: Color) -> some View
     {
         HStack(spacing: 4)
         {
-            if let icon { Image(systemName: icon).font(.system(size: 10, weight: .bold)) }
+            if let icon { Image(icon).iconSize(13) }
             Text(text).font(Fonts.Manrope.bold(12))
         }
         .foregroundStyle(Colors.darkGreen)

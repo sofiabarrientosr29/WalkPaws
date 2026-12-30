@@ -19,7 +19,7 @@ struct DogHeader: View
                 
                 HStack(spacing: 3)
                 {
-                    Image("icn_location").resizable().scaledToFit().frame(width: 15, height: 15).accessibilityHidden(true)
+                    Image(.icnLocation).resizable().scaledToFit().frame(width: 15, height: 15).accessibilityHidden(true)
                     Text(state.shelter.name).style(Styles.detail2)
                 }
             }
@@ -34,7 +34,7 @@ struct DogHeader: View
                 {
                     HStack(spacing: 4)
                     {
-                        Image("icn_star").resizable().scaledToFit().frame(width: 15, height: 15).accessibilityHidden(true)
+                        Image(.icnStar).resizable().scaledToFit().frame(width: 15, height: 15).accessibilityHidden(true)
                         Text(rating, format: .number.precision(.fractionLength(1))).font(Fonts.Manrope.bold(15))
                     }
                     .foregroundStyle(Colors.darkGreen)

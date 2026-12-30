@@ -54,7 +54,7 @@ struct VisitEditorView: View
                 {
                     HStack
                     {
-                        Image(systemName: "calendar").font(.system(size: 18, weight: .semibold)).foregroundStyle(Colors.orange)
+                        Image(.icnCalendar).iconSize(23).foregroundStyle(Colors.orange)
                         Spacer()
                         DatePicker(.day, selection: $state.day, in: state.days, displayedComponents: .date).labelsHidden().tint(Colors.darkGreen)
                     }
@@ -98,12 +98,12 @@ struct VisitEditorView: View
     @ViewBuilder
     private var shelterPicker: some View
     {
-        if state.isShelterFixed { field(state.shelter?.name ?? "", icon: "house.fill") }
+        if state.isShelterFixed { field(state.shelter?.name ?? "", icon: .icnHouse) }
         else
         {
             Button(action: onShelter)
             {
-                field(state.shelter?.name ?? tr(.chooseAShelter), icon: "house.fill", trailing: "magnifyingglass")
+                field(state.shelter?.name ?? tr(.chooseAShelter), icon: .icnHouse, trailing: .icnMagnifier)
             }
             .buttonStyle(.plain)
         }
@@ -112,7 +112,7 @@ struct VisitEditorView: View
     @ViewBuilder
     private var dogPicker: some View
     {
-        if state.isLoadingDogs { field("", icon: "pawprint.fill").overlay { ProgressView().tint(Colors.darkGreen) } }
+        if state.isLoadingDogs { field("", icon: .icnPawFill).overlay { ProgressView().tint(Colors.darkGreen) } }
         else
         {
             Menu
@@ -120,7 +120,7 @@ struct VisitEditorView: View
                 Button(.whicheverTheShelterPicks) { state.dog = nil }
                 ForEach(state.dogs) { item in Button { state.dog = item } label: { Text(verbatim: "\(item.name), \(item.breed)") } }
             }
-            label: { field(state.dog?.name ?? tr(.whicheverTheShelterPicks), icon: "pawprint.fill", trailing: "chevron.down") }
+            label: { field(state.dog?.name ?? tr(.whicheverTheShelterPicks), icon: .icnPawFill, trailing: .icnChevronDown) }
         }
     }
     
@@ -130,23 +130,23 @@ struct VisitEditorView: View
         {
             Picker(title, selection: selection) { ForEach(options, id: \.self) { Text(verbatim: VisitEditorState.date($0, on: state.day).hourText).tag($0) } }
         }
-        label: { field(VisitEditorState.date(selection.wrappedValue, on: state.day).hourText, icon: "clock", trailing: "chevron.down") }
+        label: { field(VisitEditorState.date(selection.wrappedValue, on: state.day).hourText, icon: .icnClock, trailing: .icnChevronDown) }
         .accessibilityLabel(title)
         .accessibilityValue(VisitEditorState.date(selection.wrappedValue, on: state.day).hourText)
     }
     
-    private func field(_ text: String, icon: String, trailing: String? = nil) -> some View
+    private func field(_ text: String, icon: ImageResource, trailing: ImageResource? = nil) -> some View
     {
         HStack(spacing: 10)
         {
-            Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Colors.orange).frame(width: 22)
+            Image(icon).iconSize(22).foregroundStyle(Colors.orange).frame(width: 22)
             Text(text).style(Styles.value).lineLimit(1)
             Spacer(minLength: 0)
-            if let trailing { Image(systemName: trailing).font(.system(size: 13, weight: .bold)).foregroundStyle(Colors.darkGreen) }
+            if let trailing { Image(trailing).iconSize(17).foregroundStyle(Colors.darkGreen) }
         }
         .padding(.horizontal, 16)
         .frame(height: 54)
-        .sketchCard(seed: UInt64(icon.count + 20))
+        .sketchCard(seed: UInt64(text.count + 20))
         .contentShape(.rect)
     }
 }

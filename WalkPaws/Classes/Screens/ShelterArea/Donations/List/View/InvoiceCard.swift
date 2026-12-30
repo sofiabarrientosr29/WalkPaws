@@ -18,7 +18,7 @@ struct InvoiceCard: View
             }
             
             let date = payout.invoiceDueAt.formatted(.dateTime.day().month(.wide).locale(LanguageManager.shared.locale))
-            Label(payout.isOverdue ? .invoiceOverdueInfo(date) : .dueUntil(date), systemImage: payout.isOverdue ? "exclamationmark.triangle.fill" : "clock")
+            Label { Text(payout.isOverdue ? .invoiceOverdueInfo(date) : .dueUntil(date)) } icon: { Image(payout.isOverdue ? .icnWarning : .icnClock).iconSize(17) }
                 .font(Fonts.Manrope.bold(14))
                 .foregroundStyle(payout.isOverdue ? Colors.orange : Colors.green)
             

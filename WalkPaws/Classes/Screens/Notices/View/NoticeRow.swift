@@ -12,8 +12,8 @@ struct NoticeRow: View
         {
             HStack(alignment: .top, spacing: 12)
             {
-                Image(systemName: notice.icon)
-                    .font(.system(size: 18, weight: .semibold))
+                Image(notice.icon)
+                    .iconSize(23)
                     .foregroundStyle(Colors.orange)
                     .frame(width: 42, height: 42)
                     .background(isNew ? .white : notice.fill, in: .circle)

@@ -4,6 +4,7 @@ struct ProfileHistory: View
 {
     @ObservedObject var state: ProfileState
     let onWalk: () -> Void
+    let onWalkDetail: (Walk) -> Void
     let onDog: (Dog?, Shelter?) -> Void
     
     var body: some View
@@ -39,7 +40,7 @@ struct ProfileHistory: View
                 ForEach(state.walks)
                 {
                     walk in
-                    row(walk.dog, walk.shelter) { WalkRow(walk: walk) }
+                    Button { onWalkDetail(walk) } label: { WalkRow(walk: walk) }.buttonStyle(.plain)
                 }
                 
             case .favorites:

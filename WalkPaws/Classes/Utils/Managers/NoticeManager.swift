@@ -121,7 +121,7 @@ final class NoticeManager
     {
         reminders + answers + goals + waitingDogs + shelterPosts.filter { isRecent($0.post.createdAt, days: 30) }.map
         {
-            AppNotice(id: "post-\($0.post.id)", icon: "camera.fill", fill: Colors.leaf, title: .newPostFrom($0.shelter.name), detail: $0.post.title, date: $0.post.createdAt, target: .post($0.post))
+            AppNotice(id: "post-\($0.post.id)", icon: .icnCamera, fill: Colors.leaf, title: .newPostFrom($0.shelter.name), detail: $0.post.title, date: $0.post.createdAt, target: .post($0.post))
         }
     }
     
@@ -138,7 +138,7 @@ final class NoticeManager
             else { nil }
             
             guard let title else { return nil }
-            return AppNotice(id: "reminder-\(visit.id)-\(calendar.startOfDay(for: .now).timeIntervalSince1970)", icon: "bell.fill", fill: Colors.softYellow, title: title, detail: "\(name) · \(visit.hoursText)", date: nil, target: .visit(visit))
+            return AppNotice(id: "reminder-\(visit.id)-\(calendar.startOfDay(for: .now).timeIntervalSince1970)", icon: .icnBellFill, fill: Colors.softYellow, title: title, detail: "\(name) · \(visit.hoursText)", date: nil, target: .visit(visit))
         }
     }
     
@@ -154,7 +154,7 @@ final class NoticeManager
             
             return AppNotice(
                 id: answerId(visit),
-                icon: isAccepted ? "calendar.badge.checkmark" : "calendar.badge.minus",
+                icon: isAccepted ? .icnCalendarCheck : .icnCalendarMinus,
                 fill: isAccepted ? Colors.leaf : Colors.softOrange,
                 title: isAccepted ? .visitAccepted(name) : .visitDeclinedBy(name),
                 detail: visit.shortText,
@@ -179,7 +179,7 @@ final class NoticeManager
         {
             dog in
             guard let shelter = dog.shelter else { return nil }
-            return AppNotice(id: goalId(dog), icon: "party.popper.fill", fill: Colors.softOrange, title: .dogReachedGoal(dog.name), detail: tr(.operationFundedThanks), date: firstSeen[goalId(dog)] ?? .now, target: .dog(dog, shelter))
+            return AppNotice(id: goalId(dog), icon: .icnParty, fill: Colors.softOrange, title: .dogReachedGoal(dog.name), detail: tr(.operationFundedThanks), date: firstSeen[goalId(dog)] ?? .now, target: .dog(dog, shelter))
         }
     }
     
@@ -192,7 +192,7 @@ final class NoticeManager
         {
             walk in
             guard let dog = walk.dog, let shelter = walk.shelter, let last = dog.lastWalkAt, dog.archivedAt == nil, dog.needsWalk, seen.insert(dog.id).inserted else { return nil }
-            return AppNotice(id: "dog-\(dog.id)-\(last.timeIntervalSince1970)", icon: "pawprint.fill", fill: Colors.softYellow, title: .shelterMissesYou(dog.name), detail: tr(dog.lastWalkText), date: last.addingTimeInterval(dog.daysBetweenWalks * 86400), target: .dog(dog, shelter))
+            return AppNotice(id: "dog-\(dog.id)-\(last.timeIntervalSince1970)", icon: .icnPawFill, fill: Colors.softYellow, title: .shelterMissesYou(dog.name), detail: tr(dog.lastWalkText), date: last.addingTimeInterval(dog.daysBetweenWalks * 86400), target: .dog(dog, shelter))
         }
     }
     
@@ -204,13 +204,13 @@ final class NoticeManager
         {
             id, list in
             guard let post = posts[id], let last = list.map(\.createdAt).max(), isRecent(last, days: 30) else { return nil }
-            return AppNotice(id: "likes-\(id)-\(list.count)", icon: "heart.fill", fill: Colors.softOrange, title: list.count == 1 ? .personLikesPost : .peopleLikePost(list.count), detail: post.title, date: last, target: .post(post))
+            return AppNotice(id: "likes-\(id)-\(list.count)", icon: .icnHeartFill, fill: Colors.softOrange, title: list.count == 1 ? .personLikesPost : .peopleLikePost(list.count), detail: post.title, date: last, target: .post(post))
         }
         
         return liked + comments.filter { isRecent($0.createdAt, days: 30) }.compactMap
         {
             comment in
-            posts[comment.postId].map { AppNotice(id: "comment-\($0.id)-\(comment.createdAt.timeIntervalSince1970)", icon: "bubble.left.fill", fill: Colors.leaf, title: .newCommentOnPost, detail: comment.body ?? $0.title, date: comment.createdAt, target: .post($0)) }
+            posts[comment.postId].map { AppNotice(id: "comment-\($0.id)-\(comment.createdAt.timeIntervalSince1970)", icon: .icnCommentFill, fill: Colors.leaf, title: .newCommentOnPost, detail: comment.body ?? $0.title, date: comment.createdAt, target: .post($0)) }
         }
     }
     
@@ -224,29 +224,29 @@ final class NoticeManager
         
         let requests = visits.unanswered.map
         {
-            AppNotice(id: "request-\($0.id)", icon: "calendar.badge.clock", fill: Colors.softYellow, title: .visitWanted(name($0)), detail: $0.shortText, date: nil, target: .visit($0))
+            AppNotice(id: "request-\($0.id)", icon: .icnCalendarClock, fill: Colors.softYellow, title: .visitWanted(name($0)), detail: $0.shortText, date: nil, target: .visit($0))
         }
         
         let cancellations = cancelled.map
         {
-            AppNotice(id: cancelId($0), icon: "calendar.badge.minus", fill: Colors.softOrange, title: .visitCancelledBy(name($0)), detail: $0.shortText, date: firstSeen[cancelId($0)] ?? .now, target: .visit($0))
+            AppNotice(id: cancelId($0), icon: .icnCalendarMinus, fill: Colors.softOrange, title: .visitCancelledBy(name($0)), detail: $0.shortText, date: firstSeen[cancelId($0)] ?? .now, target: .visit($0))
         }
         
         let goals = store.collectableDogs.map
         {
-            AppNotice(id: goalId($0), icon: "party.popper.fill", fill: Colors.softOrange, title: .dogReachedGoal($0.name), detail: tr(.canCollectOperation), date: firstSeen[goalId($0)] ?? .now, target: .donations)
+            AppNotice(id: goalId($0), icon: .icnParty, fill: Colors.softOrange, title: .dogReachedGoal($0.name), detail: tr(.canCollectOperation), date: firstSeen[goalId($0)] ?? .now, target: .donations)
         }
         
         let invoices = store.pendingInvoices.map
         {
-            AppNotice(id: "invoice-\($0.id)-\($0.isOverdue)", icon: "doc.text.fill", fill: $0.isOverdue ? Colors.softOrange : Colors.softYellow, title: $0.isOverdue ? .overdueInvoice : .pendingInvoice, detail: $0.title, date: $0.isOverdue ? $0.invoiceDueAt : $0.collectedAt, target: .donations)
+            AppNotice(id: "invoice-\($0.id)-\($0.isOverdue)", icon: .icnDocument, fill: $0.isOverdue ? Colors.softOrange : Colors.softYellow, title: $0.isOverdue ? .overdueInvoice : .pendingInvoice, detail: $0.title, date: $0.isOverdue ? $0.invoiceDueAt : $0.collectedAt, target: .donations)
         }
         
         let received: [AppNotice] = store.donations.filter { isRecent($0.createdAt, days: 14) }.compactMap
         {
             donation in
             guard let dog = store.dog(donation.dogId) else { return nil }
-            return AppNotice(id: "donation-\(donation.id)", icon: "gift.fill", fill: Colors.leaf, title: donation.points == 1 ? .dogReceivedOne(dog.name) : .dogReceivedCount(dog.name, donation.points), detail: tr(.someoneDonatedToHelp), date: donation.createdAt, target: .managedDog(dog.id))
+            return AppNotice(id: "donation-\(donation.id)", icon: .icnGift, fill: Colors.leaf, title: donation.points == 1 ? .dogReceivedOne(dog.name) : .dogReceivedCount(dog.name, donation.points), detail: tr(.someoneDonatedToHelp), date: donation.createdAt, target: .managedDog(dog.id))
         }
         
         return requests + cancellations + goals + invoices + received
