@@ -439,6 +439,35 @@
         }
       }
     },
+    "add_photos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add photos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des photos"
+          }
+        }
+      }
+    },
     "add_to_favourites" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -642,6 +671,122 @@
         }
       }
     },
+    "age_adult" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwachsen (4 bis 7 Jahre)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adult (4 to 7 years)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adulto (4 a 7 años)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adulte (4 à 7 ans)"
+          }
+        }
+      }
+    },
+    "age_puppy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welpe (unter 1 Jahr)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puppy (under 1 year)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cachorro (menos de 1 año)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiot (moins de 1 an)"
+          }
+        }
+      }
+    },
+    "age_senior" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senior (ab 8 Jahren)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senior (8 years or more)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mayor (8 años o más)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senior (8 ans ou plus)"
+          }
+        }
+      }
+    },
+    "age_young" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jung (1 bis 3 Jahre)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Young (1 to 3 years)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joven (1 a 3 años)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeune (1 à 3 ans)"
+          }
+        }
+      }
+    },
     "alert_info" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -700,6 +845,64 @@
         }
       }
     },
+    "all_ages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Alter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All ages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las edades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les âges"
+          }
+        }
+      }
+    },
+    "all_breeds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Rassen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All breeds"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las razas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les races"
+          }
+        }
+      }
+    },
     "all_cities" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -725,35 +928,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes les villes"
-          }
-        }
-      }
-    },
-    "all_dogs" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle Hunde"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All dogs"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todos los perros"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tous les chiens"
           }
         }
       }
@@ -4412,6 +4586,35 @@
         }
       }
     },
+    "dog_photos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seine Fotos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Their photos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sus fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses photos"
+          }
+        }
+      }
+    },
     "dog_reached_goal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4669,6 +4872,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger les chiens. Tire vers le bas pour réessayer."
+          }
+        }
+      }
+    },
+    "dogs_of_shelter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hunde des Tierheims"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shelter dogs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perros del refugio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiens du refuge"
           }
         }
       }
@@ -6525,35 +6757,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 semaines"
-          }
-        }
-      }
-    },
-    "friends" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Freunde"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Friends"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amigos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amis"
           }
         }
       }
@@ -11083,6 +11286,35 @@
         }
       }
     },
+    "options" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        }
+      }
+    },
     "others_see_profile" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11978,35 +12210,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisis un jour et une heure, le refuge confirme."
-          }
-        }
-      }
-    },
-    "pick_shelter_and_dog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tierheim wählen, Hund wählen und los"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pick a shelter, pick a dog and off you go"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige refugio, elige perro y a caminar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisis un refuge, choisis un chien et en route"
           }
         }
       }
@@ -13838,31 +14041,60 @@
         }
       }
     },
+    "see_all_dogs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld Hunde ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all %lld dogs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver los %lld perros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les %lld chiens"
+          }
+        }
+      }
+    },
     "see_reply_in_calendar" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Antwort von %@ siehst du in deinem Kalender."
+            "value" : "Die Antwort des Tierheims siehst du in deinem Kalender."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You'll see the reply from %@ in your calendar."
+            "value" : "You'll see the shelter's reply in your calendar."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verás la respuesta de %@ en tu calendario."
+            "value" : "Verás la respuesta del refugio en tu calendario."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu verras la réponse de %@ dans ton calendrier."
+            "value" : "Tu verras la réponse du refuge dans ton calendrier."
           }
         }
       }
@@ -16477,6 +16709,35 @@
         }
       }
     },
+    "type_your_points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Punkte ein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type how many points"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe cuántos puntos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écris combien de points"
+          }
+        }
+      }
+    },
     "uncollected_donations" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16709,6 +16970,35 @@
         }
       }
     },
+    "use_default_cover" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardtitelbild verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the default cover"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poner la portada de siempre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre la couverture par défaut"
+          }
+        }
+      }
+    },
     "user_not_loaded_retry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16879,6 +17169,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir comme les autres"
+          }
+        }
+      }
+    },
+    "view_larger" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto vergrößern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View photo larger"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver la foto en grande"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir la photo en grand"
           }
         }
       }
@@ -17898,35 +18217,6 @@
         }
       }
     },
-    "walking_with_you" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ist mit dir unterwegs"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is out walking with you"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ está paseando contigo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se promène avec toi"
-          }
-        }
-      }
-    },
     "walkpaws_user" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18706,6 +18996,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avec des chiens"
+          }
+        }
+      }
+    },
+    "with_reviews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Bewertungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With reviews"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con reseñas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec avis"
           }
         }
       }
@@ -20108,25 +20427,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ folgen?"
+            "value" : "Folgen, um zu schreiben?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow %@?"
+            "value" : "Follow to write?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Seguir a %@?"
+            "value" : "¿Seguir para escribir?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suivre %@ ?"
+            "value" : "Suivre pour écrire ?"
           }
         }
       }
@@ -20949,25 +21268,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ blockieren?"
+            "value" : "Dieses Konto blockieren?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block %@?"
+            "value" : "Block this account?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Bloquear a %@?"
+            "value" : "¿Bloquear esta cuenta?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquer %@ ?"
+            "value" : "Bloquer ce compte ?"
           }
         }
       }

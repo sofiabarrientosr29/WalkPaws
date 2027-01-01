@@ -8,7 +8,7 @@ struct ManagedDogHeader: View
   {
     HStack(spacing: 16)
     {
-      DogPortrait(dog: dog, size: 104)
+      DogPortrait(dog: dog, size: 104).opensPhotos(dog.photoUrls.compactMap(URL.init(string:)).map { .url($0) })
       
       VStack(alignment: .leading, spacing: 4)
       {

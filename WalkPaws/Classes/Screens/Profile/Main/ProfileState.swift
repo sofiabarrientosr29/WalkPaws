@@ -5,6 +5,7 @@ class ProfileState: ObservableObject
 {
   @Published var profile: Profile?
   @Published var avatar: UIImage?
+  @Published var coverURL: URL?
   @Published var walks: [Walk] = []
   @Published var donations: [PointDonation] = []
   @Published var favorites: [Dog] = []

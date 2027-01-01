@@ -75,7 +75,7 @@ struct PostDetailView: View
         }
         
         let photos = social.photoURLs(of: post)
-        if !photos.isEmpty { PhotoCarousel(urls: photos, height: 360) }
+        if !photos.isEmpty { PhotoCarousel(urls: photos, height: 360, opensPhotos: true) }
         
         if let meters = post.distance
         {

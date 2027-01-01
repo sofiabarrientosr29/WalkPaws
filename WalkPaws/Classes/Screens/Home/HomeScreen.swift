@@ -5,7 +5,6 @@ struct HomeScreen: View
   @StateObject var viewModel: HomeViewModel
   @Binding var isScrolled: Bool
   let onSearch: (SearchType, ShelterFilter?) -> Void
-  let onWalk: () -> Void
   
   
   // MARK: - Body
@@ -17,7 +16,6 @@ struct HomeScreen: View
         state: viewModel.state,
         isScrolled: $isScrolled,
         onSearch: onSearch,
-        onWalk: onWalk,
         onRefresh: viewModel.load,
         onDog: viewModel.openDog,
         onDay: viewModel.openCalendar,
@@ -34,7 +32,6 @@ struct HomeView: View
   @ObservedObject var state: HomeState
   @Binding var isScrolled: Bool
   var onSearch: (SearchType, ShelterFilter?) -> Void = { _, _ in }
-  var onWalk: () -> Void = {}
   var onRefresh: () async -> Void = {}
   var onDog: (Dog) -> Void = { _ in }
   var onDay: (Date) -> Void = { _ in }
@@ -50,13 +47,7 @@ struct HomeView: View
       {
         hero
         
-        Group
-        {
-          QuickActions(onSearch: onSearch)
-          HomeWalkCard(state: state, onWalk: onWalk)
-          HomeStats(state: state)
-        }
-        .padding(.horizontal, 20)
+        HomeStats(state: state).padding(.horizontal, 20)
         
         if !state.operationDogs.isEmpty { HomeOperations(state: state, onDog: onDog) }
         HomeFeatured(state: state, onSearch: onSearch, onDog: onDog)

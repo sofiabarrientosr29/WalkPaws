@@ -62,7 +62,7 @@ struct SearchView: View
           }
         }
         
-        if state.query.type == .dogs { DogFilterBar(filters: $state.dogFilters, cities: state.dogCities) }
+        if state.query.type == .dogs { DogFilterBar(filters: $state.dogFilters, dogs: state.dogs) }
         
         SearchResults(state: state, onSearch: onSearch, onShelter: onShelter, onDog: onDog, onProfile: onProfile, onFollowShelter: onFollowShelter, onFollowProfile: onFollowProfile).padding(.horizontal, 20)
       }

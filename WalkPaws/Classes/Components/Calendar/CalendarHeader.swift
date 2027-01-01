@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Mes, flechas y los días de la semana. También puede enseñar el mes entero.
+/// Mes, flechas y los días de la semana. Al tocarlo se agranda y enseña el mes entero; al elegir un día vuelve a la semana.
 struct CalendarHeader: View
 {
   let day: Date
-  let showsMonth: Bool
+  @Binding var showsMonth: Bool
   /// Sin un día marcado cuando se mira la semana entera.
   var highlightsDay = true
   let isMarked: (Date) -> Bool
@@ -21,11 +21,10 @@ struct CalendarHeader: View
     {
       HStack(spacing: 4)
       {
-        Text(day.formatted(.dateTime.month(.wide).year().locale(LanguageManager.shared.locale)).capitalizedFirst)
-          .style(Styles.title3)
-          .lineLimit(1)
-          .minimumScaleFactor(0.7)
+        Button(action: toggle) { title }
+          .buttonStyle(.plain)
           .accessibilityAddTraits(.isHeader)
+          .accessibilityHint(showsMonth ? .showWeek : .showMonth)
         
         Spacer()
         
@@ -40,7 +39,7 @@ struct CalendarHeader: View
       {
         if showsMonth
         {
-          DatePicker(.day, selection: Binding(get: { day }, set: onSelect), displayedComponents: .date)
+          DatePicker(.day, selection: Binding(get: { day }, set: pick), displayedComponents: .date)
             .datePickerStyle(.graphical)
             .labelsHidden()
             .tint(Colors.darkGreen)
@@ -48,11 +47,50 @@ struct CalendarHeader: View
         }
         else
         {
-          DayStrip(days: day.week, selection: highlightsDay ? day : nil, isMarked: isMarked, isDone: isDone, onSelect: onSelect).padding(8)
+          DayStrip(days: day.week, selection: highlightsDay ? day : nil, isMarked: isMarked, isDone: isDone, onSelect: tap)
+            .padding(8)
+            .contentShape(.rect)
+            .onTapGesture(perform: toggle)
         }
       }
       .sketchCard(seed: 16)
     }
+  }
+  
+  private var title: some View
+  {
+    HStack(spacing: 6)
+    {
+      Text(day.formatted(.dateTime.month(.wide).year().locale(LanguageManager.shared.locale)).capitalizedFirst)
+        .style(Styles.title3)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+      
+      Image(.icnChevronDown)
+        .iconSize(20)
+        .foregroundStyle(Colors.orange)
+        .rotationEffect(.degrees(showsMonth ? 180 : 0))
+        .accessibilityHidden(true)
+    }
+    .contentShape(.rect)
+  }
+  
+  private func toggle()
+  {
+    withAnimation(.snappy) { showsMonth.toggle() }
+  }
+  
+  /// Un día distinto se elige; el que ya está elegido abre el mes.
+  private func tap(_ date: Date)
+  {
+    if highlightsDay, calendar.isDate(date, inSameDayAs: day) { toggle() }
+    else { onSelect(date) }
+  }
+  
+  private func pick(_ date: Date)
+  {
+    onSelect(date)
+    toggle()
   }
   
   private func arrow(_ icon: ImageResource, _ label: LocalizedStringResource, days: Int) -> some View
@@ -67,19 +105,6 @@ struct CalendarHeader: View
     }
     .buttonStyle(.plain)
     .accessibilityLabel(label)
-  }
-}
-
-/// Botón de arriba para cambiar entre la semana y el mes.
-struct MonthToggle: View
-{
-  @Binding var showsMonth: Bool
-  
-  var body: some View
-  {
-    Button { withAnimation(.snappy) { showsMonth.toggle() } } label: { CircleIcon(icon: .icnCalendar, fill: showsMonth ? Colors.leaf : .white) }
-      .buttonStyle(.plain)
-      .accessibilityLabel(showsMonth ? .showWeek : .showMonth)
   }
 }
 
@@ -106,9 +131,6 @@ extension String
 // MARK: - Preview
 #Preview
 {
-  PreviewBox
-  {
-    MonthToggle(showsMonth: .constant(false))
-    CalendarHeader(day: .now, showsMonth: false, isMarked: { _ in true }, onSelect: { _ in })
-  }
+  @Previewable @State var showsMonth = false
+  PreviewBox { CalendarHeader(day: .now, showsMonth: $showsMonth, isMarked: { _ in true }, onSelect: { _ in }) }
 }

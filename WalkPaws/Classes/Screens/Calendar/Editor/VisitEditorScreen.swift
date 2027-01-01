@@ -50,18 +50,7 @@ struct VisitEditorView: View
         
         if state.shelter != nil { FormField(title: .dog) { dogPicker } }
         
-        FormField(title: .day)
-        {
-          HStack
-          {
-            Image(.icnCalendar).iconSize(23).foregroundStyle(Colors.orange)
-            Spacer()
-            DatePicker(.day, selection: $state.day, in: state.days, displayedComponents: .date).labelsHidden().tint(Colors.darkGreen)
-          }
-          .padding(.horizontal, 16)
-          .frame(height: 54)
-          .sketchCard(seed: 24)
-        }
+        FormField(title: .day) { DateField(title: .day, date: $state.day, range: state.days) }
         
         HStack(spacing: 14)
         {

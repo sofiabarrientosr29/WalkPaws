@@ -38,21 +38,35 @@ struct DonatePointsView: View
   var onDonate: () -> Void = {}
   var onClose: () -> Void = {}
   
+  private static let donateButton = "donate"
+  
   
   // MARK: - Body
   var body: some View
   {
-    ScrollView
+    ScrollViewReader
     {
-      VStack(spacing: 18)
+      scroll in
+      ScrollView
       {
-        DogPortrait(dog: state.dog, size: 120)
+        VStack(spacing: 18)
+        {
+          DogPortrait(dog: state.dog, size: 120)
         
-        content
+          content
+        }
+        .frame(maxWidth: .infinity)
+        .padding(24)
+        .padding(.top, 10)
       }
-      .frame(maxWidth: .infinity)
-      .padding(24)
-      .padding(.top, 10)
+      .scrollDismissesKeyboard(.interactively)
+      .onTapGesture { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+      .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification))
+      {
+        _ in
+        // Que el teclado no tape el botón
+        withAnimation { scroll.scrollTo(Self.donateButton, anchor: .bottom) }
+      }
     }
     .detailScreen(canSwipeBack: !state.isSending)
   }
@@ -83,6 +97,10 @@ struct DonatePointsView: View
         PointsPicker(state: state, balance: min(balance, state.dog.operationLeft ?? balance))
         
         PrimaryButton(title: .donateAmount(state.points.pointsText), isLoading: state.isSending, action: onDonate)
+          .disabled(state.points == 0)
+          .opacity(state.points == 0 ? 0.45 : 1)
+          .padding(.bottom, 12)
+          .id(Self.donateButton)
       }
       else
       {

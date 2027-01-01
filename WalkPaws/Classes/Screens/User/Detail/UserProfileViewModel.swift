@@ -39,7 +39,10 @@ class UserProfileViewModel: BaseViewModel
       await loadPosts
       state.counts = try? await request.getCounts(id)
       
-      if let path = state.profile.avatarPath { state.avatarURL = try? await PostRequest().getAvatarURLs([path])[path] }
+      let paths = [state.profile.avatarPath, state.profile.coverPath].compactMap(\.self)
+      let urls = paths.isEmpty ? [:] : (try? await PostRequest().getAvatarURLs(paths)) ?? [:]
+      state.avatarURL = state.profile.avatarPath.flatMap { urls[$0] }
+      state.coverURL = state.profile.coverPath.flatMap { urls[$0] }
       state.hasError = false
     }
     catch
@@ -55,7 +58,7 @@ class UserProfileViewModel: BaseViewModel
   func message()
   {
     guard state.isFollowing != true, MessageManager.shared.conversation(with: state.profile.id) == nil else { return openChat(state.account) }
-    showAlert(.confirm(.followToChatTitle(state.profile.name), message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
+    showAlert(.confirm(.followToChatTitle, message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
   }
   
   func showOptions()

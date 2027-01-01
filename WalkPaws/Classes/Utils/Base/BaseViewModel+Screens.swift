@@ -85,7 +85,7 @@ extension BaseViewModel
   {
     let isBlocked = MessageManager.shared.blockedIds.contains(account.id)
     
-    showAlert(AppAlert(title: .text(account.name), message: .accountOptionsInfo, image: .dogSit, actions: [
+    showAlert(AppAlert(title: .options, message: .accountOptionsInfo, image: .dogSit, actions: [
       AppAlert.Action(title: .report) { self.push(ReportScreen(account: account)) },
       AppAlert.Action(title: isBlocked ? .unblock : .block, style: .destructive) { isBlocked ? self.unblock(account) : self.confirmBlock(account, onBlock) },
       AppAlert.Action(title: .goBack, style: .cancel)
@@ -99,7 +99,7 @@ extension BaseViewModel
   
   private func confirmBlock(_ account: Account, _ onBlock: @escaping () -> Void)
   {
-    showAlert(.confirm(.blockQuestion(account.name), message: .blockInfo, accept: .block, isDestructive: true) { self.setBlock(true, account, onBlock) })
+    showAlert(.confirm(.blockQuestion, message: .blockInfo, accept: .block, isDestructive: true) { self.setBlock(true, account, onBlock) })
   }
   
   private func setBlock(_ isBlocked: Bool, _ account: Account, _ onDone: @escaping () -> Void = {})

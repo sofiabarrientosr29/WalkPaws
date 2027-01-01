@@ -16,7 +16,6 @@ struct MyShelterScreen: View
         onEdit: viewModel.edit,
         onShelter: viewModel.openShelter,
         onDonations: viewModel.openDonations,
-        onMessages: viewModel.openMessages,
         onFollows: viewModel.openFollows,
         onLogout: viewModel.confirmLogout
       )
@@ -30,7 +29,6 @@ struct MyShelterView: View
   var onEdit: () -> Void = {}
   var onShelter: (Shelter) -> Void = { _ in }
   var onDonations: () -> Void = {}
-  var onMessages: () -> Void = {}
   var onFollows: (UUID, FollowKind) -> Void = { _, _ in }
   var onLogout: () -> Void = {}
   
@@ -65,11 +63,13 @@ struct MyShelterView: View
   {
     ProfileCover
     {
-      ShelterPhoto(url: shelter.bannerImageUrl ?? shelter.profileImageUrl)
+      ShelterPhoto(url: shelter.coverURL?.absoluteString).opensPhotos([shelter.coverURL].compactMap(\.self).map { .url($0) })
     }
     photo:
     {
-      UserAvatar(name: shelter.name, url: shelter.profileImageUrl.flatMap(URL.init(string:)), size: Constants.profilePhotoSize)
+      UserAvatar(name: shelter.name, url: shelter.photoURL, size: Constants.profilePhotoSize)
+        .opensPhotos([shelter.photoURL].compactMap(\.self).map { .url($0) })
+        .overlay(alignment: .trailing) { ProfileEditButton(action: onEdit) }
     }
     content:
     {
@@ -84,13 +84,6 @@ struct MyShelterView: View
         ProfileStat(icon: .icnPeople, value: ShelterManager.shared.followers, title: .followers) { onFollows(shelter.profileId, .followers) },
         ProfileStat(icon: .icnWalk, value: ShelterManager.shared.dogs.reduce(0) { $0 + $1.walksCount }, title: .walks)
       ])
-      .padding(.top, 16)
-      
-      HStack(spacing: 14)
-      {
-        ProfileButton(title: .editProfile, icon: .icnPencil, action: onEdit)
-        ProfileButton(title: .messages, icon: .icnComment, isFilled: true, action: onMessages)
-      }
       .padding(.top, 16)
     }
     .padding(.horizontal, -20)

@@ -74,7 +74,7 @@ class VisitEditorViewModel: BaseViewModel
       {
         try await request.request(shelterId: shelter.id, dogId: state.dog?.id, from: VisitEditorState.date(state.start, on: state.day), to: VisitEditorState.date(state.end, on: state.day), note: state.note.trimmed)
         await VisitManager.shared.load()
-        showAlert(AppAlert(title: .requestSent, message: .seeReplyInCalendar(shelter.name), image: .dogSit, onAccept: { self.pop() }))
+        showAlert(AppAlert(title: .requestSent, message: .seeReplyInCalendar, image: .dogSit, onAccept: { self.pop() }))
       }
       catch
       {

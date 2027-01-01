@@ -11,7 +11,7 @@ class DogRequest: Request
   {
     let params = try await getArray(client
       .from(Self.path)
-      .select()
+      .select("*, reviews:dog_reviews(rating)")
       .eq("shelter_id", value: shelterId.uuidString)
       .is("archived_at", value: nil)
       .order("name"))
@@ -46,7 +46,7 @@ class DogRequest: Request
   /// Todos, para el buscador.
   func getAllDogs() async throws -> [Dog]
   {
-    let dogs = Dog.mappingArray(try await getArray(client.from(Self.path).select("*, shelter:shelters(*)").is("archived_at", value: nil).order("name")))
+    let dogs = Dog.mappingArray(try await getArray(client.from(Self.path).select("*, shelter:shelters(*), reviews:dog_reviews(rating)").is("archived_at", value: nil).order("name")))
     return dogs.filter(\.canWalk) + dogs.filter { !$0.canWalk }
   }
   

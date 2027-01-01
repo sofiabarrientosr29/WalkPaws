@@ -21,11 +21,13 @@
 		3170E5DC711A00B48B3FEB82 /* DayStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19060B5FF50F710F9F522E52 /* DayStrip.swift */; };
 		107CE734C5652C44474AD544 /* VisitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AEFCED9327344F5C3D08CA6 /* VisitRow.swift */; };
 		C295852004F2D475CD29D8C5 /* DogCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C8B6118CAF8EDAA64A84FC /* DogCard.swift */; };
+		52619C174361B655905B0E90 /* DogGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BD5EA5D28665B9388D8D229 /* DogGrid.swift */; };
 		14B3A83961F274A880D3A958 /* DogPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84226DB17748ED2E4841839C /* DogPhoto.swift */; };
 		66DFF784EA61EFC6A2379973 /* DogRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF1956E6F78169C1E224271 /* DogRow.swift */; };
 		D16C29C024102D298B4E5F6E /* OperationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BB596A93276A394C660B48 /* OperationCard.swift */; };
 		A39F603B35298E7195269F63 /* AppTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D961CE1B3A07E29A6F8CF9F /* AppTextField.swift */; };
 		CA723E6B9A86D536BE8B8047 /* CodeField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00F5FF94098B7417C9E7E7F0 /* CodeField.swift */; };
+		A3AD26C25B126EBF1744CBD9 /* DateField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595EA3C45355E5216CACE94A /* DateField.swift */; };
 		C7E37A0AACB95C66A52B5411 /* DialCodePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0562415F3FBB1C06CBEBCD9 /* DialCodePickerView.swift */; };
 		DE3216E1B99802492860EA38 /* DocumentButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 598F86E401537AAD1F2591B9 /* DocumentButton.swift */; };
 		09B17ABF1C2AC9EC0AAC7516 /* FormField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C98CF8E1822110DEDD4BDF7 /* FormField.swift */; };
@@ -38,6 +40,8 @@
 		11756B196955E514E0186361 /* AuthScaffold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F6FB5CDBC9FE3223CBDB9E4 /* AuthScaffold.swift */; };
 		2FB8ADB90585DB50969E9FA2 /* DetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918CA4C67E89AA3474AC6358 /* DetailScreen.swift */; };
 		04F11D752D43544097A3223F /* NavigationContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CBE5F43D0C0BDCB68C5D41 /* NavigationContainer.swift */; };
+		A06094CC2E591747F5BCF058 /* CoverPhotoField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11ABF4DD1E847BC32C161159 /* CoverPhotoField.swift */; };
+		C4D80AF52465A1B379F7FE9A /* PhotoViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C4304E4A7E7F9E5147063AC /* PhotoViewer.swift */; };
 		A60E6894F7E373205EA4A2B7 /* DoodleMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD5A603E06BFCE1E960D228 /* DoodleMessage.swift */; };
 		E439B0C58381EF8A42D2F967 /* LocationNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E783CD1ED1561790E69D0F /* LocationNotice.swift */; };
 		A4094BB1BE3E70209CAD73E3 /* PhotoCarousel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 411E24AB3F67155637E06434 /* PhotoCarousel.swift */; };
@@ -68,9 +72,11 @@
 		DC68680E1E2DCF268BC7F5C0 /* StatValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F46BE85008DE0E18F3518D2 /* StatValue.swift */; };
 		1A10CA253FBED783DB8CAF18 /* WalkFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E52AE88762B5848680CA026 /* WalkFacts.swift */; };
 		A2E8BDD86D269E92CC33F1AB /* Dog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCE534013382725C98DE72B3 /* Dog.swift */; };
+		00D2488ECEE1869484D07533 /* DogAge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0949F12C0ED3DAFFB02406 /* DogAge.swift */; };
 		70183BA3927024BF910F703E /* DogCoat.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAD3CF1DE12969CA9C8F23AF /* DogCoat.swift */; };
 		2E46387D017B24A52E62F1EB /* DogDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161589812FF43E6B12B4932F /* DogDraft.swift */; };
 		C2A4A8E5B24588EAC36DC885 /* DogEnergy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4280E33572A6F3F72E2EEC /* DogEnergy.swift */; };
+		C761CCD0F5E03AEF92795E22 /* DogReviewFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAD5E08AB42D494F815934 /* DogReviewFilter.swift */; };
 		22E1300B38E7E9393B0C6758 /* DogSex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F09D6169467B1AEE31F234B9 /* DogSex.swift */; };
 		DCE9DACECB052D3FCEAD5D6D /* DogSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5E2B638B45F2C0678CFD888 /* DogSize.swift */; };
 		F6CAFC4040CEEFD15C12BC1F /* DogStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 252E4DC5C982BE32C053382D /* DogStatus.swift */; };
@@ -169,8 +175,6 @@
 		AA0B541C538BA4779146E645 /* HomeFeatured.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857025F1D509DAEBD30E68D1 /* HomeFeatured.swift */; };
 		4F95D75892FF228A6E293FB9 /* HomeOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2EC3363C1ED1E004906C9 /* HomeOperations.swift */; };
 		D23A0529EBB928BB69340959 /* HomeStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = C127C947E00FBE7B470E387F /* HomeStats.swift */; };
-		931D504276CFB02AA27EE012 /* HomeWalkCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0511B439A26285015D63AF /* HomeWalkCard.swift */; };
-		57D02BBE5107AB4F9916D1B9 /* QuickActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBDA0B7B46F5594DE6F9C06 /* QuickActions.swift */; };
 		5D7CCDA62672D6B2DDADA2D0 /* HomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C489DF76CE2FFEA903A65E7 /* HomeScreen.swift */; };
 		488EB802AC1286128F9197CF /* HomeState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E4AF55D30E83810B6FC67A /* HomeState.swift */; };
 		98BB00CE329E7A3AB1462736 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94BF31D2A2464319DC12DC38 /* HomeViewModel.swift */; };
@@ -261,6 +265,9 @@
 		2A6B0C9D8637EA19EFB22264 /* ShelterDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 171FC141B37ED485691F5FF7 /* ShelterDetailScreen.swift */; };
 		F209D0E8C0780D734815E98F /* ShelterDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C00270DE28899205244C3A0 /* ShelterDetailState.swift */; };
 		CDE5EF64D496720561060D10 /* ShelterDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15071A637FFE71E133A1B034 /* ShelterDetailViewModel.swift */; };
+		AB2A5C3128DC30FBE771467B /* ShelterDogsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE013E2AC4F41EF85CC134F /* ShelterDogsScreen.swift */; };
+		4329E3A7C89F4349EF30ACA5 /* ShelterDogsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B45E2A2E461C2EADB11A71F6 /* ShelterDogsState.swift */; };
+		F8CF0B9D5678E762B273AB97 /* ShelterDogsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 408B435B17BD78BCD092B535 /* ShelterDogsViewModel.swift */; };
 		2FC343DC53F3C642D60E34DF /* ShelterFinderMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8614C42695BA0EA8456FE91 /* ShelterFinderMap.swift */; };
 		2442292418704290AF0BCCC5 /* ShelterFinderResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5DCBD080244C3BD0C9D5BE /* ShelterFinderResults.swift */; };
 		BB569B4486D1AD1DC2D02E6F /* ShelterFinderScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9754776FBEF77A9D69EB44 /* ShelterFinderScreen.swift */; };
@@ -270,6 +277,7 @@
 		D043CCA4D1FE8686DBDE2FC5 /* ManagedDogHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BBC982856B5CF6EF09761E /* ManagedDogHeader.swift */; };
 		44EB2C4AF290BC563B9900CA /* ManagedDogInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658CE865BE81D86411637D6A /* ManagedDogInfo.swift */; };
 		640C1C1DE2723CC0D6AB480C /* ManagedDogOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1724D8A1CCE939A80E28C09A /* ManagedDogOperation.swift */; };
+		3B059016A24F3513E5E176EA /* ManagedDogPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18ED5F05E31114AB83141DA8 /* ManagedDogPhotos.swift */; };
 		7E3174C4654D7E19B492D5D7 /* ManagedDogWalks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133F6C09F09EC0A130B9E20F /* ManagedDogWalks.swift */; };
 		FAA49888AB40665D5538DF6E /* ManagedDogScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4452DC389D71B9F3BF4595 /* ManagedDogScreen.swift */; };
 		3416ED3CA30F0BEE4851A94B /* ManagedDogState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DBA77DB3F8C79B84140A94 /* ManagedDogState.swift */; };
@@ -300,7 +308,6 @@
 		E8F589251ACE296FC0037406 /* ShelterHomeNotices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F758F34C9C50C9C70AE27F8 /* ShelterHomeNotices.swift */; };
 		504FCCCF389A7FCFB1AD500E /* ShelterHomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EAD4C1E7B24FE2641093090 /* ShelterHomeScreen.swift */; };
 		542536BCA8D61219B516FDEE /* ShelterHomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5D69E85E1584B8660111ED /* ShelterHomeViewModel.swift */; };
-		DB8DB53CBCC0562DF2E708CA /* ShelterPhotoField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81071502310D78DC162EFE92 /* ShelterPhotoField.swift */; };
 		AB74806E5984EAE6E6475E9D /* EditShelterScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2278720927EA9CD7DC612662 /* EditShelterScreen.swift */; };
 		204A0F2E3AB8DD6803F7439A /* EditShelterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC22EBF29C05A9914821E54 /* EditShelterState.swift */; };
 		186E5C7B98AF2174A6D89296 /* EditShelterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2697A53A0DD70C5E91B3901 /* EditShelterViewModel.swift */; };
@@ -419,11 +426,13 @@
 		19060B5FF50F710F9F522E52 /* DayStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayStrip.swift; sourceTree = "<group>"; };
 		8AEFCED9327344F5C3D08CA6 /* VisitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitRow.swift; sourceTree = "<group>"; };
 		A1C8B6118CAF8EDAA64A84FC /* DogCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogCard.swift; sourceTree = "<group>"; };
+		7BD5EA5D28665B9388D8D229 /* DogGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogGrid.swift; sourceTree = "<group>"; };
 		84226DB17748ED2E4841839C /* DogPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogPhoto.swift; sourceTree = "<group>"; };
 		DFF1956E6F78169C1E224271 /* DogRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogRow.swift; sourceTree = "<group>"; };
 		E7BB596A93276A394C660B48 /* OperationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationCard.swift; sourceTree = "<group>"; };
 		2D961CE1B3A07E29A6F8CF9F /* AppTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTextField.swift; sourceTree = "<group>"; };
 		00F5FF94098B7417C9E7E7F0 /* CodeField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeField.swift; sourceTree = "<group>"; };
+		595EA3C45355E5216CACE94A /* DateField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateField.swift; sourceTree = "<group>"; };
 		B0562415F3FBB1C06CBEBCD9 /* DialCodePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialCodePickerView.swift; sourceTree = "<group>"; };
 		598F86E401537AAD1F2591B9 /* DocumentButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentButton.swift; sourceTree = "<group>"; };
 		1C98CF8E1822110DEDD4BDF7 /* FormField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormField.swift; sourceTree = "<group>"; };
@@ -436,6 +445,8 @@
 		2F6FB5CDBC9FE3223CBDB9E4 /* AuthScaffold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthScaffold.swift; sourceTree = "<group>"; };
 		918CA4C67E89AA3474AC6358 /* DetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailScreen.swift; sourceTree = "<group>"; };
 		F6CBE5F43D0C0BDCB68C5D41 /* NavigationContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationContainer.swift; sourceTree = "<group>"; };
+		11ABF4DD1E847BC32C161159 /* CoverPhotoField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverPhotoField.swift; sourceTree = "<group>"; };
+		9C4304E4A7E7F9E5147063AC /* PhotoViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewer.swift; sourceTree = "<group>"; };
 		7CD5A603E06BFCE1E960D228 /* DoodleMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoodleMessage.swift; sourceTree = "<group>"; };
 		F1E783CD1ED1561790E69D0F /* LocationNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationNotice.swift; sourceTree = "<group>"; };
 		411E24AB3F67155637E06434 /* PhotoCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCarousel.swift; sourceTree = "<group>"; };
@@ -466,9 +477,11 @@
 		6F46BE85008DE0E18F3518D2 /* StatValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatValue.swift; sourceTree = "<group>"; };
 		6E52AE88762B5848680CA026 /* WalkFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkFacts.swift; sourceTree = "<group>"; };
 		DCE534013382725C98DE72B3 /* Dog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dog.swift; sourceTree = "<group>"; };
+		8D0949F12C0ED3DAFFB02406 /* DogAge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogAge.swift; sourceTree = "<group>"; };
 		CAD3CF1DE12969CA9C8F23AF /* DogCoat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogCoat.swift; sourceTree = "<group>"; };
 		161589812FF43E6B12B4932F /* DogDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogDraft.swift; sourceTree = "<group>"; };
 		5B4280E33572A6F3F72E2EEC /* DogEnergy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogEnergy.swift; sourceTree = "<group>"; };
+		BAFAD5E08AB42D494F815934 /* DogReviewFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogReviewFilter.swift; sourceTree = "<group>"; };
 		F09D6169467B1AEE31F234B9 /* DogSex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogSex.swift; sourceTree = "<group>"; };
 		D5E2B638B45F2C0678CFD888 /* DogSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogSize.swift; sourceTree = "<group>"; };
 		252E4DC5C982BE32C053382D /* DogStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogStatus.swift; sourceTree = "<group>"; };
@@ -567,8 +580,6 @@
 		857025F1D509DAEBD30E68D1 /* HomeFeatured.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeFeatured.swift; sourceTree = "<group>"; };
 		27D2EC3363C1ED1E004906C9 /* HomeOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeOperations.swift; sourceTree = "<group>"; };
 		C127C947E00FBE7B470E387F /* HomeStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStats.swift; sourceTree = "<group>"; };
-		AB0511B439A26285015D63AF /* HomeWalkCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWalkCard.swift; sourceTree = "<group>"; };
-		8CBDA0B7B46F5594DE6F9C06 /* QuickActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActions.swift; sourceTree = "<group>"; };
 		2C489DF76CE2FFEA903A65E7 /* HomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreen.swift; sourceTree = "<group>"; };
 		63E4AF55D30E83810B6FC67A /* HomeState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeState.swift; sourceTree = "<group>"; };
 		94BF31D2A2464319DC12DC38 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
@@ -659,6 +670,9 @@
 		171FC141B37ED485691F5FF7 /* ShelterDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDetailScreen.swift; sourceTree = "<group>"; };
 		0C00270DE28899205244C3A0 /* ShelterDetailState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDetailState.swift; sourceTree = "<group>"; };
 		15071A637FFE71E133A1B034 /* ShelterDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDetailViewModel.swift; sourceTree = "<group>"; };
+		2BE013E2AC4F41EF85CC134F /* ShelterDogsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDogsScreen.swift; sourceTree = "<group>"; };
+		B45E2A2E461C2EADB11A71F6 /* ShelterDogsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDogsState.swift; sourceTree = "<group>"; };
+		408B435B17BD78BCD092B535 /* ShelterDogsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterDogsViewModel.swift; sourceTree = "<group>"; };
 		A8614C42695BA0EA8456FE91 /* ShelterFinderMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterFinderMap.swift; sourceTree = "<group>"; };
 		AD5DCBD080244C3BD0C9D5BE /* ShelterFinderResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterFinderResults.swift; sourceTree = "<group>"; };
 		AD9754776FBEF77A9D69EB44 /* ShelterFinderScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterFinderScreen.swift; sourceTree = "<group>"; };
@@ -668,6 +682,7 @@
 		01BBC982856B5CF6EF09761E /* ManagedDogHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogHeader.swift; sourceTree = "<group>"; };
 		658CE865BE81D86411637D6A /* ManagedDogInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogInfo.swift; sourceTree = "<group>"; };
 		1724D8A1CCE939A80E28C09A /* ManagedDogOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogOperation.swift; sourceTree = "<group>"; };
+		18ED5F05E31114AB83141DA8 /* ManagedDogPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogPhotos.swift; sourceTree = "<group>"; };
 		133F6C09F09EC0A130B9E20F /* ManagedDogWalks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogWalks.swift; sourceTree = "<group>"; };
 		CE4452DC389D71B9F3BF4595 /* ManagedDogScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogScreen.swift; sourceTree = "<group>"; };
 		84DBA77DB3F8C79B84140A94 /* ManagedDogState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedDogState.swift; sourceTree = "<group>"; };
@@ -698,7 +713,6 @@
 		9F758F34C9C50C9C70AE27F8 /* ShelterHomeNotices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterHomeNotices.swift; sourceTree = "<group>"; };
 		9EAD4C1E7B24FE2641093090 /* ShelterHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterHomeScreen.swift; sourceTree = "<group>"; };
 		BF5D69E85E1584B8660111ED /* ShelterHomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterHomeViewModel.swift; sourceTree = "<group>"; };
-		81071502310D78DC162EFE92 /* ShelterPhotoField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterPhotoField.swift; sourceTree = "<group>"; };
 		2278720927EA9CD7DC612662 /* EditShelterScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditShelterScreen.swift; sourceTree = "<group>"; };
 		BEC22EBF29C05A9914821E54 /* EditShelterState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditShelterState.swift; sourceTree = "<group>"; };
 		A2697A53A0DD70C5E91B3901 /* EditShelterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditShelterViewModel.swift; sourceTree = "<group>"; };
@@ -885,6 +899,7 @@
 			isa = PBXGroup;
 			children = (
 				A1C8B6118CAF8EDAA64A84FC /* DogCard.swift */,
+				7BD5EA5D28665B9388D8D229 /* DogGrid.swift */,
 				84226DB17748ED2E4841839C /* DogPhoto.swift */,
 				DFF1956E6F78169C1E224271 /* DogRow.swift */,
 				E7BB596A93276A394C660B48 /* OperationCard.swift */,
@@ -897,6 +912,7 @@
 			children = (
 				2D961CE1B3A07E29A6F8CF9F /* AppTextField.swift */,
 				00F5FF94098B7417C9E7E7F0 /* CodeField.swift */,
+				595EA3C45355E5216CACE94A /* DateField.swift */,
 				B0562415F3FBB1C06CBEBCD9 /* DialCodePickerView.swift */,
 				598F86E401537AAD1F2591B9 /* DocumentButton.swift */,
 				1C98CF8E1822110DEDD4BDF7 /* FormField.swift */,
@@ -925,6 +941,15 @@
 				F6CBE5F43D0C0BDCB68C5D41 /* NavigationContainer.swift */,
 			);
 			path = NavigationBar;
+			sourceTree = "<group>";
+		};
+		8712F46CB1C3FD72C18599C1 /* Photo */ = {
+			isa = PBXGroup;
+			children = (
+				11ABF4DD1E847BC32C161159 /* CoverPhotoField.swift */,
+				9C4304E4A7E7F9E5147063AC /* PhotoViewer.swift */,
+			);
+			path = Photo;
 			sourceTree = "<group>";
 		};
 		11D583D66DC37473DD3CE1C6 /* Placeholder */ = {
@@ -1022,6 +1047,7 @@
 				030AE61D258120BA8557DC68 /* Fields */,
 				D40001E241B4C33E8F15C5B8 /* Images */,
 				91363538909A55E5FA1D8C33 /* NavigationBar */,
+				8712F46CB1C3FD72C18599C1 /* Photo */,
 				11D583D66DC37473DD3CE1C6 /* Placeholder */,
 				74AB0271CF6A5B1AA65E4003 /* Post */,
 				AFDA689FD095AE3EE645E488 /* Rating */,
@@ -1038,9 +1064,11 @@
 			isa = PBXGroup;
 			children = (
 				DCE534013382725C98DE72B3 /* Dog.swift */,
+				8D0949F12C0ED3DAFFB02406 /* DogAge.swift */,
 				CAD3CF1DE12969CA9C8F23AF /* DogCoat.swift */,
 				161589812FF43E6B12B4932F /* DogDraft.swift */,
 				5B4280E33572A6F3F72E2EEC /* DogEnergy.swift */,
+				BAFAD5E08AB42D494F815934 /* DogReviewFilter.swift */,
 				F09D6169467B1AEE31F234B9 /* DogSex.swift */,
 				D5E2B638B45F2C0678CFD888 /* DogSize.swift */,
 				252E4DC5C982BE32C053382D /* DogStatus.swift */,
@@ -1342,8 +1370,6 @@
 				857025F1D509DAEBD30E68D1 /* HomeFeatured.swift */,
 				27D2EC3363C1ED1E004906C9 /* HomeOperations.swift */,
 				C127C947E00FBE7B470E387F /* HomeStats.swift */,
-				AB0511B439A26285015D63AF /* HomeWalkCard.swift */,
-				8CBDA0B7B46F5594DE6F9C06 /* QuickActions.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -1710,6 +1736,16 @@
 			path = Detail;
 			sourceTree = "<group>";
 		};
+		DFD1E7F353DDD0839529ED94 /* Dogs */ = {
+			isa = PBXGroup;
+			children = (
+				2BE013E2AC4F41EF85CC134F /* ShelterDogsScreen.swift */,
+				B45E2A2E461C2EADB11A71F6 /* ShelterDogsState.swift */,
+				408B435B17BD78BCD092B535 /* ShelterDogsViewModel.swift */,
+			);
+			path = Dogs;
+			sourceTree = "<group>";
+		};
 		34E73581A24EE747F4727DB9 /* View */ = {
 			isa = PBXGroup;
 			children = (
@@ -1734,6 +1770,7 @@
 			isa = PBXGroup;
 			children = (
 				E5237528F72E79F6B28DD36C /* Detail */,
+				DFD1E7F353DDD0839529ED94 /* Dogs */,
 				6B04271A9405298B9C06F74B /* Finder */,
 			);
 			path = Shelter;
@@ -1746,6 +1783,7 @@
 				01BBC982856B5CF6EF09761E /* ManagedDogHeader.swift */,
 				658CE865BE81D86411637D6A /* ManagedDogInfo.swift */,
 				1724D8A1CCE939A80E28C09A /* ManagedDogOperation.swift */,
+				18ED5F05E31114AB83141DA8 /* ManagedDogPhotos.swift */,
 				133F6C09F09EC0A130B9E20F /* ManagedDogWalks.swift */,
 			);
 			path = View;
@@ -1893,7 +1931,6 @@
 		787D9C9D6B2717B30A1AAE54 /* View */ = {
 			isa = PBXGroup;
 			children = (
-				81071502310D78DC162EFE92 /* ShelterPhotoField.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -2484,11 +2521,13 @@
 				3170E5DC711A00B48B3FEB82 /* DayStrip.swift in Sources */,
 				107CE734C5652C44474AD544 /* VisitRow.swift in Sources */,
 				C295852004F2D475CD29D8C5 /* DogCard.swift in Sources */,
+				52619C174361B655905B0E90 /* DogGrid.swift in Sources */,
 				14B3A83961F274A880D3A958 /* DogPhoto.swift in Sources */,
 				66DFF784EA61EFC6A2379973 /* DogRow.swift in Sources */,
 				D16C29C024102D298B4E5F6E /* OperationCard.swift in Sources */,
 				A39F603B35298E7195269F63 /* AppTextField.swift in Sources */,
 				CA723E6B9A86D536BE8B8047 /* CodeField.swift in Sources */,
+				A3AD26C25B126EBF1744CBD9 /* DateField.swift in Sources */,
 				C7E37A0AACB95C66A52B5411 /* DialCodePickerView.swift in Sources */,
 				DE3216E1B99802492860EA38 /* DocumentButton.swift in Sources */,
 				09B17ABF1C2AC9EC0AAC7516 /* FormField.swift in Sources */,
@@ -2501,6 +2540,8 @@
 				11756B196955E514E0186361 /* AuthScaffold.swift in Sources */,
 				2FB8ADB90585DB50969E9FA2 /* DetailScreen.swift in Sources */,
 				04F11D752D43544097A3223F /* NavigationContainer.swift in Sources */,
+				A06094CC2E591747F5BCF058 /* CoverPhotoField.swift in Sources */,
+				C4D80AF52465A1B379F7FE9A /* PhotoViewer.swift in Sources */,
 				A60E6894F7E373205EA4A2B7 /* DoodleMessage.swift in Sources */,
 				E439B0C58381EF8A42D2F967 /* LocationNotice.swift in Sources */,
 				A4094BB1BE3E70209CAD73E3 /* PhotoCarousel.swift in Sources */,
@@ -2531,9 +2572,11 @@
 				DC68680E1E2DCF268BC7F5C0 /* StatValue.swift in Sources */,
 				1A10CA253FBED783DB8CAF18 /* WalkFacts.swift in Sources */,
 				A2E8BDD86D269E92CC33F1AB /* Dog.swift in Sources */,
+				00D2488ECEE1869484D07533 /* DogAge.swift in Sources */,
 				70183BA3927024BF910F703E /* DogCoat.swift in Sources */,
 				2E46387D017B24A52E62F1EB /* DogDraft.swift in Sources */,
 				C2A4A8E5B24588EAC36DC885 /* DogEnergy.swift in Sources */,
+				C761CCD0F5E03AEF92795E22 /* DogReviewFilter.swift in Sources */,
 				22E1300B38E7E9393B0C6758 /* DogSex.swift in Sources */,
 				DCE9DACECB052D3FCEAD5D6D /* DogSize.swift in Sources */,
 				F6CAFC4040CEEFD15C12BC1F /* DogStatus.swift in Sources */,
@@ -2632,8 +2675,6 @@
 				AA0B541C538BA4779146E645 /* HomeFeatured.swift in Sources */,
 				4F95D75892FF228A6E293FB9 /* HomeOperations.swift in Sources */,
 				D23A0529EBB928BB69340959 /* HomeStats.swift in Sources */,
-				931D504276CFB02AA27EE012 /* HomeWalkCard.swift in Sources */,
-				57D02BBE5107AB4F9916D1B9 /* QuickActions.swift in Sources */,
 				5D7CCDA62672D6B2DDADA2D0 /* HomeScreen.swift in Sources */,
 				488EB802AC1286128F9197CF /* HomeState.swift in Sources */,
 				98BB00CE329E7A3AB1462736 /* HomeViewModel.swift in Sources */,
@@ -2724,6 +2765,9 @@
 				2A6B0C9D8637EA19EFB22264 /* ShelterDetailScreen.swift in Sources */,
 				F209D0E8C0780D734815E98F /* ShelterDetailState.swift in Sources */,
 				CDE5EF64D496720561060D10 /* ShelterDetailViewModel.swift in Sources */,
+				AB2A5C3128DC30FBE771467B /* ShelterDogsScreen.swift in Sources */,
+				4329E3A7C89F4349EF30ACA5 /* ShelterDogsState.swift in Sources */,
+				F8CF0B9D5678E762B273AB97 /* ShelterDogsViewModel.swift in Sources */,
 				2FC343DC53F3C642D60E34DF /* ShelterFinderMap.swift in Sources */,
 				2442292418704290AF0BCCC5 /* ShelterFinderResults.swift in Sources */,
 				BB569B4486D1AD1DC2D02E6F /* ShelterFinderScreen.swift in Sources */,
@@ -2733,6 +2777,7 @@
 				D043CCA4D1FE8686DBDE2FC5 /* ManagedDogHeader.swift in Sources */,
 				44EB2C4AF290BC563B9900CA /* ManagedDogInfo.swift in Sources */,
 				640C1C1DE2723CC0D6AB480C /* ManagedDogOperation.swift in Sources */,
+				3B059016A24F3513E5E176EA /* ManagedDogPhotos.swift in Sources */,
 				7E3174C4654D7E19B492D5D7 /* ManagedDogWalks.swift in Sources */,
 				FAA49888AB40665D5538DF6E /* ManagedDogScreen.swift in Sources */,
 				3416ED3CA30F0BEE4851A94B /* ManagedDogState.swift in Sources */,
@@ -2763,7 +2808,6 @@
 				E8F589251ACE296FC0037406 /* ShelterHomeNotices.swift in Sources */,
 				504FCCCF389A7FCFB1AD500E /* ShelterHomeScreen.swift in Sources */,
 				542536BCA8D61219B516FDEE /* ShelterHomeViewModel.swift in Sources */,
-				DB8DB53CBCC0562DF2E708CA /* ShelterPhotoField.swift in Sources */,
 				AB74806E5984EAE6E6475E9D /* EditShelterScreen.swift in Sources */,
 				204A0F2E3AB8DD6803F7439A /* EditShelterState.swift in Sources */,
 				186E5C7B98AF2174A6D89296 /* EditShelterViewModel.swift in Sources */,

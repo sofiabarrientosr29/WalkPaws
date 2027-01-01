@@ -39,7 +39,7 @@ struct ActiveWalkPanel: View
           .multilineTextAlignment(.center)
       }
       
-      PrimaryButton(title: .finishWalk, isLoading: state.manager.isBusy, action: onFinish)
+      PrimaryButton(title: .finishWalk, isLoading: state.manager.isBusy, color: Colors.orange, action: onFinish)
         .disabled(!isNear)
         .opacity(isNear ? 1 : 0.45)
       

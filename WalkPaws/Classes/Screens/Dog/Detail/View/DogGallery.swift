@@ -10,6 +10,7 @@ struct DogGallery: View
     {
       ForEach(0..<DogPhoto.count(state.dog), id: \.self) { DogPhoto(dog: state.dog, index: $0).tag($0) }
     }
+    .opensPhotos(state.dog.photoUrls.compactMap(URL.init(string:)).map { .url($0) }, at: state.page)
     .tabViewStyle(.page(indexDisplayMode: .never))
     .frame(height: 280)
     .clipShape(SketchShape(radius: 22, seed: 14))

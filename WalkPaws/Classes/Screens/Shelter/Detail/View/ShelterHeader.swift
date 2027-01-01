@@ -12,11 +12,12 @@ struct ShelterHeader: View
   {
     ProfileCover(height: 260)
     {
-      ShelterPhoto(url: state.shelter.bannerImageUrl ?? state.shelter.profileImageUrl)
+      ShelterPhoto(url: state.shelter.coverURL?.absoluteString).opensPhotos([state.shelter.coverURL].compactMap(\.self).map { .url($0) })
     }
     photo:
     {
-      UserAvatar(name: state.shelter.name, url: state.shelter.profileImageUrl.flatMap(URL.init(string:)), size: Constants.profilePhotoSize)
+      UserAvatar(name: state.shelter.name, url: state.shelter.photoURL, size: Constants.profilePhotoSize)
+        .opensPhotos([state.shelter.photoURL].compactMap(\.self).map { .url($0) })
     }
     content:
     {

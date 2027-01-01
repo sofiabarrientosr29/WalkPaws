@@ -11,7 +11,7 @@ class EditProfileViewModel: BaseViewModel
   
   
   // MARK: - Init
-  init(profile: Profile, avatar: UIImage?, onSave: @escaping () async -> Void)
+  init(profile: Profile, avatar: UIImage?, coverURL: URL?, onSave: @escaping () async -> Void)
   {
     self.onSave = onSave
     super.init()
@@ -23,6 +23,7 @@ class EditProfileViewModel: BaseViewModel
     state.city = profile.city ?? ""
     state.bio = profile.bio ?? ""
     state.avatar = avatar
+    state.coverURL = coverURL
   }
   
   
@@ -37,14 +38,21 @@ class EditProfileViewModel: BaseViewModel
     let data = try? await pickerItem.loadTransferable(type: Data.self)
     guard !Task.isCancelled else { return }
     
-    guard let data, let jpeg = ImageResizer.jpeg(from: data) else
-    {
-      showAlert(title: .photoUnavailable, text: .photoNotOpened)
-      return
-    }
+    guard let data, let jpeg = ImageResizer.jpeg(from: data) else { return showPhotoError() }
     
     state.avatar = UIImage(data: jpeg)
     state.change = .new(jpeg)
+  }
+  
+  func showPhotoError()
+  {
+    showAlert(title: .photoUnavailable, text: .photoNotOpened)
+  }
+  
+  func removeCover()
+  {
+    state.cover = nil
+    state.removesCover = state.profile.coverPath != nil
   }
   
   func save()
@@ -72,7 +80,8 @@ class EditProfileViewModel: BaseViewModel
           phone: phone.isEmpty ? nil : phone,
           city: city.isEmpty ? nil : city,
           bio: bio.isEmpty ? nil : bio,
-          avatar: state.change
+          avatar: state.change,
+          cover: state.coverChange
         )
         
         await onSave()

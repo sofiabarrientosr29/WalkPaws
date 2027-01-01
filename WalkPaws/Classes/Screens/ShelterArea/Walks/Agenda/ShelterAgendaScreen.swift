@@ -44,7 +44,7 @@ struct ShelterAgendaView: View
         
         CalendarHeader(
           day: state.day,
-          showsMonth: state.showsMonth,
+          showsMonth: $state.showsMonth,
           highlightsDay: !state.showsWeek,
           isMarked: state.visits.hasVisits,
           isDone: { !state.walks(on: $0).isEmpty },
@@ -62,7 +62,7 @@ struct ShelterAgendaView: View
       .padding(.bottom, 28)
     }
     .refreshable { await onRefresh() }
-    .detailScreen { MonthToggle(showsMonth: $state.showsMonth) }
+    .detailScreen()
   }
   
   // MARK: - Días

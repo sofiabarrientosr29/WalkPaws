@@ -21,7 +21,7 @@ enum PreviewData
   static let dog = Dog(
     shelterId: shelter.id, name: "Luna", breed: "Mestiza", sex: .female, birthDate: "2024-03-12", personality: ["Tranquila", "Curiosa", "Mimosa"],
     description: "Le encanta tumbarse al sol después del paseo.", walkTips: "Se para a olerlo todo. Ve sin prisa.", photoUrls: photoURLs.map(\.absoluteString),
-    walksCount: 17, pointsReceived: 240, lastWalkAt: daysAgo(3), shelter: shelter
+    walksCount: 17, pointsReceived: 240, lastWalkAt: daysAgo(3), rating: 4.8, shelter: shelter
   )
   static let operationDog = Dog(
     shelterId: shelter.id, name: "Boss", breed: "Bulldog francés", birthDate: "2022-06-01", size: .small, energy: .low, coat: .black, status: .recovering,
@@ -166,6 +166,14 @@ enum PreviewData
     state.dogs = dogs
     state.followers = 21
     state.isLoadingDogs = false
+    return state
+  }
+  
+  static var shelterDogs: ShelterDogsState
+  {
+    let state = ShelterDogsState()
+    state.shelter = shelter
+    state.dogs = dogs
     return state
   }
   

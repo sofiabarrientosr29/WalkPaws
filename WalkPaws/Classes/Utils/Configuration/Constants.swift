@@ -17,6 +17,8 @@ enum Constants
   static let profilePhotoSize = 108.0
   
   static let maxDogPhotos = 8
+  /// Perros que se ven en la ficha de un refugio antes de "Ver todos".
+  static let shelterDogsPreview = 4
   static let maxPostMedia = 10
   static let maxPostVideos = 3
   

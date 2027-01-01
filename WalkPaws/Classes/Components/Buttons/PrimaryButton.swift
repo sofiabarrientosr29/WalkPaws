@@ -5,13 +5,14 @@ struct PrimaryButton: View
 {
   let title: LocalizedStringResource
   var isLoading = false
+  var color = Colors.darkGreen
   let action: () -> Void
   
   var body: some View
   {
     Button(action: action)
     {
-      Colors.darkGreen
+      color
         .aspectRatio(296 / 49, contentMode: .fit)
         .overlay
         {
@@ -41,5 +42,6 @@ struct PrimaryButton: View
   {
     PrimaryButton(title: .requestAVisit) {}
     PrimaryButton(title: .requestAVisit, isLoading: true) {}
+    PrimaryButton(title: .finishWalk, color: Colors.orange) {}
   }
 }

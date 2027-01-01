@@ -26,6 +26,7 @@ struct ShelterDetailScreen: View
         onFollowers: viewModel.openFollowers,
         onOptions: viewModel.showOptions,
         onVisit: viewModel.proposeVisit,
+        onDogs: viewModel.openDogs,
         onDog: viewModel.open
       )
     }
@@ -45,6 +46,7 @@ struct ShelterDetailView: View
   var onFollowers: () -> Void = {}
   var onOptions: () -> Void = {}
   var onVisit: () -> Void = {}
+  var onDogs: () -> Void = {}
   var onDog: (Dog) -> Void = { _ in }
   
   
@@ -103,13 +105,13 @@ struct ShelterDetailView: View
     }
     else
     {
-      LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14)
+      VStack(spacing: 16)
       {
-        ForEach(state.dogs)
+        DogGrid(dogs: Array(state.dogs.prefix(Constants.shelterDogsPreview)), onDog: onDog)
+        
+        if state.dogs.count > Constants.shelterDogsPreview
         {
-          dog in
-          Button { onDog(dog) } label: { DogCard(dog: dog) }
-            .buttonStyle(.plain)
+          ProfileButton(title: .seeAllDogs(state.dogs.count), icon: .icnPaw, action: onDogs)
         }
       }
     }

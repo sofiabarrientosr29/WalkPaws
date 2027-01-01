@@ -7,6 +7,8 @@ struct PhotoCarousel: View
   let height: CGFloat
   /// Los puntos van encima de la foto, para que ocupe menos.
   var isCompact = false
+  /// Al tocar una foto se ve en grande.
+  var opensPhotos = false
   
   @State private var page: Int?
   
@@ -49,6 +51,9 @@ struct PhotoCarousel: View
     }
   }
   
+  /// Sin los vídeos, que ya tienen su propio reproductor.
+  private var photos: [URL] { urls.filter { $0.pathExtension != "mp4" } }
+  
   private var dots: some View
   {
     HStack(spacing: 6)
@@ -78,6 +83,7 @@ struct PhotoCarousel: View
         }
         .accessibilityElement()
         .accessibilityLabel(.photoPosition(index + 1, urls.count))
+        .opensPhotos(opensPhotos ? photos.map { .url($0) } : [], at: photos.firstIndex(of: url) ?? 0)
     }
   }
 }

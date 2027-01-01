@@ -11,6 +11,4 @@ class HomeState: ObservableObject
   @Published var points = 0
   @Published var hasLoaded = false
   @Published var hasError = false
-  
-  let manager = WalkManager.shared
 }

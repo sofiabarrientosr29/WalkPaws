@@ -1,10 +1,11 @@
 import PhotosUI
 import SwiftUI
 
-/// Foto del refugio que se cambia al tocarla.
-struct ShelterPhotoField: View
+/// Foto o portada que se cambia al tocarla.
+struct CoverPhotoField: View
 {
   let url: String?
+  var placeholder = ImageResource.imgShelterPlaceholder
   let height: CGFloat
   @Binding var data: Data?
   let onError: () -> Void
@@ -21,7 +22,7 @@ struct ShelterPhotoField: View
         .overlay
         {
           if let data, let image = UIImage(data: data) { Image(uiImage: image).resizable().scaledToFill() }
-          else { ShelterPhoto(url: url) }
+          else { ShelterPhoto(url: url, placeholder: placeholder) }
         }
         .clipShape(SketchShape(radius: 20, seed: 11))
         .overlay { SketchShape(radius: 20, seed: 11).stroke(Colors.darkGreen, lineWidth: 1.8) }
@@ -57,4 +58,4 @@ struct ShelterPhotoField: View
 
 
 // MARK: - Preview
-#Preview { PreviewBox { ShelterPhotoField(url: nil, height: 180, data: .constant(nil)) {} } }
+#Preview { PreviewBox { CoverPhotoField(url: nil, height: 180, data: .constant(nil)) {} } }

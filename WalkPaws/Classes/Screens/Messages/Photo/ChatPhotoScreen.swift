@@ -9,9 +9,7 @@ struct ChatPhotoScreen: View
   // MARK: - Body
   var body: some View
   {
-    AsyncImage(url: url) { $0.resizable().scaledToFit() } placeholder: { ProgressView().tint(Colors.darkGreen) }
-      .accessibilityLabel(.photo)
-      .detailScreen()
+    PhotoViewer(photos: [.url(url)], page: 0).toolbar(.hidden, for: .navigationBar)
   }
 }
 

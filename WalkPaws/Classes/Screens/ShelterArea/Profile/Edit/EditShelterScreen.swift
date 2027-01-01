@@ -44,8 +44,8 @@ struct EditShelterView: View
       {
         Text(.editInformation).style(Styles.title3).accessibilityAddTraits(.isHeader)
         
-        FormField(title: .coverPhoto) { ShelterPhotoField(url: state.shelter.bannerImageUrl, height: 160, data: $state.cover, onError: onPhotoError) }
-        FormField(title: .profilePhoto) { ShelterPhotoField(url: state.shelter.profileImageUrl, height: 120, data: $state.photo, onError: onPhotoError).frame(width: 120) }
+        FormField(title: .coverPhoto) { CoverPhotoField(url: state.shelter.bannerImageUrl, height: 160, data: $state.cover, onError: onPhotoError) }
+        FormField(title: .profilePhoto) { CoverPhotoField(url: state.shelter.profileImageUrl, height: 120, data: $state.photo, onError: onPhotoError).frame(width: 120) }
         FormField(title: .phone) { PhoneField(phone: $state.phone) }
         FormField(title: .aboutTheShelter) { SketchTextArea(placeholder: .shelterStoryExample, text: $state.description, limit: 600, lines: 4...10) }
         

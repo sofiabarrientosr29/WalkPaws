@@ -6,17 +6,18 @@ struct ProfileHeader: View
   let profile: Profile
   let onFollows: (FollowKind) -> Void
   let onEdit: () -> Void
-  let onMessages: () -> Void
   
   var body: some View
   {
     ProfileCover
     {
-      Image(.imgUserPlaceholder).resizable().scaledToFill()
+      ShelterPhoto(url: state.coverURL?.absoluteString, placeholder: .imgUserPlaceholder).opensPhotos([state.coverURL].compactMap(\.self).map { .url($0) })
     }
     photo:
     {
       ProfileAvatar(image: state.avatar, name: profile.firstName, size: Constants.profilePhotoSize)
+        .opensPhotos([state.avatar].compactMap(\.self).map { .image($0) })
+        .overlay(alignment: .trailing) { ProfileEditButton(action: onEdit) }
     }
     content:
     {
@@ -36,17 +37,10 @@ struct ProfileHeader: View
         ProfileStat(icon: .icnHeartFill, value: state.counts?.following, title: .followedPeople) { onFollows(.following) }
       ])
       .padding(.top, 16)
-      
-      HStack(spacing: 14)
-      {
-        ProfileButton(title: .editProfile, icon: .icnPencil, action: onEdit)
-        ProfileButton(title: .messages, icon: .icnComment, isFilled: true, action: onMessages)
-      }
-      .padding(.top, 16)
     }
   }
 }
 
 
 // MARK: - Preview
-#Preview { PreviewBox { ProfileHeader(state: PreviewData.ownProfile, profile: PreviewData.profile, onFollows: { _ in }, onEdit: {}, onMessages: {}) } }
+#Preview { PreviewBox { ProfileHeader(state: PreviewData.ownProfile, profile: PreviewData.profile, onFollows: { _ in }, onEdit: {}) } }

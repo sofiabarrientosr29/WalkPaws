@@ -41,6 +41,8 @@ El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las 
 
 `supabase/foto_perfil.sql` contiene la foto de perfil, ya aplicada.
 
+`supabase/portada_perfil.sql` contiene la portada del perfil, ya aplicada.
+
 `supabase/publicaciones.sql` contiene las publicaciones de Social, sus fotos y el recorrido de los paseos, ya aplicado.
 
 `supabase/foto_en_publicaciones.sql` deja ver la foto de perfil a otros usuarios con sesión, ya aplicado.
@@ -63,7 +65,7 @@ El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las 
 
 `supabase/visitas_y_bloqueos.sql` impide proponer visitas entre cuentas bloqueadas, ya aplicado. Las visitas que ya existían no cambian.
 
-`supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
+`supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql`, `supabase/mas_fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
 
 ## Previews
 

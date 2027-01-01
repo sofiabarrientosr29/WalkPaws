@@ -50,15 +50,7 @@ struct SearchResults: View
       Text(dogs.count == 1 ? .oneDog : .dogsCount(dogs.count))
         .style(Styles.cellTitle)
       
-      LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 16)
-      {
-        ForEach(dogs)
-        {
-          dog in
-          Button { onDog(dog) } label: { DogCard(dog: dog) }
-            .buttonStyle(.plain)
-        }
-      }
+      DogGrid(dogs: dogs, onDog: onDog)
     }
     else
     {

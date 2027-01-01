@@ -42,7 +42,7 @@ class ShelterDetailViewModel: BaseViewModel
   func message()
   {
     guard state.shelter.isFollowing != true, MessageManager.shared.conversation(with: state.shelter.profileId) == nil else { return openChat(.shelter(state.shelter)) }
-    showAlert(.confirm(.followToChatTitle(state.shelter.name), message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
+    showAlert(.confirm(.followToChatTitle, message: .followToChatInfo, accept: .followAndWrite) { self.toggleFollow(opensChat: true) })
   }
   
   func showOptions()
@@ -103,6 +103,11 @@ class ShelterDetailViewModel: BaseViewModel
   func proposeVisit()
   {
     push(VisitEditorScreen(shelter: state.shelter))
+  }
+  
+  func openDogs()
+  {
+    push(ShelterDogsScreen(shelter: state.shelter, dogs: state.dogs))
   }
   
   func open(_ dog: Dog)

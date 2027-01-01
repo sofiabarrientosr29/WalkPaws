@@ -7,6 +7,7 @@ struct PublicProfile: Identifiable
   var firstName = ""
   var lastName = ""
   var avatarPath: String?
+  var coverPath: String?
   var walksPublic = false
   var bio: String?
   var city: String?
@@ -21,6 +22,7 @@ struct PublicProfile: Identifiable
     profile.firstName = params["first_name"] as? String ?? ""
     profile.lastName = params["last_name"] as? String ?? ""
     profile.avatarPath = params["avatar_path"] as? String
+    profile.coverPath = params["cover_path"] as? String
     profile.walksPublic = params["walks_public"] as? Bool ?? false
     profile.bio = params["bio"] as? String
     profile.city = params["city"] as? String

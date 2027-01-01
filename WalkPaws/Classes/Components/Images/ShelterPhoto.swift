@@ -1,9 +1,12 @@
 import SwiftUI
 
-/// Foto del refugio, con un dibujo mientras carga o si no tiene.
+/// Foto o portada de una cuenta, con un dibujo mientras carga o si no tiene.
 struct ShelterPhoto: View
 {
   let url: String?
+  var placeholder = ImageResource.imgShelterPlaceholder
+  
+  @State private var attempt = 0
   
   var body: some View
   {
@@ -13,16 +16,23 @@ struct ShelterPhoto: View
       {
         AsyncImage(url: url.flatMap(URL.init(string:)))
         {
-          image in
-          image.resizable().scaledToFill()
+          phase in
+          if let image = phase.image { image.resizable().scaledToFill() }
+          else { Image(placeholder).resizable().scaledToFill().task(id: phase.error != nil) { await retry(phase.error) } }
         }
-        placeholder:
-        {
-          Image(.imgShelterPlaceholder).resizable().scaledToFill()
-        }
+        .id(attempt)
       }
+      .onChange(of: url) { attempt = 0 }
       .clipped()
       .accessibilityHidden(true)
+  }
+  
+  /// Al volver de otra pantalla la descarga se puede cortar: se prueba otra vez.
+  private func retry(_ error: Error?) async
+  {
+    guard error != nil, attempt < 3 else { return }
+    try? await Task.sleep(for: .seconds(1))
+    if !Task.isCancelled { attempt += 1 }
   }
 }
 

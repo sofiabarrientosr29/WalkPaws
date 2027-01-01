@@ -7,6 +7,7 @@ class ProfileViewModel: BaseViewModel
   
   let request = ProfileRequest()
   private var avatarPath: String?
+  private var coverPath: String?
   
   
   // MARK: - Methods
@@ -33,6 +34,7 @@ class ProfileViewModel: BaseViewModel
       state.isAdmin = (try? await AccountRequest().isAdmin()) ?? false
       
       await loadAvatar()
+      await loadCover()
     }
     catch
     {
@@ -80,10 +82,25 @@ class ProfileViewModel: BaseViewModel
     avatarPath = path
   }
   
+  private func loadCover() async
+  {
+    guard let path = state.profile?.coverPath else
+    {
+      state.coverURL = nil
+      coverPath = nil
+      return
+    }
+    
+    guard path != coverPath, let url = try? await PostRequest().getAvatarURLs([path])[path] else { return }
+    
+    state.coverURL = url
+    coverPath = path
+  }
+  
   func edit()
   {
     guard let profile = state.profile else { return }
-    push(EditProfileScreen(profile: profile, avatar: state.avatar, onSave: load))
+    push(EditProfileScreen(profile: profile, avatar: state.avatar, coverURL: state.coverURL, onSave: load))
   }
   
   func openWalk(_ walk: Walk)

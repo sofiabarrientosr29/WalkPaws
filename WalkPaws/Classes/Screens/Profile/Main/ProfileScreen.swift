@@ -20,7 +20,6 @@ struct ProfileScreen: View
         onDog: viewModel.openDog,
         onFollows: viewModel.openFollows,
         onEdit: viewModel.edit,
-        onMessages: viewModel.openMessages,
         onWalkDetail: viewModel.openWalk,
         onWalksPublic: viewModel.setWalksPublic,
         onReports: viewModel.openReports,
@@ -41,7 +40,6 @@ struct ProfileView: View
   var onDog: (Dog?, Shelter?) -> Void = { _, _ in }
   var onFollows: (FollowKind) -> Void = { _ in }
   var onEdit: () -> Void = {}
-  var onMessages: () -> Void = {}
   var onWalkDetail: (Walk) -> Void = { _ in }
   var onWalksPublic: (Bool) -> Void = { _ in }
   var onReports: () -> Void = {}
@@ -53,7 +51,7 @@ struct ProfileView: View
   {
     ScrollView
     {
-      if let profile = state.profile { ProfileHeader(state: state, profile: profile, onFollows: onFollows, onEdit: onEdit, onMessages: onMessages) }
+      if let profile = state.profile { ProfileHeader(state: state, profile: profile, onFollows: onFollows, onEdit: onEdit) }
       
       VStack(spacing: 20)
       {

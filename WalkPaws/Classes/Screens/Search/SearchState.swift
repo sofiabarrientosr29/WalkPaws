@@ -57,17 +57,7 @@ class SearchState: ObservableObject
     Set(shelters.map(\.city) + [filters.city].compactMap { $0 }).sorted()
   }
   
-  var dogCities: [String] { Set(dogs.compactMap { $0.shelter?.city }).sorted() }
-  
-  var visibleDogs: [Dog]
-  {
-    let text = query.text.trimmed
-    return dogs.filter
-    {
-      dog in
-      dogFilters.matches(dog) && (text.isEmpty || [dog.name, dog.breed, dog.shelter?.name ?? ""].contains { $0.localizedStandardContains(text) })
-    }
-  }
+  var visibleDogs: [Dog] { dogFilters.apply(to: dogs, text: query.text) }
   
   var visibleShelters: [Shelter] { filters.apply(to: shelters, distance: location.distance) }
   

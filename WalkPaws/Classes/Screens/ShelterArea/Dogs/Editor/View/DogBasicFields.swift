@@ -20,11 +20,7 @@ struct DogBasicFields: View
         
         if state.draft.knowsBirthDate
         {
-          DatePicker(.dateOfBirth, selection: $state.draft.birthDate, in: ...Date.now, displayedComponents: .date)
-            .style(Styles.body1)
-            .tint(Colors.orange)
-            .environment(\.locale, LanguageManager.shared.locale)
-            .environment(\.timeZone, .gmt)
+          DateField(title: .dateOfBirth, date: $state.draft.birthDate, range: .distantPast...Date.now, usesWheels: true, timeZone: .gmt)
         }
       }
       

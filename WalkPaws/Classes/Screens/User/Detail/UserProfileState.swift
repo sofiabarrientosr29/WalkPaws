@@ -9,6 +9,7 @@ class UserProfileState: ObservableObject
   @Published var reviews: [UserReview] = []
   @Published var walks: [Walk] = []
   @Published var avatarURL: URL?
+  @Published var coverURL: URL?
   @Published var currentUserId: UUID?
   @Published var isFollowing: Bool?
   @Published var counts: FollowTotals?

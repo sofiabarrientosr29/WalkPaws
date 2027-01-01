@@ -56,6 +56,7 @@ struct ManagedDogView: View
         {
           ManagedDogHeader(dog: dog)
           buttons(dog)
+          ManagedDogPhotos(dog: dog) { onEdit(dog) }
           DogWalkStats(dog: dog)
           ManagedDogInfo(dog: dog)
           ManagedDogOperation(state: state, dog: dog, onDonations: onDonations) { onDonors(dog.id) }

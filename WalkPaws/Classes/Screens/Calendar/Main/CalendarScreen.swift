@@ -47,7 +47,7 @@ struct CalendarView: View
     {
       VStack(alignment: .leading, spacing: 20)
       {
-        CalendarHeader(day: state.day, showsMonth: state.showsMonth, isMarked: state.store.hasVisits, onSelect: onDay)
+        CalendarHeader(day: state.day, showsMonth: $state.showsMonth, isMarked: state.store.hasVisits, onSelect: onDay)
         
         DetailSection(title: .text(state.day.dayTitle)) { schedule }
         
@@ -71,7 +71,7 @@ struct CalendarView: View
           .background { Colors.beis.ignoresSafeArea(edges: .bottom) }
       }
     }
-    .detailScreen { MonthToggle(showsMonth: $state.showsMonth) }
+    .detailScreen()
   }
   
   @ViewBuilder

@@ -38,8 +38,17 @@ struct DogCard: View
       }
       .foregroundStyle(Colors.darkGreen)
       
-      Text(dog.breed)
-        .style(Styles.detail3)
+      HStack(spacing: 4)
+      {
+        Text(dog.breed).style(Styles.detail3)
+        Spacer(minLength: 4)
+        
+        if let rating = dog.rating
+        {
+          Image(.icnStar).resizable().scaledToFit().frame(width: 12, height: 12).accessibilityHidden(true)
+          Text(rating.formatted(.number.precision(.fractionLength(1)).locale(LanguageManager.shared.locale))).style(Styles.tag.size(12))
+        }
+      }
       
       if let shelter = dog.shelter
       {

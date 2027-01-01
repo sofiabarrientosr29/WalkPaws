@@ -22,53 +22,71 @@ class ProfileRequest: Request
   }
 
   // MARK: - Edit
-  enum AvatarChange
+  enum PhotoChange
   {
     case none
     case new(Data)
     case remove
   }
 
-  func updateMyProfile(_ profile: Profile, firstName: String, lastName: String, phone: String?, city: String?, bio: String?, avatar: AvatarChange) async throws
+  func updateMyProfile(_ profile: Profile, firstName: String, lastName: String, phone: String?, city: String?, bio: String?, avatar: PhotoChange, cover: PhotoChange) async throws
   {
-    var path = profile.avatarPath
-
-    switch avatar
-    {
-    case .none: break
-    case .remove: path = nil
-    case .new(let jpeg):
-      // Supabase solo deja escribir en la carpeta que lleva el id del usuario, en minúsculas.
-      let newPath = "\(profile.id.uuidString)/\(UUID().uuidString).jpg".lowercased()
-      try await upload(jpeg, to: newPath, bucket: Self.avatars, contentType: "image/jpeg")
-      path = newPath
-    }
+    let old = [profile.avatarPath, profile.coverPath]
+    var new: [String?] = []
 
     do
     {
+      new.append(try await savePhoto(avatar, old: profile.avatarPath, userId: profile.id))
+      new.append(try await savePhoto(cover, old: profile.coverPath, userId: profile.id))
+
+      var values: [String: AnyJSON] = [
+        "first_name": .string(firstName),
+        "last_name": .string(lastName),
+        "phone": phone.map(AnyJSON.string) ?? .null,
+        "city": city.map(AnyJSON.string) ?? .null,
+        "bio": bio.map(AnyJSON.string) ?? .null,
+        "avatar_path": new[0].map(AnyJSON.string) ?? .null,
+        "updated_at": .string(Date.now.ISO8601Format())
+      ]
+      if new[1] != profile.coverPath { values["cover_path"] = new[1].map(AnyJSON.string) ?? .null }
+
       _ = try await getObject(client
         .from(Self.path)
-        .update([
-          "first_name": AnyJSON.string(firstName),
-          "last_name": .string(lastName),
-          "phone": phone.map(AnyJSON.string) ?? .null,
-          "city": city.map(AnyJSON.string) ?? .null,
-          "bio": bio.map(AnyJSON.string) ?? .null,
-          "avatar_path": path.map(AnyJSON.string) ?? .null,
-          "updated_at": .string(Date.now.ISO8601Format())
-        ])
+        .update(values)
         .eq("id", value: profile.id.uuidString)
         .select()
         .single())
     }
     catch
     {
-      if let path, path != profile.avatarPath { await removeFiles([path], bucket: Self.avatars) }
+      // Las fotos recién subidas se quedarían sueltas.
+      await removePhotos(new.filter { !old.contains($0) })
       throw error
     }
 
-    // La foto anterior ya no se usa.
-    if let old = profile.avatarPath, old != path { await removeFiles([old], bucket: Self.avatars) }
+    // Las anteriores ya no se usan.
+    await removePhotos(old.filter { !new.contains($0) })
+  }
+
+  /// Sube la foto si es nueva y devuelve dónde queda.
+  private func savePhoto(_ change: PhotoChange, old: String?, userId: UUID) async throws -> String?
+  {
+    switch change
+    {
+    case .none: return old
+    case .remove: return nil
+    case .new(let jpeg):
+      // Supabase solo deja escribir en la carpeta que lleva el id del usuario, en minúsculas.
+      let path = "\(userId.uuidString)/\(UUID().uuidString).jpg".lowercased()
+      try await upload(jpeg, to: path, bucket: Self.avatars, contentType: "image/jpeg")
+      return path
+    }
+  }
+
+  private func removePhotos(_ paths: [String?]) async
+  {
+    let paths = paths.compactMap(\.self)
+    if !paths.isEmpty { await removeFiles(paths, bucket: Self.avatars) }
   }
 
   /// Los paseos son privados mientras no se active.

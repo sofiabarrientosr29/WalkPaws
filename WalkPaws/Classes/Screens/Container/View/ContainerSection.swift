@@ -17,7 +17,7 @@ struct ContainerSection: Identifiable, Equatable
   static let home = ContainerSection(id: "home", image: Image(.icnHomeOff), selected: Image(.icnHome), title: .home)
   {
     container, isScrolled in
-    HomeScreen(viewModel: container.home, isScrolled: isScrolled, onSearch: container.openSearch, onWalk: { container.select(walk) }).any
+    HomeScreen(viewModel: container.home, isScrolled: isScrolled, onSearch: container.openSearch).any
   }
   
   static let search = ContainerSection(id: "search", image: Image(.icnSearchOff), selected: Image(.icnSearch), title: .search)

@@ -28,6 +28,9 @@ struct Dog: Identifiable
   /// Los que ya no están en el refugio solo se ven en el historial.
   var archivedAt: Date?
   
+  /// Media de sus reseñas, si se piden junto al perro y tiene alguna.
+  var rating: Double?
+  
   /// Solo viene cuando se pide junto al perro.
   var shelter: Shelter?
   
@@ -61,6 +64,8 @@ struct Dog: Identifiable
     dog.operationRaised = params["operation_raised"] as? Int ?? 0
     dog.operationCollectedAt = (params["operation_collected_at"] as? String)?.toDate()
     dog.archivedAt = (params["archived_at"] as? String)?.toDate()
+    let ratings = (params["reviews"] as? [Params] ?? []).compactMap { $0["rating"] as? Double ?? ($0["rating"] as? Int).map(Double.init) }
+    dog.rating = ratings.isEmpty ? nil : ratings.reduce(0, +) / Double(ratings.count)
     dog.shelter = (params["shelter"] as? Params).map { Shelter.mapping($0) }
     
     return dog
@@ -100,6 +105,9 @@ struct Dog: Identifiable
   {
     birthDate.flatMap { try? Date($0, strategy: .iso8601.year().month().day()) }
   }
+  
+  /// Años cumplidos, o nil si no se sabe cuándo nació.
+  var years: Int? { birthday.flatMap { Calendar.current.dateComponents([.year], from: $0, to: .now).year } }
   
   var ageText: LocalizedStringResource?
   {

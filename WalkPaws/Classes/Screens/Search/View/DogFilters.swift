@@ -1,21 +1,35 @@
 import SwiftUI
 
-/// Filtros del buscador de perros.
+/// Filtros de perros. Los comparten el buscador y la lista de cada refugio.
 struct DogFilters: Equatable
 {
   var size: DogSize?
   var energy: DogEnergy?
   var city: String?
+  var breed: String?
+  var age: DogAge?
+  var reviews: DogReviewFilter?
   var onlyAvailable = false
   var onlyOperation = false
   
   var isEmpty: Bool { self == DogFilters() }
   
-  func matches(_ dog: Dog) -> Bool
+  /// Los que cumplen los filtros y el texto. Con "mejor valorados", ordenados por su nota.
+  func apply(to dogs: [Dog], text: String) -> [Dog]
+  {
+    let text = text.trimmed
+    let result = dogs.filter { dog in matches(dog) && (text.isEmpty || [dog.name, dog.breed, dog.shelter?.name ?? ""].contains { $0.localizedStandardContains(text) }) }
+    return reviews == .topRated ? result.sorted { ($0.rating ?? 0) > ($1.rating ?? 0) } : result
+  }
+  
+  private func matches(_ dog: Dog) -> Bool
   {
     (size == nil || dog.size == size)
       && (energy == nil || dog.energy == energy)
       && (city == nil || dog.shelter?.city == city)
+      && (breed == nil || dog.breed == breed)
+      && (age == nil || dog.years.map { DogAge.from(years: $0) } == age)
+      && (reviews == nil || (dog.rating == nil) == (reviews == .withoutReviews))
       && (!onlyAvailable || dog.canWalk)
       && (!onlyOperation || (dog.operationLeft ?? 0) > 0)
   }
@@ -24,7 +38,10 @@ struct DogFilters: Equatable
 struct DogFilterBar: View
 {
   @Binding var filters: DogFilters
-  let cities: [String]
+  let dogs: [Dog]
+  
+  private var cities: [String] { Set(dogs.compactMap { $0.shelter?.city }).sorted() }
+  private var breeds: [String] { Set(dogs.map(\.breed)).filter { !$0.isEmpty }.sorted() }
   
   var body: some View
   {
@@ -48,9 +65,12 @@ struct DogFilterBar: View
         
         toggle(.availablePlural, icon: .icnPaw, isOn: $filters.onlyAvailable)
         toggle(.needHelp, icon: .icnHealth, isOn: $filters.onlyOperation)
+        menu(.reviews, all: .allFeminine, options: DogReviewFilter.allCases, title: \.title, selection: $filters.reviews)
+        menu(.breed, all: .allBreeds, options: breeds, title: { .text($0) }, selection: $filters.breed)
+        menu(.age, all: .allAges, options: DogAge.allCases, title: \.title, selection: $filters.age)
         menu(.size, all: .all, options: DogSize.allCases, title: \.title, selection: $filters.size)
         menu(.energy, all: .allFeminine, options: DogEnergy.allCases, title: \.title, selection: $filters.energy)
-        menu(.city, all: .allCities, options: cities, title: { .text($0) }, selection: $filters.city)
+        if !cities.isEmpty { menu(.city, all: .allCities, options: cities, title: { .text($0) }, selection: $filters.city) }
       }
       .padding(.horizontal, 20)
       .padding(.vertical, 2)
@@ -80,4 +100,4 @@ struct DogFilterBar: View
 
 
 // MARK: - Preview
-#Preview { PreviewBox { DogFilterBar(filters: .constant(DogFilters(onlyAvailable: true)), cities: ["Málaga", "Murcia"]) } }
+#Preview { PreviewBox { DogFilterBar(filters: .constant(DogFilters(onlyAvailable: true)), dogs: PreviewData.dogs) } }

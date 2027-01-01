@@ -12,11 +12,12 @@ struct UserProfileHeader: View
   {
     ProfileCover(height: 230)
     {
-      Image(.imgUserPlaceholder).resizable().scaledToFill()
+      ShelterPhoto(url: state.coverURL?.absoluteString, placeholder: .imgUserPlaceholder).opensPhotos([state.coverURL].compactMap(\.self).map { .url($0) })
     }
     photo:
     {
       UserAvatar(name: state.profile.name, url: state.avatarURL, size: Constants.profilePhotoSize)
+        .opensPhotos([state.avatarURL].compactMap(\.self).map { .url($0) })
     }
     content:
     {

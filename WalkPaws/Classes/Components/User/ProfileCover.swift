@@ -16,7 +16,7 @@ struct ProfileCover<Cover: View, Photo: View, Content: View>: View
         .frame(height: height)
         .overlay { cover }
         .clipped()
-        .accessibilityHidden(true)
+        .contentShape(.rect)
       
       VStack(spacing: 0) { content }
         .frame(maxWidth: .infinity)
@@ -26,6 +26,28 @@ struct ProfileCover<Cover: View, Photo: View, Content: View>: View
         .overlay(alignment: .top) { photo.padding(6).background(Colors.beis, in: .circle).offset(y: -Constants.profilePhotoSize / 2 - 6) }
         .padding(.top, -34)
     }
+  }
+}
+
+/// Bolita con un lápiz, pegada a la derecha de la foto de la cuenta propia.
+struct ProfileEditButton: View
+{
+  let action: () -> Void
+  
+  var body: some View
+  {
+    Button(action: action)
+    {
+      Image(.icnPencil)
+        .iconSize(19)
+        .foregroundStyle(Colors.darkGreen)
+        .frame(width: 40, height: 40)
+        .sketchCard(fill: Colors.yellow, radius: 20, seed: 7, offset: 0)
+        .contentShape(.circle)
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(.editProfile)
+    .offset(x: 16, y: 26)
   }
 }
 
@@ -97,7 +119,7 @@ struct ProfileButton: View
     }
     photo:
     {
-      UserAvatar(name: PreviewData.person.name, url: PreviewData.avatarURL, size: 104)
+      UserAvatar(name: PreviewData.person.name, url: PreviewData.avatarURL, size: 104).overlay(alignment: .trailing) { ProfileEditButton {} }
     }
     content:
     {

@@ -1,16 +1,16 @@
 import PhotosUI
 import SwiftUI
 
-/// Cambiar la foto, el nombre, los apellidos y el teléfono.
+/// Cambiar la portada, la foto, el nombre, los apellidos y el teléfono.
 struct EditProfileScreen: View
 {
   @StateObject var viewModel: EditProfileViewModel
   
   
   // MARK: - Init
-  init(profile: Profile, avatar: UIImage?, onSave: @escaping () async -> Void)
+  init(profile: Profile, avatar: UIImage?, coverURL: URL?, onSave: @escaping () async -> Void)
   {
-    _viewModel = StateObject(wrappedValue: EditProfileViewModel(profile: profile, avatar: avatar, onSave: onSave))
+    _viewModel = StateObject(wrappedValue: EditProfileViewModel(profile: profile, avatar: avatar, coverURL: coverURL, onSave: onSave))
   }
   
   
@@ -23,6 +23,8 @@ struct EditProfileScreen: View
         state: viewModel.state,
         onPhoto: viewModel.loadPhoto,
         onRemovePhoto: viewModel.removePhoto,
+        onPhotoError: viewModel.showPhotoError,
+        onRemoveCover: viewModel.removeCover,
         onSave: viewModel.save
       )
     }
@@ -35,6 +37,8 @@ struct EditProfileView: View
   @ObservedObject var state: EditProfileState
   var onPhoto: () async -> Void = {}
   var onRemovePhoto: () -> Void = {}
+  var onPhotoError: () -> Void = {}
+  var onRemoveCover: () -> Void = {}
   var onSave: () -> Void = {}
   
   
@@ -49,6 +53,7 @@ struct EditProfileView: View
           .style(Styles.title3)
           .accessibilityAddTraits(.isHeader)
         
+        cover
         photo
         
         VStack(spacing: 14)
@@ -72,6 +77,30 @@ struct EditProfileView: View
     .scrollDismissesKeyboard(.interactively)
     .detailScreen(canSwipeBack: !state.isSaving)
     .task(id: state.pickerItem) { await onPhoto() }
+  }
+  
+  private var cover: some View
+  {
+    VStack(spacing: 10)
+    {
+      field(.coverPhoto)
+      {
+        CoverPhotoField(
+          url: state.removesCover ? nil : state.coverURL?.absoluteString,
+          placeholder: .imgUserPlaceholder,
+          height: 130,
+          data: $state.cover,
+          onError: onPhotoError
+        )
+      }
+      
+      if state.hasCover
+      {
+        Button(.useDefaultCover, action: onRemoveCover)
+          .style(Styles.link.size(14))
+          .underline()
+      }
+    }
   }
   
   private var photo: some View

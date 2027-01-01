@@ -52,6 +52,10 @@ struct Shelter: Identifiable
   
   
   // MARK: - Others
+  var photoURL: URL? { profileImageUrl.flatMap(URL.init(string:)) }
+  /// Su portada o, si no tiene, la foto de perfil.
+  var coverURL: URL? { (bannerImageUrl ?? profileImageUrl).flatMap(URL.init(string:)) }
+  
   var directionsURL: URL?
   {
     var components = URLComponents(string: Urls.maps)
