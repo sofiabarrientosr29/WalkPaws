@@ -4,6 +4,6 @@ import Combine
 @MainActor
 class UIState: ObservableObject
 {
-    @Published var alert: AppAlert?
-    @Published var isClosed = false
+  @Published var alert: AppAlert?
+  @Published var isClosed = false
 }

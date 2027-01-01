@@ -3,79 +3,83 @@ import SwiftUI
 /// Elegir el prefijo buscando por país o por número.
 struct DialCodePickerView: View
 {
-    @Binding var selection: DialCode
+  @Binding var selection: DialCode
+  
+  @State private var text = ""
+  @Environment(\.dismiss) private var dismiss
+  
+  private var locale: Locale { LanguageManager.shared.locale }
+  
+  private var others: [DialCode]
+  {
+    DialCode.all
+      .filter { !DialCode.frequent.contains($0) }
+      .sorted { $0.name(in: locale).localizedStandardCompare($1.name(in: locale)) == .orderedAscending }
+  }
+  
+  private var results: [DialCode]
+  {
+    let text = text.trimmed
+    guard !text.isEmpty else { return DialCode.frequent + others }
     
-    @State private var text = ""
-    @Environment(\.dismiss) private var dismiss
-    
-    private var locale: Locale { LanguageManager.shared.locale }
-    
-    private var others: [DialCode]
+    let digits = text.filter(\.isNumber)
+    return (DialCode.frequent + others).filter
     {
-        DialCode.all
-            .filter { !DialCode.frequent.contains($0) }
-            .sorted { $0.name(in: locale).localizedStandardCompare($1.name(in: locale)) == .orderedAscending }
+      $0.name(in: locale).localizedStandardContains(text) || (!digits.isEmpty && $0.code.hasPrefix(digits))
     }
+  }
+  
+  var body: some View
+  {
+    let results = results
     
-    private var results: [DialCode]
+    ScrollView
     {
-        let text = text.trimmed
-        guard !text.isEmpty else { return DialCode.frequent + others }
+      LazyVStack(alignment: .leading, spacing: 0)
+      {
+        Text(.countryCode).style(Styles.title3).accessibilityAddTraits(.isHeader)
+        SearchField(placeholder: .searchCountry, text: $text).padding(.vertical, 14)
         
-        let digits = text.filter(\.isNumber)
-        return (DialCode.frequent + others).filter
+        if results.isEmpty
         {
-            $0.name(in: locale).localizedStandardContains(text) || (!digits.isEmpty && $0.code.hasPrefix(digits))
+          DoodleMessage(image: .dogSearch, title: .noScentHere, message: .tryAnotherSearch)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 12)
         }
-    }
-    
-    var body: some View
-    {
-        let results = results
         
-        ScrollView
+        ForEach(results)
         {
-            LazyVStack(alignment: .leading, spacing: 0)
-            {
-                Text(.countryCode).style(Styles.title3).accessibilityAddTraits(.isHeader)
-                SearchField(placeholder: .searchCountry, text: $text).padding(.vertical, 14)
-                
-                if results.isEmpty
-                {
-                    DoodleMessage(image: .dogSearch, title: .noScentHere, message: .tryAnotherSearch)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 12)
-                }
-                
-                ForEach(results)
-                {
-                    country in
-                    Button { selection = country; dismiss() } label: { row(country) }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(country == selection ? .isSelected : [])
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 28)
+          country in
+          Button { selection = country; dismiss() } label: { row(country) }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(country == selection ? .isSelected : [])
         }
-        .multilineTextAlignment(.leading)
-        .scrollDismissesKeyboard(.immediately)
-        .detailScreen()
+      }
+      .padding(.horizontal, 20)
+      .padding(.top, 8)
+      .padding(.bottom, 28)
     }
-    
-    private func row(_ country: DialCode) -> some View
+    .multilineTextAlignment(.leading)
+    .scrollDismissesKeyboard(.immediately)
+    .detailScreen()
+  }
+  
+  private func row(_ country: DialCode) -> some View
+  {
+    HStack(spacing: 12)
     {
-        HStack(spacing: 12)
-        {
-            Text(verbatim: country.flag).font(.system(size: 26)).accessibilityHidden(true)
-            Text(verbatim: country.name(in: locale)).style(Styles.value).multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-            Text(verbatim: "+\(country.code)").style(Styles.text2)
-            if country == selection { Image(.icnCheck).iconSize(18).foregroundStyle(Colors.orange) }
-        }
-        .padding(.vertical, 12)
-        .contentShape(.rect)
-        .overlay(alignment: .bottom) { Colors.superLightGreen.frame(height: 1) }
+      Text(verbatim: country.flag).font(.system(size: 26)).accessibilityHidden(true)
+      Text(verbatim: country.name(in: locale)).style(Styles.value).multilineTextAlignment(.leading)
+      Spacer(minLength: 0)
+      Text(verbatim: "+\(country.code)").style(Styles.text2)
+      if country == selection { Image(.icnCheck).iconSize(18).foregroundStyle(Colors.orange) }
     }
+    .padding(.vertical, 12)
+    .contentShape(.rect)
+    .overlay(alignment: .bottom) { Colors.superLightGreen.frame(height: 1) }
+  }
 }
+
+
+// MARK: - Preview
+#Preview { DialCodePickerView(selection: .constant(.spain)) }

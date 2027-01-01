@@ -3,26 +3,26 @@ import Foundation
 /// Qué lista de cuentas se abre.
 enum FollowKind: String
 {
-    case followers, following, blocked
-    
-    var title: LocalizedStringResource
+  case followers, following, blocked
+  
+  var title: LocalizedStringResource
+  {
+    switch self
     {
-        switch self
-        {
-        case .followers: .followers
-        case .following: .followedPeople
-        case .blocked: .blockedAccounts
-        }
+    case .followers: .followers
+    case .following: .followedPeople
+    case .blocked: .blockedAccounts
     }
-    
-    /// Lo que se dice cuando no hay nadie.
-    var emptyMessage: LocalizedStringResource
+  }
+  
+  /// Lo que se dice cuando no hay nadie.
+  var emptyMessage: LocalizedStringResource
+  {
+    switch self
     {
-        switch self
-        {
-        case .followers: .followersWillAppear
-        case .following: .followedWillAppear
-        case .blocked: .nobodyBlocked
-        }
+    case .followers: .followersWillAppear
+    case .following: .followedWillAppear
+    case .blocked: .nobodyBlocked
     }
+  }
 }

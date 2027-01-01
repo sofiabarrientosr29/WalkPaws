@@ -2,50 +2,54 @@ import SwiftUI
 
 struct UserCard: View
 {
-    let profile: PublicProfile
-    let avatarURL: URL?
-    let isFollowing: Bool
-    var isLoading = false
-    var isMe = false
-    let onFollow: () -> Void
-    
-    var body: some View
+  let profile: PublicProfile
+  let avatarURL: URL?
+  let isFollowing: Bool
+  var isLoading = false
+  var isMe = false
+  let onFollow: () -> Void
+  
+  var body: some View
+  {
+    VStack(spacing: 0)
     {
-        VStack(spacing: 0)
+      Color.clear
+        .frame(height: 74)
+        .overlay { Image(.imgUserPlaceholder).resizable().scaledToFill() }
+        .clipShape(SketchShape(radius: 14, seed: 5))
+        .accessibilityHidden(true)
+      
+      UserAvatar(name: profile.name, url: avatarURL, size: 64).padding(.top, -34)
+      
+      Text(profile.name)
+        .style(Styles.cellTitleSmall)
+        .padding(.top, 6)
+      
+      Group
+      {
+        if isMe
         {
-            Color.clear
-                .frame(height: 74)
-                .overlay { Image(.imgUserPlaceholder).resizable().scaledToFill() }
-                .clipShape(SketchShape(radius: 14, seed: 5))
-                .accessibilityHidden(true)
-            
-            UserAvatar(name: profile.name, url: avatarURL, size: 64).padding(.top, -34)
-            
-            Text(profile.name)
-                .style(Styles.cellTitleSmall)
-                .padding(.top, 6)
-            
-            Group
-            {
-                if isMe
-                {
-                    Text(.thatsYou)
-                        .style(Styles.tag)
-                        .padding(.horizontal, 14)
-                        .frame(height: 34)
-                        .background(Colors.softYellow, in: .capsule)
-                }
-                else
-                {
-                    FollowButton(isFollowing: isFollowing, isLoading: isLoading, action: onFollow)
-                }
-            }
-            .padding(.top, 10)
+          Text(.thatsYou)
+            .style(Styles.tag)
+            .padding(.horizontal, 14)
+            .frame(height: 34)
+            .background(Colors.softYellow, in: .capsule)
         }
-        .lineLimit(1)
-        .padding(10)
-        .padding(.bottom, 4)
-        .sketchCard(seed: UInt64(profile.name.count + 10))
-        .contentShape(.rect)
+        else
+        {
+          FollowButton(isFollowing: isFollowing, isLoading: isLoading, action: onFollow)
+        }
+      }
+      .padding(.top, 10)
     }
+    .lineLimit(1)
+    .padding(10)
+    .padding(.bottom, 4)
+    .sketchCard(seed: UInt64(profile.name.count + 10))
+    .contentShape(.rect)
+  }
 }
+
+
+// MARK: - Preview
+#Preview { PreviewBox { UserCard(profile: PreviewData.person, avatarURL: PreviewData.avatarURL, isFollowing: false) {} } }

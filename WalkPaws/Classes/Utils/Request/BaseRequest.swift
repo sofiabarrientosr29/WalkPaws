@@ -5,43 +5,43 @@ import Supabase
 @MainActor
 class BaseRequest
 {
-    let client = SupabaseManager.shared.client
-    
-    
-    // MARK: - Methods
-    /// Para las tablas y las funciones de Supabase. Devuelve la respuesta sin convertir.
-    @discardableResult
-    func makeRequest(_ query: PostgrestBuilder) async throws -> Data
+  let client = SupabaseManager.shared.client
+  
+  
+  // MARK: - Methods
+  /// Para las tablas y las funciones de Supabase. Devuelve la respuesta sin convertir.
+  @discardableResult
+  func makeRequest(_ query: PostgrestBuilder) async throws -> Data
+  {
+    try await makeRequest { try await query.execute().data }
+  }
+  
+  /// Para lo demás: sesión, archivos y funciones.
+  @discardableResult
+  func makeRequest<T>(refreshSession: Bool = true, _ action: () async throws -> T) async throws -> T
+  {
+    do
     {
-        try await makeRequest { try await query.execute().data }
+      return try await action()
     }
-    
-    /// Para lo demás: sesión, archivos y funciones.
-    @discardableResult
-    func makeRequest<T>(refreshSession: Bool = true, _ action: () async throws -> T) async throws -> T
+    catch
     {
-        do
-        {
-            return try await action()
-        }
-        catch
-        {
-            let appError = AppError(error)
-            
-            if appError.code == .sessionExpired, refreshSession, await updateSession()
-            {
-                return try await makeRequest(refreshSession: false, action)
-            }
-            
-            if !Task.isCancelled { print("ERROR \(type(of: self)):", error) }
-            throw appError
-        }
+      let appError = AppError(error)
+      
+      if appError.code == .sessionExpired, refreshSession, await updateSession()
+      {
+        return try await makeRequest(refreshSession: false, action)
+      }
+      
+      if !Task.isCancelled { print("ERROR \(type(of: self)):", error) }
+      throw appError
     }
-    
-    
-    // MARK: - Session
-    private func updateSession() async -> Bool
-    {
-        (try? await client.auth.refreshSession()) != nil
-    }
+  }
+  
+  
+  // MARK: - Session
+  private func updateSession() async -> Bool
+  {
+    (try? await client.auth.refreshSession()) != nil
+  }
 }

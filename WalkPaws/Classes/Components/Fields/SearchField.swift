@@ -2,44 +2,48 @@ import SwiftUI
 
 struct SearchField: View
 {
-    let placeholder: LocalizedStringResource
-    @Binding var text: String
-    
-    var body: some View
+  let placeholder: LocalizedStringResource
+  @Binding var text: String
+  
+  var body: some View
+  {
+    HStack(spacing: 10)
     {
-        HStack(spacing: 10)
+      TextField(placeholder, text: $text, prompt: Text(placeholder).foregroundStyle(Colors.lightGreyGreen))
+        .style(Styles.button)
+        .tint(Colors.orange)
+        .autocorrectionDisabled()
+        .submitLabel(.search)
+        .frame(maxHeight: .infinity)
+      
+      if text.isEmpty
+      {
+        Image(.icnSearch)
+          .resizable()
+          .scaledToFit()
+          .frame(width: 24, height: 24)
+          .accessibilityHidden(true)
+      }
+      else
+      {
+        Button { text = "" } label:
         {
-            TextField(placeholder, text: $text, prompt: Text(placeholder).foregroundStyle(Colors.lightGreyGreen))
-                .style(Styles.button)
-                .tint(Colors.orange)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .frame(maxHeight: .infinity)
-            
-            if text.isEmpty
-            {
-                Image(.icnSearch)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
-                    .accessibilityHidden(true)
-            }
-            else
-            {
-                Button { text = "" } label:
-                {
-                    Image(.icnClose)
-                        .iconSize(20)
-                        .foregroundStyle(Colors.darkGreen)
-                        .frame(width: 30, height: 30)
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(.clearSearch)
-            }
+          Image(.icnClose)
+            .iconSize(20)
+            .foregroundStyle(Colors.darkGreen)
+            .frame(width: 30, height: 30)
+            .contentShape(.rect)
         }
-        .padding(.horizontal, 18)
-        .frame(height: 54)
-        .sketchCard(radius: 24, seed: 9)
+        .buttonStyle(.plain)
+        .accessibilityLabel(.clearSearch)
+      }
     }
+    .padding(.horizontal, 18)
+    .frame(height: 54)
+    .sketchCard(radius: 24, seed: 9)
+  }
 }
+
+
+// MARK: - Preview
+#Preview { PreviewBox { SearchField(placeholder: .searchDogByName, text: .constant("")) } }

@@ -388,6 +388,8 @@
 		483BFF0212A1284F0ECE3F20 /* ImageResizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFB6470176AA9C004C8E10CD /* ImageResizer.swift */; };
 		FD70BC3023ADA9773147E124 /* MediaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B275E3D57F696C33FBC335 /* MediaLoader.swift */; };
 		988410A18D4389808C3F37E2 /* VideoCompressor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D7BD75BAAA44F5BEE7E1602 /* VideoCompressor.swift */; };
+		065049B924F6630154235996 /* PreviewBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7A7FB45BA12241FD16CA41 /* PreviewBox.swift */; };
+		BAB7B52FC619CD50E83DC32F /* PreviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F92EB0F4904EC83EE16A81D6 /* PreviewData.swift */; };
 		B29A8BF88377C07E9C105AF7 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8036602C056190B824E2117 /* AppError.swift */; };
 		3135F65DCAB9369FA2646B8E /* BaseRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9DABBC3500BA4F2FA71C821 /* BaseRequest.swift */; };
 		F6D510830086CA6055C6DE13 /* ErrorCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2934B9D0D20E0C2FD5104CD2 /* ErrorCode.swift */; };
@@ -784,6 +786,8 @@
 		FFB6470176AA9C004C8E10CD /* ImageResizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageResizer.swift; sourceTree = "<group>"; };
 		41B275E3D57F696C33FBC335 /* MediaLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaLoader.swift; sourceTree = "<group>"; };
 		2D7BD75BAAA44F5BEE7E1602 /* VideoCompressor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCompressor.swift; sourceTree = "<group>"; };
+		1B7A7FB45BA12241FD16CA41 /* PreviewBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewBox.swift; sourceTree = "<group>"; };
+		F92EB0F4904EC83EE16A81D6 /* PreviewData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewData.swift; sourceTree = "<group>"; };
 		E8036602C056190B824E2117 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		B9DABBC3500BA4F2FA71C821 /* BaseRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseRequest.swift; sourceTree = "<group>"; };
 		2934B9D0D20E0C2FD5104CD2 /* ErrorCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorCode.swift; sourceTree = "<group>"; };
@@ -829,7 +833,10 @@
 				D5DFF9622FEFD50F00C0581E /* Frameworks */,
 				D56735D92FE995F70063C4B2 /* Products */,
 			);
+			indentWidth = 2;
 			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
 		};
 		D56735D92FE995F70063C4B2 /* Products */ = {
 			isa = PBXGroup;
@@ -2268,6 +2275,15 @@
 			path = Media;
 			sourceTree = "<group>";
 		};
+		627F04AD834270643E842D3A /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				1B7A7FB45BA12241FD16CA41 /* PreviewBox.swift */,
+				F92EB0F4904EC83EE16A81D6 /* PreviewData.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
 		823FDD0AB247810349A41B62 /* Request */ = {
 			isa = PBXGroup;
 			children = (
@@ -2296,6 +2312,7 @@
 				16C42CE6DC1CBCA0BE036D72 /* Extensions */,
 				6FC99DB1EE17D03EF847C88A /* Managers */,
 				153FCDE03592F9C390FEC425 /* Media */,
+				627F04AD834270643E842D3A /* Preview */,
 				823FDD0AB247810349A41B62 /* Request */,
 				327E5182B6F488AA69A82734 /* Validators */,
 				EF7146DD9DCF723E17A0D1A6 /* AppSingleton.swift */,
@@ -2834,6 +2851,8 @@
 				483BFF0212A1284F0ECE3F20 /* ImageResizer.swift in Sources */,
 				FD70BC3023ADA9773147E124 /* MediaLoader.swift in Sources */,
 				988410A18D4389808C3F37E2 /* VideoCompressor.swift in Sources */,
+				065049B924F6630154235996 /* PreviewBox.swift in Sources */,
+				BAB7B52FC619CD50E83DC32F /* PreviewData.swift in Sources */,
 				B29A8BF88377C07E9C105AF7 /* AppError.swift in Sources */,
 				3135F65DCAB9369FA2646B8E /* BaseRequest.swift in Sources */,
 				F6D510830086CA6055C6DE13 /* ErrorCode.swift in Sources */,

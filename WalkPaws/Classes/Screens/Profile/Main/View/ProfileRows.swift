@@ -2,85 +2,96 @@ import SwiftUI
 
 struct WalkRow: View
 {
-    let walk: Walk
-    
-    var body: some View
+  let walk: Walk
+  
+  var body: some View
+  {
+    VStack(spacing: 12)
     {
-        VStack(spacing: 12)
-        {
-            HistoryHeader(dog: walk.dog, shelter: walk.shelter, date: walk.startedAt, points: walk.points, sign: "+")
-            
-            WalkFacts(meters: walk.distance, duration: walk.duration)
-        }
-        .padding(12)
-        .sketchCard(seed: UInt64(walk.distance % 50 + 70))
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
+      HistoryHeader(dog: walk.dog, shelter: walk.shelter, date: walk.startedAt, points: walk.points, sign: "+")
+      
+      WalkFacts(meters: walk.distance, duration: walk.duration)
     }
+    .padding(12)
+    .sketchCard(seed: UInt64(walk.distance % 50 + 70))
+    .contentShape(.rect)
+    .accessibilityElement(children: .combine)
+  }
 }
 
 struct DonationRow: View
 {
-    let donation: PointDonation
-    
-    var body: some View
-    {
-        HistoryHeader(dog: donation.dog, shelter: donation.dog?.shelter, date: donation.createdAt, points: donation.points)
-            .padding(12)
-            .sketchCard(seed: UInt64(donation.points % 50 + 90))
-            .contentShape(.rect)
-            .accessibilityElement(children: .combine)
-    }
+  let donation: PointDonation
+  
+  var body: some View
+  {
+    HistoryHeader(dog: donation.dog, shelter: donation.dog?.shelter, date: donation.createdAt, points: donation.points)
+      .padding(12)
+      .sketchCard(seed: UInt64(donation.points % 50 + 90))
+      .contentShape(.rect)
+      .accessibilityElement(children: .combine)
+  }
 }
 
 /// Perro, refugio y fecha a la izquierda; puntos a la derecha.
 private struct HistoryHeader: View
 {
-    let dog: Dog?
-    let shelter: Shelter?
-    let date: Date
-    let points: Int
-    var sign = ""
-    
-    var body: some View
+  let dog: Dog?
+  let shelter: Shelter?
+  let date: Date
+  let points: Int
+  var sign = ""
+  
+  var body: some View
+  {
+    HStack(spacing: 12)
     {
-        HStack(spacing: 12)
+      if let dog
+      {
+        DogPhoto(dog: dog)
+          .frame(width: 62, height: 62)
+          .clipShape(SketchShape(radius: 14, seed: 8))
+      }
+      
+      VStack(alignment: .leading, spacing: 2)
+      {
+        Text(dog?.name ?? tr(.dog))
+          .style(Styles.cellTitle)
+        
+        if let shelter
         {
-            if let dog
-            {
-                DogPhoto(dog: dog)
-                    .frame(width: 62, height: 62)
-                    .clipShape(SketchShape(radius: 14, seed: 8))
-            }
-            
-            VStack(alignment: .leading, spacing: 2)
-            {
-                Text(dog?.name ?? tr(.dog))
-                    .style(Styles.cellTitle)
-                
-                if let shelter
-                {
-                    Text(shelter.name).style(Styles.text4)
-                }
-                
-                Text(date, format: .dateTime.day().month(.wide).year().hour().minute())
-                    .style(Styles.date)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            
-            Spacer(minLength: 0)
-            
-            VStack(spacing: 0)
-            {
-                Text(sign + points.formatted(.number.locale(LanguageManager.shared.locale))).font(Fonts.hand(20))
-                Text(points == 1 ? .pointUnit : .pointsUnit).font(Fonts.Manrope.medium(11))
-            }
-            .foregroundStyle(Colors.darkGreen)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Colors.softYellow, in: SketchShape(radius: 14, seed: 4))
-            .fixedSize()
+          Text(shelter.name).style(Styles.text4)
         }
+        
+        Text(date, format: .dateTime.day().month(.wide).year().hour().minute())
+          .style(Styles.date)
+      }
+      .lineLimit(1)
+      .minimumScaleFactor(0.8)
+      
+      Spacer(minLength: 0)
+      
+      VStack(spacing: 0)
+      {
+        Text(sign + points.formatted(.number.locale(LanguageManager.shared.locale))).style(Styles.card)
+        Text(points == 1 ? .pointUnit : .pointsUnit).style(Styles.body2.size(11))
+      }
+      .foregroundStyle(Colors.darkGreen)
+      .padding(.horizontal, 12)
+      .padding(.vertical, 6)
+      .background(Colors.softYellow, in: SketchShape(radius: 14, seed: 4))
+      .fixedSize()
     }
+  }
+}
+
+
+// MARK: - Preview
+#Preview
+{
+  PreviewBox
+  {
+    WalkRow(walk: PreviewData.walks[0])
+    DonationRow(donation: PreviewData.donations[0])
+  }
 }

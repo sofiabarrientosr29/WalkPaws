@@ -2,35 +2,39 @@ import SwiftUI
 
 struct AgendaDays: View
 {
-    @ObservedObject var state: ShelterAgendaState
-    let onVisit: (Visit) -> Void
-    let onWalk: (ShelterWalk) -> Void
+  @ObservedObject var state: ShelterAgendaState
+  let onVisit: (Visit) -> Void
+  let onWalk: (ShelterWalk) -> Void
+  
+  var body: some View
+  {
+    let list = state.shownDays.filter { !state.visits.visits(on: $0).isEmpty || !state.walks(on: $0).isEmpty }
     
-    var body: some View
+    if list.isEmpty
     {
-        let list = state.shownDays.filter { !state.visits.visits(on: $0).isEmpty || !state.walks(on: $0).isEmpty }
-        
-        if list.isEmpty
-        {
-            DoodleMessage(
-                image: .leash,
-                title: state.showsWeek ? .nothingThisWeek : .nothingForThisDay,
-                message: state.day < state.today ? .noVisitsOrWalks : .visitsHere
-            )
-            .frame(maxWidth: .infinity)
-        }
-        
-        ForEach(list, id: \.self)
-        {
-            date in
-            DetailSection(title: .text(date.dayTitle))
-            {
-                VStack(spacing: 12)
-                {
-                    ForEach(state.visits.visits(on: date)) { VisitRow(visit: $0, onOpen: onVisit) }
-                    ForEach(state.walks(on: date)) { ShelterWalkRow(walk: $0, onWalk: onWalk) }
-                }
-            }
-        }
+      DoodleMessage(
+        image: .leash,
+        title: state.showsWeek ? .nothingThisWeek : .nothingForThisDay,
+        message: state.day < state.today ? .noVisitsOrWalks : .visitsHere
+      )
+      .frame(maxWidth: .infinity)
     }
+    
+    ForEach(list, id: \.self)
+    {
+      date in
+      DetailSection(title: .text(date.dayTitle))
+      {
+        VStack(spacing: 12)
+        {
+          ForEach(state.visits.visits(on: date)) { VisitRow(visit: $0, onOpen: onVisit) }
+          ForEach(state.walks(on: date)) { ShelterWalkRow(walk: $0, onWalk: onWalk) }
+        }
+      }
+    }
+  }
 }
+
+
+// MARK: - Preview
+#Preview { PreviewBox { ScrollView { AgendaDays(state: PreviewData.agenda, onVisit: { _ in }, onWalk: { _ in }) } } }

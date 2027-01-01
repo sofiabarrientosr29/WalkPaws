@@ -2,5 +2,5 @@ import Combine
 
 class ShelterInfoState: ObservableObject
 {
-    @Published var isConfirmed = false
+  @Published var isConfirmed = false
 }

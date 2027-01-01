@@ -3,9 +3,9 @@ import Foundation
 
 class WalkViewModel: BaseViewModel
 {
-    // MARK: - Methods
-    func closeSummary()
-    {
-        WalkManager.shared.summary = nil
-    }
+  // MARK: - Methods
+  func closeSummary()
+  {
+    WalkManager.shared.summary = nil
+  }
 }

@@ -5,8 +5,8 @@ import SwiftUI
 @MainActor
 class ActiveWalkState: ObservableObject
 {
-    @Published var walk = ActiveWalk()
-    @Published var camera = MapCameraPosition.userLocation(fallback: .automatic)
-    
-    let manager = WalkManager.shared
+  @Published var walk = ActiveWalk()
+  @Published var camera = MapCameraPosition.userLocation(fallback: .automatic)
+  
+  let manager = WalkManager.shared
 }

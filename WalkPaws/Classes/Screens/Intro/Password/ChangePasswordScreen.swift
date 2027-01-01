@@ -2,51 +2,51 @@ import SwiftUI
 
 struct ChangePasswordScreen: View
 {
-    @StateObject var viewModel: ChangePasswordViewModel
-    
-    
-    // MARK: - Init
-    init(email: String)
+  @StateObject var viewModel: ChangePasswordViewModel
+  
+  
+  // MARK: - Init
+  init(email: String)
+  {
+    _viewModel = StateObject(wrappedValue: ChangePasswordViewModel(email: email))
+  }
+  
+  
+  // MARK: - Body
+  var body: some View
+  {
+    BaseScreen(viewModel.uiState)
     {
-        _viewModel = StateObject(wrappedValue: ChangePasswordViewModel(email: email))
+      ChangePasswordView(
+        state: viewModel.state,
+        onSave: viewModel.save
+      )
     }
-    
-    
-    // MARK: - Body
-    var body: some View
-    {
-        BaseScreen(viewModel.uiState)
-        {
-            ChangePasswordView(
-                state: viewModel.state,
-                onSave: viewModel.save
-            )
-        }
-    }
+  }
 }
 
 
 struct ChangePasswordView: View
 {
-    @ObservedObject var state: ChangePasswordState
-    var onSave: () -> Void = {}
-    
-    
-    // MARK: - Body
-    var body: some View
+  @ObservedObject var state: ChangePasswordState
+  var onSave: () -> Void = {}
+  
+  
+  // MARK: - Body
+  var body: some View
+  {
+    AuthScaffold(title: .newPassword, description: Text(.enterNewPassword))
     {
-        AuthScaffold(title: .newPassword, description: Text(.enterNewPassword))
-        {
-            VStack(spacing: 12)
-            {
-                AppTextField(placeholder: .password, icon: .icnLock, kind: .password, text: $state.password)
-                AppTextField(placeholder: .confirmPassword, icon: .icnLock, kind: .password, text: $state.passwordConfirmation)
-                
-                PrimaryButton(title: .confirm, isLoading: state.isLoading, action: onSave)
-                    .padding(.top, 23)
-            }
-        }
+      VStack(spacing: 12)
+      {
+        AppTextField(placeholder: .password, icon: .icnLock, kind: .password, text: $state.password)
+        AppTextField(placeholder: .confirmPassword, icon: .icnLock, kind: .password, text: $state.passwordConfirmation)
+        
+        PrimaryButton(title: .confirm, isLoading: state.isLoading, action: onSave)
+          .padding(.top, 23)
+      }
     }
+  }
 }
 
 

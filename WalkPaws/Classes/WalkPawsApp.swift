@@ -3,15 +3,15 @@ import SwiftUI
 @main
 struct WalkPawsApp: App
 {
-    // MARK: - Body
-    var body: some Scene
+  // MARK: - Body
+  var body: some Scene
+  {
+    WindowGroup
     {
-        WindowGroup
-        {
-            RootView()
-                .environment(\.locale, LanguageManager.shared.locale)
-                .preferredColorScheme(.light)
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        }
+      RootView()
+        .environment(\.locale, LanguageManager.shared.locale)
+        .preferredColorScheme(.light)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
+  }
 }

@@ -65,6 +65,14 @@ El estilo dibujado está en `Classes/Components/Sketch/SketchStyle.swift` y las 
 
 `supabase/datos_ejemplo.sql`, `supabase/fotos_perros_ejemplo.sql` y `supabase/datos_rescue_dogs.sql` contienen datos y fotos inventados. **Bórralos antes de publicar la app**: la cabecera del primero y la del último explican cómo.
 
+## Previews
+
+El código va con 2 espacios de sangría. Cada archivo con una vista termina con su `#Preview`. Los datos inventados están en `Classes/Utils/Preview/PreviewData.swift` y `PreviewBox` pone el fondo y los márgenes de la app a un componente suelto.
+
+## Textos
+
+La letra siempre sale de `Styles`, nunca de `.font(Fonts…)` en la vista. Si cambia el tamaño o el color, se ajusta ahí mismo sin crear otro estilo: `.style(Styles.button.size(17).color(Colors.beis))`.
+
 ## Peticiones
 
 Todas las peticiones heredan de `Request`, y esta de `BaseRequest` (`Classes/Utils/Request`). `BaseRequest` hace la llamada, renueva la sesión si ha caducado y convierte cualquier fallo en un `AppError`. Los errores del servidor con su texto están en `ErrorCode`. En los ViewModel se enseñan con `showError`.
